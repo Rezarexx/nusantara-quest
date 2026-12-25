@@ -11,7 +11,8 @@ Ensiklopedia interaktif 2D retro Indonesia: peta 38 provinsi, 514 kabupaten/kota
 - `RENCANA-LANJUTAN.md` — catatan pengembangan.
 - `tools/` — skrip patch versi website.
 
-Gambar maskot Yoona sudah tertanam di `index.html`; file PNG dan paket ZIP terpisah belum termasuk di repositori ini.
+- `mascot-v2/` — 16 gambar maskot Yoona (juga tertanam di `index.html`).
+- `out/` — paket ZIP website v1.1, v1.2, dan v4.0.
 
 ## Sumber data
 
