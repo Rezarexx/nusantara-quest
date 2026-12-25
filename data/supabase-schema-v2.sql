@@ -416,3 +416,8 @@ grant usage, select on sequence public.scores_id_seq to authenticated;
 -- select tgname from pg_trigger
 --   where tgrelid in ('public.profiles'::regclass, 'public.scores'::regclass)
 --     and not tgisinternal;
+
+-- 5) Hilangkan peringatan Security Definer View: leaderboard memakai
+--    izin penanya (security_invoker). Data leaderboard memang publik
+--    (select dibuka untuk anon/authenticated), jadi tidak ada yang bocor.
+alter view public.leaderboard set (security_invoker = true);
