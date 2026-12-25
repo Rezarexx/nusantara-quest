@@ -1267,7 +1267,7 @@
         </div>
         <div class="leading-tight">
           <div class="brand-title font-pixel text-[11px] sm:text-[13px] text-gold tracking-wide drop-shadow-[2px_2px_0_#000]">NUSANTARA QUEST</div>
-          <div class="brand-subtitle font-ui text-[10px] text-[#bfe3ec] hidden sm:block tracking-wider">ENSIKLOPEDIA INTERAKTIF • 38 PROVINSI • v4.7</div>
+          <div class="brand-subtitle font-ui text-[10px] text-[#bfe3ec] hidden sm:block tracking-wider">ENSIKLOPEDIA INTERAKTIF • 38 PROVINSI • v4.8</div>
         </div>
       </button>
 
@@ -1981,14 +1981,19 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: DATA — SUMBER DATA (v4.7) ====================
+    <!-- ==================== VIEW 4: DATA — SUMBER DATA (v4.8) ====================
          Tab ini hanya berisi panel Sumber Data & Atribusi (indeks panel
          dihapus v4.7; panel statistik ada di bar halaman tab Peta). Panelnya
-         bisa dilipat/dibuka seperti panel data lain: klik kepala panel,
-         tombol LIPAT/BUKA, atau klik lagi tab DATA. -->
+         toggle seperti panel data lain: satu klik membuka, klik lagi
+         menutup/menyusut — lewat kotak judul SUMBER DATA ini, kepala panel,
+         tombol LIPAT/BUKA, klik lagi tab DATA, atau klik lagi tombol
+         SUMBER DATA di footer saat halaman ini sedang tampil. -->
     <section id="view-stats" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
-      <div class="px-box px-4 py-3 mb-4 inline-block">
-        <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">SUMBER DATA</h1>
+      <div id="statsHeaderToggle" class="px-box px-4 py-3 mb-4 inline-block cursor-pointer" role="button" tabindex="0" aria-expanded="true" aria-controls="statsSourceSection" aria-label="Lipat Panel Sumber Data" title="Klik untuk melipat/membuka panel Sumber Data">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">SUMBER DATA</h1>
+          <span id="statsHeaderToggleHint" class="font-ui text-[10px] font-bold text-[#9a5f00]">KLIK: LIPAT ▲</span>
+        </div>
         <p class="text-[19px] text-[#4a4132] mt-1">Sumber resmi di balik angka-angka Nusantara Quest — BPS, Kemendagri, Kemnaker, serta atribusi peta dan budaya, lengkap dengan periodenya.</p>
       </div>
 
@@ -2071,7 +2076,7 @@
   <footer class="bg-[#172c36] border-t-4 border-ink text-[#cfeaf2]">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[17px] leading-snug">
       <div class="max-w-3xl">
-        <h2 class="font-pixel text-[10px] leading-relaxed text-gold">TENTANG NUSANTARA QUEST <span class="text-[#8ab8c7]">v4.7</span></h2>
+        <h2 class="font-pixel text-[10px] leading-relaxed text-gold">TENTANG NUSANTARA QUEST <span class="text-[#8ab8c7]">v4.8</span></h2>
         <p class="mt-2 text-[#cfeaf2]">Ensiklopedia interaktif 38 provinsi Indonesia bergaya retro RPG. Jelajahi peta dan 514 kabupaten/kota, kenali budaya tiap daerah, bandingkan statistik antarprovinsi, lalu uji pengetahuanmu lewat misi, kuis, dan tantangan bersama Yoona, teman penjelajahmu.</p>
       </div>
       <button type="button" data-goto-view="stats" data-goto-page="sumber" class="px-btn px-btn-gold px-4 py-2.5 text-[11px] shrink-0 inline-flex items-center gap-1.5 self-start md:self-center"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> SUMBER DATA</button>
@@ -13056,6 +13061,17 @@
         const label = btn.querySelector('.panel-collapse-label');
         if (label) label.textContent = collapsed ? 'BUKA' : 'LIPAT';
       }
+      // Kotak judul SUMBER DATA di atas panel ikut toggle yang sama,
+      // jadi label petunjuknya selalu sesuai keadaan panel.
+      if (panel.id === 'statsSourceSection') {
+        const header = document.getElementById('statsHeaderToggle');
+        if (header) {
+          header.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          header.setAttribute('aria-label', (collapsed ? 'Buka ' : 'Lipat ') + 'Panel Sumber Data');
+        }
+        const hint = document.getElementById('statsHeaderToggleHint');
+        if (hint) hint.textContent = collapsed ? 'KLIK: BUKA ▼' : 'KLIK: LIPAT ▲';
+      }
       // Grafik Panel Wilayah perlu ukuran nyata setelah panel dibuka lagi.
       if (!collapsed && panel.id === 'panel-wilayah' && !panel.classList.contains('is-page-hidden')) {
         setTimeout(() => {
@@ -14867,6 +14883,22 @@
       });
     });
     initHomePanelCollapse();
+    // Kotak judul SUMBER DATA: satu klik membuka panel, klik lagi
+    // menutup/menyusutkannya — sama seperti kepala panel & tab DATA.
+    const statsHeaderToggle = document.getElementById('statsHeaderToggle');
+    if (statsHeaderToggle) {
+      const toggleStatsFromHeader = () => {
+        SFX.click();
+        toggleHomePanel(document.getElementById('statsSourceSection'));
+      };
+      statsHeaderToggle.addEventListener('click', toggleStatsFromHeader);
+      statsHeaderToggle.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleStatsFromHeader();
+        }
+      });
+    }
     document.querySelectorAll('[data-page-view]').forEach(btn => {
       btn.addEventListener('click', () => {
         SFX.click();
@@ -14889,6 +14921,14 @@
     document.querySelectorAll('[data-goto-view]').forEach(btn => {
       btn.addEventListener('click', () => {
         SFX.click();
+        // Tombol SUMBER DATA (footer) saat halaman Sumber Data sedang
+        // tampil: klik lagi menutup/menyusutkan panelnya, klik berikutnya
+        // membukanya kembali — bukan membuka ulang dari awal.
+        if (btn.dataset.gotoView === 'stats' && state.view === 'stats') {
+          toggleHomePanel(document.getElementById('statsSourceSection'));
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          return;
+        }
         switchView(btn.dataset.gotoView, btn.dataset.gotoPage || defaultPage(btn.dataset.gotoView));
       });
     });
