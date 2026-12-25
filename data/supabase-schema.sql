@@ -55,3 +55,9 @@ select
 from public.scores s
 join public.profiles p on p.id = s.user_id
 group by p.username, p.avatar, p.xp, p.level, p.title, s.game;
+
+-- Izin akses API: baca publik, tulis hanya pengguna masuk (dibatasi RLS di atas).
+grant select on public.profiles, public.scores, public.leaderboard to anon, authenticated;
+grant insert, update on public.profiles to authenticated;
+grant insert on public.scores to authenticated;
+grant usage, select on sequence public.scores_id_seq to authenticated;
