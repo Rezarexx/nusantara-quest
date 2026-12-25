@@ -727,7 +727,6 @@
     body[data-theme] [data-info-platform].px-btn-gold,
     body[data-theme] #drBookmarkBtn.px-btn-gold,
     body[data-theme] .page-tab.px-btn-gold,
-    body[data-theme] [data-jump-panel].px-btn-gold,
     body[data-theme] #kabkotaPinToggle.px-btn-gold {
       background: var(--tab-active-bg); color: var(--tab-active-fg);
       border-color: var(--tab-active-border); border-width: var(--tab-border-width);
@@ -741,7 +740,6 @@
     body[data-theme] [data-info-platform].px-btn-cream,
     body[data-theme] #drBookmarkBtn.px-btn-cream,
     body[data-theme] .page-tab.px-btn-cream,
-    body[data-theme] [data-jump-panel].px-btn-cream,
     body[data-theme] #kabkotaPinToggle.px-btn-cream {
       background: var(--tab-idle-bg); color: var(--tab-idle-fg);
       border-color: var(--tab-idle-border); border-width: var(--tab-border-width);
@@ -753,7 +751,6 @@
     body[data-theme] .info-size-btn.px-btn-cream:hover,
     body[data-theme] [data-info-platform].px-btn-cream:hover,
     body[data-theme] .page-tab.px-btn-cream:hover,
-    body[data-theme] [data-jump-panel].px-btn-cream:hover,
     body[data-theme] #kabkotaPinToggle.px-btn-cream:hover {
       background: var(--tab-hover-bg);
     }
@@ -797,8 +794,7 @@
     body[data-theme] .region-chip:active, body[data-theme] .culture-cat-btn:active,
     body[data-theme] .kabkota-sort:active, body[data-theme] .info-size-btn:active,
     body[data-theme] [data-info-platform]:active, body[data-theme] #kabkotaPinToggle:active,
-    body[data-theme] .page-tab:active,
-    body[data-theme] [data-jump-panel]:active {
+    body[data-theme] .page-tab:active {
       box-shadow: var(--tab-shadow-press);
     }
     /* Fokus keyboard terbaca di semua tema */
@@ -808,7 +804,6 @@
     body[data-theme] [data-info-platform]:focus-visible, body[data-theme] #kabkotaPinToggle:focus-visible,
     body[data-theme] .drawer-tab:focus-visible, body[data-theme] .theme-option:focus-visible,
     body[data-theme] .page-tab:focus-visible,
-    body[data-theme] [data-jump-panel]:focus-visible,
     body[data-theme] #mapModeSelect:focus-visible {
       outline: 3px solid var(--tab-focus); outline-offset: 2px;
     }
@@ -1272,7 +1267,7 @@
         </div>
         <div class="leading-tight">
           <div class="brand-title font-pixel text-[11px] sm:text-[13px] text-gold tracking-wide drop-shadow-[2px_2px_0_#000]">NUSANTARA QUEST</div>
-          <div class="brand-subtitle font-ui text-[10px] text-[#bfe3ec] hidden sm:block tracking-wider">ENSIKLOPEDIA INTERAKTIF • 38 PROVINSI • v4.6</div>
+          <div class="brand-subtitle font-ui text-[10px] text-[#bfe3ec] hidden sm:block tracking-wider">ENSIKLOPEDIA INTERAKTIF • 38 PROVINSI • v4.7</div>
         </div>
       </button>
 
@@ -1626,7 +1621,7 @@
       <!-- ==================== PANEL DATA (v1.9, halaman sendiri v4.5) ====================
            Penduduk, Ekonomi, Sosial, Wilayah, dan Sorotan Hari Ini masing-masing
            tampil sebagai halaman sendiri lewat bar halaman di atas peta; hanya
-           panel yang dipilih yang tampil. Tab Data adalah indeks panel ini. -->
+           panel yang dipilih yang tampil. Tab Data berisi sumber datanya. -->
       <div id="homePanelsWrap" class="is-page-hidden max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
         <div id="homePanelsGrid">
 
@@ -1986,93 +1981,29 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: DATA — INDEKS PANEL (v1.9) ====================
-         Statistik penduduk, ekonomi, sosial, wilayah, dan sorotan masing-masing
-         halamannya sendiri (bar halaman di tab Peta). Tab ini indeksnya, plus
-         halaman Angka & Sumber. -->
+    <!-- ==================== VIEW 4: DATA — SUMBER DATA (v4.7) ====================
+         Tab ini hanya berisi panel Sumber Data & Atribusi (indeks panel
+         dihapus v4.7; panel statistik ada di bar halaman tab Peta). Panelnya
+         bisa dilipat/dibuka seperti panel data lain: klik kepala panel,
+         tombol LIPAT/BUKA, atau klik lagi tab DATA. -->
     <section id="view-stats" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
       <div class="px-box px-4 py-3 mb-4 inline-block">
-        <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">INDEKS PANEL DATA</h1>
-        <p class="text-[19px] text-[#4a4132] mt-1">Statistik 38 provinsi terbagi menjadi panel-panel yang masing-masing halamannya sendiri: penduduk, ekonomi, sosial, wilayah, dan sorotan. Pilih panelnya untuk membuka halamannya.</p>
+        <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">SUMBER DATA</h1>
+        <p class="text-[19px] text-[#4a4132] mt-1">Sumber resmi di balik angka-angka Nusantara Quest — BPS, Kemendagri, Kemnaker, serta atribusi peta dan budaya, lengkap dengan periodenya.</p>
       </div>
 
-      <nav class="page-nav mb-5" role="tablist" aria-label="Pilih halaman Data">
-        <button type="button" role="tab" aria-selected="true" data-page-view="stats" data-page="indeks" class="page-tab px-btn px-btn-gold"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> INDEKS PANEL</button>
-        <button type="button" role="tab" aria-selected="false" data-page-view="stats" data-page="sumber" class="page-tab px-btn px-btn-cream"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> ANGKA &amp; SUMBER</button>
-      </nav>
-
-      <div id="statsIndexGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-        <article class="px-box p-4 sm:p-5 flex flex-col">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 shrink-0 bg-gold border-[3px] border-ink shadow-[3px_3px_0_var(--ink)] flex items-center justify-center text-ink" aria-hidden="true"><i data-lucide="users" class="w-6 h-6 stroke-[2.5]"></i></div>
-            <div class="min-w-0">
-              <h2 class="font-pixel text-[13px] sm:text-[15px] text-ink leading-relaxed">PANEL PENDUDUK</h2>
-              <p class="font-ui text-[10px] text-[#6d604a] mt-0.5">PROYEKSI BPS PERTENGAHAN 2025</p>
-            </div>
+      <article class="home-panel px-box p-4 sm:p-5" id="statsSourceSection" data-panel-name="Panel Sumber Data" data-panel-summary="BPS • Kemendagri • Kemnaker • atribusi peta &amp; budaya">
+        <div class="panel-head flex items-start gap-3 mb-1">
+          <div class="panel-head-icon" aria-hidden="true"><i data-lucide="book-open" class="w-6 h-6 stroke-[2.5]"></i></div>
+          <div class="min-w-0 flex-1">
+            <h2 class="panel-title font-pixel text-[13px] sm:text-[15px] text-ink leading-relaxed">SUMBER DATA &amp; ATRIBUSI</h2>
+            <p class="font-ui text-[10px] text-[#6d604a] mt-0.5">ANGKA PER PROVINSI • BPS • KEMENDAGRI • KEMNAKER</p>
           </div>
-          <p class="text-[18px] leading-tight text-[#4a4132] mt-3 flex-1">Total nasional <strong class="text-ink">284.438.800 jiwa</strong>, peringkat penduduk terbanyak dan terpadat (5 teratas, bisa dibuka semua 38), plus penduduk per kawasan.</p>
-          <button data-jump-panel="panel-penduduk" class="px-btn px-btn-gold w-full px-4 py-2.5 text-[11px] mt-4">BUKA HALAMAN PANEL PENDUDUK</button>
-        </article>
-
-        <article class="px-box p-4 sm:p-5 flex flex-col">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 shrink-0 bg-gold border-[3px] border-ink shadow-[3px_3px_0_var(--ink)] flex items-center justify-center text-ink" aria-hidden="true"><i data-lucide="coins" class="w-6 h-6 stroke-[2.5]"></i></div>
-            <div class="min-w-0">
-              <h2 class="font-pixel text-[13px] sm:text-[15px] text-ink leading-relaxed">PANEL EKONOMI</h2>
-              <p class="font-ui text-[10px] text-[#6d604a] mt-0.5">PDRB &amp; PERTUMBUHAN BPS 2025 • UMP 2026</p>
-            </div>
-          </div>
-          <p class="text-[18px] leading-tight text-[#4a4132] mt-3 flex-1">PDRB per kapita nasional <strong class="text-ink">Rp83,7 juta/tahun</strong>, peringkat PDRB per kapita, pertumbuhan ekonomi, dan UMP tertinggi — lengkap catatan sektor tambang.</p>
-          <button data-jump-panel="panel-ekonomi" class="px-btn px-btn-gold w-full px-4 py-2.5 text-[11px] mt-4">BUKA HALAMAN PANEL EKONOMI</button>
-        </article>
-
-
-        <article class="px-box p-4 sm:p-5 flex flex-col">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 shrink-0 bg-gold border-[3px] border-ink shadow-[3px_3px_0_var(--ink)] flex items-center justify-center text-ink" aria-hidden="true"><span class="flex items-center gap-0.5"><i data-lucide="heart" class="w-[18px] h-[18px] stroke-[2.5]"></i><i data-lucide="book-open" class="w-[18px] h-[18px] stroke-[2.5]"></i></span></div>
-            <div class="min-w-0">
-              <h2 class="font-pixel text-[13px] sm:text-[15px] text-ink leading-relaxed">PANEL SOSIAL</h2>
-              <p class="font-ui text-[10px] text-[#6d604a] mt-0.5">BPS 2026 • KEMISKINAN MARET 2026</p>
-            </div>
-          </div>
-          <p class="text-[18px] leading-tight text-[#4a4132] mt-3 flex-1">IPM nasional <strong class="text-ink">76,59</strong> (metode baru), kemiskinan <strong class="text-ink">8,07%</strong> (Maret 2026), harapan hidup <strong class="text-ink">74,68 tahun</strong> — peringkat IPM tertinggi, kemiskinan terendah (netral, tanpa medali), dan harapan hidup tertinggi.</p>
-          <button data-jump-panel="panel-sosial" class="px-btn px-btn-gold w-full px-4 py-2.5 text-[11px] mt-4">BUKA HALAMAN PANEL SOSIAL</button>
-        </article>
-
-        <article class="px-box p-4 sm:p-5 flex flex-col">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 shrink-0 bg-gold border-[3px] border-ink shadow-[3px_3px_0_var(--ink)] flex items-center justify-center text-ink" aria-hidden="true"><i data-lucide="map" class="w-6 h-6 stroke-[2.5]"></i></div>
-            <div class="min-w-0">
-              <h2 class="font-pixel text-[13px] sm:text-[15px] text-ink leading-relaxed">PANEL WILAYAH</h2>
-              <p class="font-ui text-[10px] text-[#6d604a] mt-0.5">KEMENDAGRI • LUAS BPS 2024</p>
-            </div>
-          </div>
-          <p class="text-[18px] leading-tight text-[#4a4132] mt-3 flex-1">Jumlah provinsi, kabupaten, kota, kecamatan, dan desa/kelurahan; peringkat terluas dan wilayah terbanyak; grafik desa terbanyak, zona waktu, dan komposisi per kepulauan.</p>
-          <button data-jump-panel="panel-wilayah" class="px-btn px-btn-gold w-full px-4 py-2.5 text-[11px] mt-4">BUKA HALAMAN PANEL WILAYAH</button>
-        </article>
-
-        <article class="px-box p-4 sm:p-5 flex flex-col">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 shrink-0 bg-gold border-[3px] border-ink shadow-[3px_3px_0_var(--ink)] flex items-center justify-center text-ink" aria-hidden="true"><i data-lucide="sunrise" class="w-6 h-6 stroke-[2.5]"></i></div>
-            <div class="min-w-0">
-              <h2 class="font-pixel text-[13px] sm:text-[15px] text-ink leading-relaxed">SOROTAN HARI INI</h2>
-              <p class="font-ui text-[10px] text-[#6d604a] mt-0.5">PROVINSI HARI INI &amp; TEMA MINGGUAN</p>
-            </div>
-          </div>
-          <p class="text-[18px] leading-tight text-[#4a4132] mt-3 flex-1">Provinsi pilihan hari ini dan target mini tema mingguan dalam ringkasan singkat, dengan tautan ke halaman Provinsi Hari Ini dan Tema Mingguan di tab Jelajah untuk versi lengkapnya.</p>
-          <button data-jump-panel="panel-sorotan" class="px-btn px-btn-gold w-full px-4 py-2.5 text-[11px] mt-4">BUKA HALAMAN SOROTAN</button>
-        </article>
-      </div>
-
-      <div class="px-box p-4 sm:p-5 is-page-hidden" id="statsSourceSection">
-        <div class="flex items-center gap-2 mb-1">
-          <i data-lucide="book-open" class="w-5 h-5 text-[#9a5f00]"></i>
-          <h2 class="font-ui text-[13px] font-bold text-ink">ANGKA PER PROVINSI &amp; SUMBER</h2>
         </div>
-        <p class="text-[18px] leading-tight text-[#4a4132]">Detail tiap provinsi — penduduk, luas, kepadatan, PDRB per kapita, pertumbuhan, UMP, rata-rata upah, IPM, kemiskinan, pengangguran, lama sekolah, dan harapan hidup beserta peringkat nasionalnya — ada di tab <strong class="text-ink">STATISTIK</strong> pada panel provinsi. Dua provinsi bisa dibandingkan berdampingan di halaman Bandingkan pada tab Jelajah.</p>
 
-        <h3 class="font-ui text-[12px] font-bold text-ink mt-5 mb-1">SUMBER DATA &amp; ATRIBUSI</h3>
-        <dl class="text-[17px] leading-snug text-[#4a4132]">
+        <p class="text-[18px] leading-tight text-[#4a4132] mt-3">Detail tiap provinsi — penduduk, luas, kepadatan, PDRB per kapita, pertumbuhan, UMP, rata-rata upah, IPM, kemiskinan, pengangguran, lama sekolah, dan harapan hidup beserta peringkat nasionalnya — ada di tab <strong class="text-ink">STATISTIK</strong> pada panel provinsi. Dua provinsi bisa dibandingkan berdampingan di halaman Bandingkan pada tab Jelajah.</p>
+
+        <dl class="text-[17px] leading-snug text-[#4a4132] mt-4">
           <div class="py-2.5 border-t-2 border-dashed border-[#c9b98f] sm:grid sm:grid-cols-[190px_1fr] sm:gap-4">
             <dt class="font-ui text-[11px] font-bold text-[#9a5f00] pt-1">STATISTIK PROVINSI</dt>
             <dd>BPS — penduduk, kepadatan, rasio jenis kelamin &amp; laju pertumbuhan (proyeksi pertengahan 2025), luas wilayah (2024), PDRB per kapita &amp; pertumbuhan ekonomi (2025, sangat sementara; PDRB per kapita = output daerah per warga, bukan gaji), upah Sakernas Februari 2026, IPM/lama sekolah/harapan hidup (2026), kemiskinan (Maret 2026), TPT Sakernas Agustus 2026.</dd>
@@ -2098,7 +2029,7 @@
           <button data-goto-view="index" class="px-btn px-btn-teal px-4 py-2.5 text-[11px]">BUKA KODEKS</button>
           <button data-goto-view="explore" data-goto-page="bandingkan" class="px-btn px-btn-cream px-4 py-2.5 text-[11px]">BANDINGKAN DI JELAJAH</button>
         </div>
-      </div>
+      </article>
     </section>
 
     <!-- ==================== VIEW 5: TAS / TERSIMPAN ==================== -->
@@ -2140,7 +2071,7 @@
   <footer class="bg-[#172c36] border-t-4 border-ink text-[#cfeaf2]">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[17px] leading-snug">
       <div class="max-w-3xl">
-        <h2 class="font-pixel text-[10px] leading-relaxed text-gold">TENTANG NUSANTARA QUEST <span class="text-[#8ab8c7]">v4.6</span></h2>
+        <h2 class="font-pixel text-[10px] leading-relaxed text-gold">TENTANG NUSANTARA QUEST <span class="text-[#8ab8c7]">v4.7</span></h2>
         <p class="mt-2 text-[#cfeaf2]">Ensiklopedia interaktif 38 provinsi Indonesia bergaya retro RPG. Jelajahi peta dan 514 kabupaten/kota, kenali budaya tiap daerah, bandingkan statistik antarprovinsi, lalu uji pengetahuanmu lewat misi, kuis, dan tantangan bersama Yoona, teman penjelajahmu.</p>
       </div>
       <button type="button" data-goto-view="stats" data-goto-page="sumber" class="px-btn px-btn-gold px-4 py-2.5 text-[11px] shrink-0 inline-flex items-center gap-1.5 self-start md:self-center"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> SUMBER DATA</button>
@@ -4018,7 +3949,7 @@
     const state = {
       view: 'map',
       // Halaman aktif di dalam tiap tab utama (v4.5): satu panel per halaman.
-      page: { map: 'peta', explore: 'tema', quest: 'misi', stats: 'indeks', saved: 'koleksi' },
+      page: { map: 'peta', explore: 'tema', quest: 'misi', stats: 'sumber', saved: 'koleksi' },
       mapMode: 'region',
       regionFilter: 'ALL',
       selectedCode: null,
@@ -4084,8 +4015,7 @@
         'tantangan': ['#challengeSection'],
         'leaderboard': ['#leaderboardSection']
       } },
-      stats: { default: 'indeks', pages: {
-        'indeks': ['#statsIndexGrid'],
+      stats: { default: 'sumber', pages: {
         'sumber': ['#statsSourceSection']
       } },
       saved: { default: 'koleksi', pages: {
@@ -4111,7 +4041,6 @@
       'quizSection': ['quest', 'kuis'],
       'challengeSection': ['quest', 'tantangan'],
       'leaderboardSection': ['quest', 'leaderboard'],
-      'statsIndexGrid': ['stats', 'indeks'],
       'statsSourceSection': ['stats', 'sumber'],
       'collectionContainer': ['saved', 'koleksi'],
       'shareSection': ['saved', 'kartu'],
@@ -4152,6 +4081,10 @@
       // melipatnya hanya lewat klik kepala panel / klik ulang tabnya.
       if (view === 'map' && page && page.indexOf('panel-') === 0) {
         const panel = document.getElementById(page);
+        if (panel && panel.classList.contains('is-collapsed')) setHomePanelCollapsed(panel, false);
+      }
+      if (view === 'stats' && page === 'sumber') {
+        const panel = document.getElementById('statsSourceSection');
         if (panel && panel.classList.contains('is-collapsed')) setHomePanelCollapsed(panel, false);
       }
       if (view === 'map' && page === 'peta' && state.geoFeatures) {
@@ -13104,8 +13037,8 @@
     // Statistik terbagi menjadi panel-panel yang masing-masing halamannya
     // sendiri. Tiap panel: ringkasan angka nasional,
     // peringkat 5 teratas bermedali, dan tombol retro di kaki panel untuk
-    // membuka semua 38 provinsi di panel itu sendiri. Tab Data menjadi
-    // indeks panel. Angka & sumber tidak berubah dari v1.7/v1.8.
+    // membuka semua 38 provinsi di panel itu sendiri. Tab Data berisi
+    // panel Sumber Data. Angka & sumber tidak berubah dari v1.7/v1.8.
     // =========================================================================
     const homeExpanded = { pop: false, econ: false, social: false, wilayah: false };
 
@@ -13427,12 +13360,6 @@
       lucide.createIcons();
     }
 
-    // Indeks Data membuka halaman panel yang dipilih (v4.5).
-    function jumpToHomePanel(panelId) {
-      SFX.click();
-      switchView('map', panelId);
-    }
-
     function renderCharts() {
       if (state.chartsInitialized) return;
       state.chartsInitialized = true;
@@ -13553,7 +13480,7 @@
       { view: 'map', page: 'peta', target: '#mapModeSelect', pose: 'putar-bola-dunia', title: 'MODE PETA',
         text: 'Ganti warna peta: penduduk, PDRB, IPM, zona waktu, jumlah desa. Makin gelap, makin besar angkanya.' },
       { view: 'map', page: 'panel-penduduk', target: '#panel-penduduk', pose: 'catat-data-alam', title: 'PANEL DATA',
-        text: 'Panel Penduduk, Ekonomi, Sosial, Wilayah & Sorotan masing-masing halamannya sendiri — pindah lewat bar halaman di atas. Tab DATA adalah indeksnya.' },
+        text: 'Panel Penduduk, Ekonomi, Sosial, Wilayah & Sorotan masing-masing halamannya sendiri — pindah lewat bar halaman di atas. Tab DATA berisi sumber & atribusi datanya.' },
       { view: 'map', page: 'peta', target: '#provinceDrawer', pose: 'pegang-fosil', action: 'drawer', title: 'PANEL PROVINSI',
         text: 'Contohnya Jawa Barat. Tabnya: RINGKASAN, BUDAYA, STATISTIK, dan KAB/KOTA. Tur ini tanpa XP, kok.' },
       { view: 'map', page: 'peta', target: '#mapSearchInput', pose: 'teropong-jauh', title: 'PENCARIAN',
@@ -14536,8 +14463,8 @@
       }
       if (/panel data|tab data|statistik|peringkat.*panel/.test(q)) {
         return {
-          text: 'Panel Penduduk, Ekonomi, Sosial, Wilayah, dan Sorotan masing-masing halamannya sendiri di tab **PETA** (bar halaman di atas peta) berisi peringkat 38 provinsi; tombol LIHAT SEMUA 38 PROVINSI membuka daftar lengkapnya, dan klik kepala panel (atau klik lagi tab panelnya) melipat/membuka panel itu. Tab **DATA** di navigasi adalah indeks panel-panel ini.',
-          actions: goto('stats', null, 'BUKA DATA')
+          text: 'Panel Penduduk, Ekonomi, Sosial, Wilayah, dan Sorotan masing-masing halamannya sendiri di tab **PETA** (bar halaman di atas peta) berisi peringkat 38 provinsi; tombol LIHAT SEMUA 38 PROVINSI membuka daftar lengkapnya, dan klik kepala panel (atau klik lagi tab panelnya) melipat/membuka panel itu. Tab **DATA** di navigasi berisi sumber data & atribusinya; klik kepala panelnya (atau klik lagi tab DATA) untuk melipat/membukanya.',
+          actions: goto('stats', null, 'BUKA SUMBER DATA')
         };
       }
       if (/marka|bookmark|favorit|simpan provinsi/.test(q)) {
@@ -14928,6 +14855,14 @@
     document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => {
       btn.addEventListener('click', () => {
         SFX.click();
+        // Klik lagi tab DATA saat panel Sumber Data sedang tampil:
+        // panelnya menyusut (terlipat); klik sekali lagi membukanya
+        // kembali — sama seperti klik ulang tab panel data di tab Peta.
+        if (btn.dataset.view === 'stats' && state.view === 'stats') {
+          document.getElementById('mobileNav').classList.add('hidden');
+          toggleHomePanel(document.getElementById('statsSourceSection'));
+          return;
+        }
         switchView(btn.dataset.view, defaultPage(btn.dataset.view));
       });
     });
@@ -14951,10 +14886,6 @@
       btn.addEventListener('click', () => { SFX.click(); switchView('index'); });
     });
 
-    // Indeks Data: buka halaman panel yang dipilih
-    document.querySelectorAll('[data-jump-panel]').forEach(btn => {
-      btn.addEventListener('click', () => jumpToHomePanel(btn.dataset.jumpPanel));
-    });
     document.querySelectorAll('[data-goto-view]').forEach(btn => {
       btn.addEventListener('click', () => {
         SFX.click();
