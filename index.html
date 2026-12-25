@@ -986,6 +986,19 @@
       border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
     }
     body[data-theme="neon"] .home-panel .panel-head-icon { box-shadow: 3px 3px 0 #f472b6; }
+    /* Lipat/buka panel data: klik kepala panel (atau tombol LIPAT/BUKA)
+       menyusutkan panel menjadi kepala + ringkasan; klik lagi membukanya
+       kembali seperti semula. */
+    .home-panel .panel-head { cursor: pointer; }
+    .home-panel .panel-collapse-btn {
+      flex: none; min-height: 40px;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 10px; font-size: 10px;
+    }
+    .home-panel .panel-collapse-summary { display: none; }
+    .home-panel.is-collapsed > :not(.panel-head):not(.panel-collapse-summary) { display: none !important; }
+    .home-panel.is-collapsed .panel-collapse-summary { display: block; }
+    .home-panel.is-collapsed .panel-collapse-btn svg { transform: rotate(180deg); }
     .rank-row { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
     .rank-row .rank-bar { height: 12px; }
     /* Halaman per panel (v4.5): tiap tab utama punya bar halaman sendiri.
@@ -1259,7 +1272,7 @@
         </div>
         <div class="leading-tight">
           <div class="brand-title font-pixel text-[11px] sm:text-[13px] text-gold tracking-wide drop-shadow-[2px_2px_0_#000]">NUSANTARA QUEST</div>
-          <div class="brand-subtitle font-ui text-[10px] text-[#bfe3ec] hidden sm:block tracking-wider">ENSIKLOPEDIA INTERAKTIF • 38 PROVINSI • v4.5</div>
+          <div class="brand-subtitle font-ui text-[10px] text-[#bfe3ec] hidden sm:block tracking-wider">ENSIKLOPEDIA INTERAKTIF • 38 PROVINSI • v4.6</div>
         </div>
       </button>
 
@@ -2057,7 +2070,30 @@
           <h2 class="font-ui text-[13px] font-bold text-ink">ANGKA PER PROVINSI &amp; SUMBER</h2>
         </div>
         <p class="text-[18px] leading-tight text-[#4a4132]">Detail tiap provinsi — penduduk, luas, kepadatan, PDRB per kapita, pertumbuhan, UMP, rata-rata upah, IPM, kemiskinan, pengangguran, lama sekolah, dan harapan hidup beserta peringkat nasionalnya — ada di tab <strong class="text-ink">STATISTIK</strong> pada panel provinsi. Dua provinsi bisa dibandingkan berdampingan di halaman Bandingkan pada tab Jelajah.</p>
-        <p class="text-[16px] leading-tight text-[#5c5340] mt-2">Sumber: BPS — penduduk &amp; kepadatan (proyeksi pertengahan 2025), luas wilayah (2024), PDRB per kapita &amp; pertumbuhan ekonomi (2025, sangat sementara; PDRB per kapita = output daerah per warga, bukan gaji), upah Sakernas Februari 2026, IPM/lama sekolah/harapan hidup (2026), kemiskinan (Maret 2026), TPT Sakernas Agustus 2026. UMP 2026; jumlah wilayah Kemendagri. Atribusi peta &amp; koordinat ada di footer.</p>
+
+        <h3 class="font-ui text-[12px] font-bold text-ink mt-5 mb-1">SUMBER DATA &amp; ATRIBUSI</h3>
+        <dl class="text-[17px] leading-snug text-[#4a4132]">
+          <div class="py-2.5 border-t-2 border-dashed border-[#c9b98f] sm:grid sm:grid-cols-[190px_1fr] sm:gap-4">
+            <dt class="font-ui text-[11px] font-bold text-[#9a5f00] pt-1">STATISTIK PROVINSI</dt>
+            <dd>BPS — penduduk, kepadatan, rasio jenis kelamin &amp; laju pertumbuhan (proyeksi pertengahan 2025), luas wilayah (2024), PDRB per kapita &amp; pertumbuhan ekonomi (2025, sangat sementara; PDRB per kapita = output daerah per warga, bukan gaji), upah Sakernas Februari 2026, IPM/lama sekolah/harapan hidup (2026), kemiskinan (Maret 2026), TPT Sakernas Agustus 2026.</dd>
+          </div>
+          <div class="py-2.5 border-t-2 border-dashed border-[#c9b98f] sm:grid sm:grid-cols-[190px_1fr] sm:gap-4">
+            <dt class="font-ui text-[11px] font-bold text-[#9a5f00] pt-1">UMP &amp; WILAYAH</dt>
+            <dd>UMP 2026 (PP 49/2025, Kemnaker); kode &amp; jumlah wilayah Kemendagri; ibu kota &amp; zona waktu Indonesiabaik.id/Wikipedia. Data wilayah mengikuti pemekaran resmi.</dd>
+          </div>
+          <div class="py-2.5 border-t-2 border-dashed border-[#c9b98f] sm:grid sm:grid-cols-[190px_1fr] sm:gap-4">
+            <dt class="font-ui text-[11px] font-bold text-[#9a5f00] pt-1">KABUPATEN/KOTA (514)</dt>
+            <dd>Penduduk BPS 2025, luas &amp; ibu kota BPS Provinsi Dalam Angka, kode Kemendagri, koordinat pin emsifa/cahyadsn (lisensi MIT).</dd>
+          </div>
+          <div class="py-2.5 border-t-2 border-dashed border-[#c9b98f] sm:grid sm:grid-cols-[190px_1fr] sm:gap-4">
+            <dt class="font-ui text-[11px] font-bold text-[#9a5f00] pt-1">PETA</dt>
+            <dd><a class="underline decoration-[#9a5f00] underline-offset-2 hover:text-ink" href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" target="_blank" rel="noopener noreferrer">TopoJSON 38 provinsi</a> (CC BY 4.0).</dd>
+          </div>
+          <div class="py-2.5 border-t-2 border-dashed border-[#c9b98f] sm:grid sm:grid-cols-[190px_1fr] sm:gap-4">
+            <dt class="font-ui text-[11px] font-bold text-[#9a5f00] pt-1">BUDAYA &amp; BAHASA</dt>
+            <dd>Kemendikbudristek/Kemendikdasmen, Kemenparekraf, UNESCO, pemda, museum, jurnal, dan Wikipedia Bahasa Indonesia — contoh per kelompok budaya, bukan seragam provinsi; upacara yang ditampilkan yang publik.</dd>
+          </div>
+        </dl>
         <div class="flex flex-wrap gap-2 mt-4">
           <button data-goto-view="index" class="px-btn px-btn-teal px-4 py-2.5 text-[11px]">BUKA KODEKS</button>
           <button data-goto-view="explore" data-goto-page="bandingkan" class="px-btn px-btn-cream px-4 py-2.5 text-[11px]">BANDINGKAN DI JELAJAH</button>
@@ -2102,13 +2138,12 @@
   </main>
 
   <footer class="bg-[#172c36] border-t-4 border-ink text-[#cfeaf2]">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-2 text-[16px] leading-snug">
-      <div><span class="font-pixel text-[9px] text-gold">NUSANTARA QUEST v4.5</span> — Ensiklopedia interaktif 38 provinsi Indonesia.</div>
-      <div class="text-[#8ab8c7]">
-        Sumber data: BPS — penduduk, kepadatan, rasio jenis kelamin &amp; laju pertumbuhan (proyeksi pertengahan 2025), luas wilayah (2024), PDRB per kapita &amp; pertumbuhan ekonomi (2025, sangat sementara), upah Sakernas Februari 2026, IPM/lama sekolah/harapan hidup (2026), kemiskinan (Maret 2026), TPT Sakernas Agustus 2026. UMP 2026 (PP 49/2025, Kemnaker); kode &amp; jumlah wilayah Kemendagri; ibu kota &amp; zona waktu Indonesiabaik.id/Wikipedia.
-        Kabupaten/kota (514): penduduk BPS 2025, luas &amp; ibu kota BPS Provinsi Dalam Angka, kode Kemendagri, koordinat pin emsifa/cahyadsn (lisensi MIT). Peta: <a class="underline decoration-gold underline-offset-2 hover:text-gold" href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" target="_blank" rel="noopener noreferrer">TopoJSON 38 provinsi</a> (CC BY 4.0).
-        Budaya &amp; bahasa: Kemendikbudristek/Kemendikdasmen, Kemenparekraf, UNESCO, pemda, museum, jurnal, dan Wikipedia Bahasa Indonesia — contoh per kelompok budaya, bukan seragam provinsi; upacara yang ditampilkan yang publik. Data wilayah mengikuti pemekaran resmi.
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[17px] leading-snug">
+      <div class="max-w-3xl">
+        <h2 class="font-pixel text-[10px] leading-relaxed text-gold">TENTANG NUSANTARA QUEST <span class="text-[#8ab8c7]">v4.6</span></h2>
+        <p class="mt-2 text-[#cfeaf2]">Ensiklopedia interaktif 38 provinsi Indonesia bergaya retro RPG. Jelajahi peta dan 514 kabupaten/kota, kenali budaya tiap daerah, bandingkan statistik antarprovinsi, lalu uji pengetahuanmu lewat misi, kuis, dan tantangan bersama Yoona, teman penjelajahmu.</p>
       </div>
+      <button type="button" data-goto-view="stats" data-goto-page="sumber" class="px-btn px-btn-gold px-4 py-2.5 text-[11px] shrink-0 inline-flex items-center gap-1.5 self-start md:self-center"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> SUMBER DATA</button>
     </div>
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-4">
       <div class="border-t-2 border-dashed border-[#3e6473] pt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -4113,6 +4148,12 @@
     // saat halamannya dibuka.
     function pageSideEffects(view) {
       const page = state.page[view];
+      // Membuka halaman panel data selalu menampilkan panelnya utuh;
+      // melipatnya hanya lewat klik kepala panel / klik ulang tabnya.
+      if (view === 'map' && page && page.indexOf('panel-') === 0) {
+        const panel = document.getElementById(page);
+        if (panel && panel.classList.contains('is-collapsed')) setHomePanelCollapsed(panel, false);
+      }
       if (view === 'map' && page === 'peta' && state.geoFeatures) {
         setTimeout(() => resizeAndRefitMap(), 60);
       }
@@ -5987,7 +6028,14 @@
           event.stopPropagation();
           if (mapDragMoved) return;
           SFX.click();
-          showCityPopup(city);
+          // Klik penanda kota yang popup-nya sedang terbuka menutupnya lagi.
+          const popup = document.getElementById('cityPopup');
+          if (currentCity && currentCity.name === city.name && currentCity.code === city.code &&
+              popup && !popup.classList.contains('hidden')) {
+            hideCityPopup();
+          } else {
+            showCityPopup(city);
+          }
         });
         cityG.appendChild(g);
         return { g, city, label };
@@ -13061,6 +13109,59 @@
     // =========================================================================
     const homeExpanded = { pop: false, econ: false, social: false, wilayah: false };
 
+    // Lipat/buka panel data: klik kepala panel menyusutkannya menjadi
+    // kepala + ringkasan (data-panel-summary), klik lagi membukanya
+    // kembali seperti semula. Tombol LIPAT/BUKA di kepala panel dan klik
+    // ulang tab halaman panel yang sedang terbuka memakai toggle yang sama.
+    function setHomePanelCollapsed(panel, collapsed) {
+      if (!panel) return;
+      panel.classList.toggle('is-collapsed', collapsed);
+      const btn = panel.querySelector('.panel-collapse-btn');
+      if (btn) {
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        btn.setAttribute('aria-label', (collapsed ? 'Buka ' : 'Lipat ') + (panel.dataset.panelName || 'panel'));
+        const label = btn.querySelector('.panel-collapse-label');
+        if (label) label.textContent = collapsed ? 'BUKA' : 'LIPAT';
+      }
+      // Grafik Panel Wilayah perlu ukuran nyata setelah panel dibuka lagi.
+      if (!collapsed && panel.id === 'panel-wilayah' && !panel.classList.contains('is-page-hidden')) {
+        setTimeout(() => {
+          if (state.chartsInitialized) {
+            Object.values(state.charts).forEach(c => { if (c && c.resize) c.resize(); });
+          } else if (typeof renderCharts === 'function') renderCharts();
+        }, 60);
+      }
+    }
+    function toggleHomePanel(panel) {
+      if (!panel) return;
+      setHomePanelCollapsed(panel, !panel.classList.contains('is-collapsed'));
+    }
+    function initHomePanelCollapse() {
+      document.querySelectorAll('.home-panel').forEach(panel => {
+        const head = panel.querySelector('.panel-head');
+        if (!head || head.querySelector('.panel-collapse-btn')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'panel-collapse-btn px-btn px-btn-cream';
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', 'Lipat ' + (panel.dataset.panelName || 'panel'));
+        btn.title = 'Klik untuk melipat/membuka panel';
+        btn.innerHTML = '<span class="panel-collapse-label">LIPAT</span><i data-lucide="chevron-up" class="w-4 h-4" aria-hidden="true"></i>';
+        head.appendChild(btn);
+        const summary = document.createElement('p');
+        summary.className = 'panel-collapse-summary text-[17px] leading-snug text-[#5c5340] mt-2';
+        summary.textContent = panel.dataset.panelSummary || '';
+        head.after(summary);
+        // Klik di mana pun pada kepala panel (termasuk tombolnya, yang
+        // menggelembung ke sini) melipat/membuka panel — satu toggle saja.
+        head.addEventListener('click', () => {
+          SFX.click();
+          toggleHomePanel(panel);
+        });
+      });
+      lucide.createIcons();
+    }
+
     function summaryTile(label, value, sub) {
       return `
         <div class="px-inset p-3 min-w-0">
@@ -13997,7 +14098,7 @@
         return { text: 'Nusantara Quest © 2026 — dibuat oleh **[rezarexx](https://www.instagram.com/rezaisme10)** (Instagram [@rezaisme10](https://www.instagram.com/rezaisme10)). Hak cipta dilindungi, seperti tertulis di footer website.' };
       }
       if (/sumber data|data.*dari mana|referensi|datanya dari/.test(q)) {
-        return { text: 'Data bersumber resmi: BPS — penduduk & kepadatan proyeksi pertengahan 2025, luas 2024, PDRB per kapita & pertumbuhan ekonomi 2025 (sangat sementara), upah Sakernas Februari 2026, IPM/lama sekolah/harapan hidup 2026, kemiskinan Maret 2026, TPT Sakernas Agustus 2026. UMP 2026 (Kemnaker); kode & jumlah wilayah Kemendagri; 514 kabupaten/kota dari BPS/Kemendagri. Budaya dari Kemendikbudristek/Kemendikdasmen, Kemenparekraf, UNESCO, pemda, museum, jurnal, dan Wikipedia Bahasa Indonesia — contoh per kelompok budaya, bukan seragam provinsi. Atribusi peta & koordinat ada di footer.' };
+        return { text: 'Data bersumber resmi: BPS — penduduk & kepadatan proyeksi pertengahan 2025, luas 2024, PDRB per kapita & pertumbuhan ekonomi 2025 (sangat sementara), upah Sakernas Februari 2026, IPM/lama sekolah/harapan hidup 2026, kemiskinan Maret 2026, TPT Sakernas Agustus 2026. UMP 2026 (Kemnaker); kode & jumlah wilayah Kemendagri; 514 kabupaten/kota dari BPS/Kemendagri. Budaya dari Kemendikbudristek/Kemendikdasmen, Kemenparekraf, UNESCO, pemda, museum, jurnal, dan Wikipedia Bahasa Indonesia — contoh per kelompok budaya, bukan seragam provinsi. Atribusi peta & koordinat lengkap ada di halaman Angka & Sumber pada tab Data.' };
       }
       if (/berapa provinsi|jumlah provinsi|total provinsi|provinsi.*ada berapa/.test(q)) {
         return { text: 'Indonesia punya **38 provinsi**, termasuk empat provinsi hasil pemekaran Papua pada 2022. Semuanya ada di peta dan Kodeks website ini!' };
@@ -14435,7 +14536,7 @@
       }
       if (/panel data|tab data|statistik|peringkat.*panel/.test(q)) {
         return {
-          text: 'Panel Penduduk, Ekonomi, Sosial, Wilayah, dan Sorotan masing-masing halamannya sendiri di tab **PETA** (bar halaman di atas peta) berisi peringkat 38 provinsi; tombol LIHAT SEMUA 38 PROVINSI membuka daftar lengkapnya. Tab **DATA** di navigasi adalah indeks panel-panel ini.',
+          text: 'Panel Penduduk, Ekonomi, Sosial, Wilayah, dan Sorotan masing-masing halamannya sendiri di tab **PETA** (bar halaman di atas peta) berisi peringkat 38 provinsi; tombol LIHAT SEMUA 38 PROVINSI membuka daftar lengkapnya, dan klik kepala panel (atau klik lagi tab panelnya) melipat/membuka panel itu. Tab **DATA** di navigasi adalah indeks panel-panel ini.',
           actions: goto('stats', null, 'BUKA DATA')
         };
       }
@@ -14830,10 +14931,19 @@
         switchView(btn.dataset.view, defaultPage(btn.dataset.view));
       });
     });
+    initHomePanelCollapse();
     document.querySelectorAll('[data-page-view]').forEach(btn => {
       btn.addEventListener('click', () => {
         SFX.click();
-        showPage(btn.dataset.pageView, btn.dataset.page);
+        const view = btn.dataset.pageView;
+        const page = btn.dataset.page;
+        // Klik lagi tab panel data yang sedang terbuka: panelnya
+        // menyusut (terlipat); klik sekali lagi membukanya kembali.
+        if (view === 'map' && state.view === 'map' && state.page.map === page && page.indexOf('panel-') === 0) {
+          toggleHomePanel(document.getElementById(page));
+          return;
+        }
+        showPage(view, page);
       });
     });
 
