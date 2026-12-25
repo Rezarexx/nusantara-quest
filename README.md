@@ -6,12 +6,12 @@ Ensiklopedia interaktif 2D retro Indonesia: peta 38 provinsi, 514 kabupaten/kota
 
 ## Isi repositori
 
-- `index.html` — versi website (v1.2, membutuhkan internet/CDN). Versi Space yang live sudah lebih baru (v4.0).
+- `index.html` — versi website v4.0, satu file mandiri (aset tertanam, termasuk maskot Yoona).
 - `data/` — dataset riset beserta catatan sumbernya (`*-sumber.md`): konten provinsi, statistik, ekonomi, sosial, budaya, kabupaten/kota, dan koordinat ibu kota.
 - `RENCANA-LANJUTAN.md` — catatan pengembangan.
 - `tools/` — skrip patch versi website.
 
-Gambar maskot dan paket ZIP belum termasuk di repositori ini.
+Gambar maskot Yoona sudah tertanam di `index.html`; file PNG dan paket ZIP terpisah belum termasuk di repositori ini.
 
 ## Sumber data
 
