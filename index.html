@@ -1251,6 +1251,109 @@
       .px-btn { min-height: 42px; }
       .nav-tab-mobile { min-height: 44px; }
     }
+
+    /* =====================================================================
+       PERAPIAN LAYOUT & PANEL (v4.9)
+       Satu ritme jarak di semua halaman: gutter 12/24px, kepala halaman
+       selebar panel di bawahnya, jarak kepala→bar halaman→panel 16px,
+       padding panel seragam, kepala panel berlabel garis putus-putus,
+       tab halaman sama lebar, dan kontrol peta rata tepi. Tanpa mengubah
+       isi, data, atau perilaku apa pun.
+       ===================================================================== */
+
+    /* Kepala halaman: blok selebar panel, bukan kotak mengambang */
+    .view-head { display: block; width: 100%; min-width: 0; }
+    #view-index .view-head, #view-saved .view-head { flex: 1 1 auto; width: auto; }
+    #view-saved .view-head + div { align-items: center; }
+
+    /* Jarak bar halaman ke panel sama di Jelajah/Quest/Tas (16px) */
+    .view-section > .page-nav { margin-bottom: 16px; }
+
+    /* Tab halaman sama lebar; label panjang membungkus, tidak meluber */
+    .page-tab {
+      flex: 1 1 0; min-width: 0;
+      white-space: normal; line-height: 1.35; text-align: center;
+    }
+    @media (max-width: 639.98px) {
+      .page-tab { flex-basis: calc(33.333% - 6px); }
+    }
+
+    /* Kepala panel data: ikon & judul sejajar tengah, garis putus-putus
+       memisahkan kepala dari isi; saat dilipat garisnya hilang dan
+       ringkasan menempel rapi di bawah kepala. */
+    .home-panel .panel-head {
+      align-items: center;
+      margin-bottom: 0; padding-bottom: 12px;
+      border-bottom: 2px dashed rgba(154, 95, 0, 0.38);
+    }
+    .home-panel.is-collapsed .panel-head { padding-bottom: 0; border-bottom: 0; }
+    .home-panel .panel-collapse-summary { margin-top: 10px; }
+    body[data-theme="neon"] .home-panel .panel-head { border-bottom-color: rgba(34, 211, 238, 0.35); }
+    body[data-theme="gb"] .home-panel .panel-head { border-bottom-color: rgba(15, 56, 15, 0.45); }
+    body[data-theme="cozy"] .home-panel .panel-head { border-bottom-color: rgba(71, 51, 37, 0.3); }
+
+    /* Kepala sub-panel (Jelajah/Quest/Kartu Bagikan) memakai bahasa
+       visual yang sama dengan kepala panel data. */
+    .subpanel-head {
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(154, 95, 0, 0.38);
+    }
+    .subpanel-head + * { margin-top: 12px; }
+    body[data-theme="neon"] .subpanel-head { border-bottom-color: rgba(34, 211, 238, 0.35); }
+    body[data-theme="gb"] .subpanel-head { border-bottom-color: rgba(15, 56, 15, 0.45); }
+    body[data-theme="cozy"] .subpanel-head { border-bottom-color: rgba(71, 51, 37, 0.3); }
+
+    /* Panel hasil render Tas: jarak bawah sama dengan panel lain */
+    #collectionContainer > .px-box, #savedContainer > .px-box { margin-bottom: 20px; }
+
+    /* Kartu ringkasan panel: celah seragam, keterangan menempel di
+       dasar kartu sehingga baris kartu terlihat rata. */
+    [id$="Summary"] { gap: 12px; }
+    [id$="Summary"] > .px-inset { display: flex; flex-direction: column; }
+    [id$="Summary"] > .px-inset > :last-child { margin-top: auto; padding-top: 4px; }
+
+    /* Baris peringkat: medali & nomor sama lebar, bilah sejajar kolom
+       nama, sorotan lembut saat disentuh/diarahkan. */
+    .rank-row { padding-left: 8px; padding-right: 8px; }
+    .rank-row:hover { background: rgba(245, 184, 46, 0.16); }
+    .rank-row .rounded-full { width: 28px; }
+    .rank-row .rank-bar { margin-left: 72px; }
+    @media (max-width: 639.98px) {
+      .rank-row .rank-bar { margin-left: 0; }
+    }
+
+    /* Grid kartu budaya sama celahnya dengan grid Kodeks */
+    #cultureGrid { gap: 16px; }
+
+    /* Header: semua tombol ikon sama tinggi (40px) dan sejajar dengan
+       ikon merek; di HP tidak lagi kotak besar yang tidak seragam. */
+    header .px-btn { min-height: 40px; }
+    .nav-tab { min-height: 40px; }
+    @media (max-width: 1023.98px) {
+      header .px-btn {
+        height: 40px; min-width: 40px;
+        padding-left: 8px; padding-right: 8px;
+        justify-content: center;
+      }
+    }
+
+    /* Kontrol bawah peta (desktop): legenda dan baris chip kawasan
+       sama lebar dan rata tepi; chip mengisi barisnya, tidak ada chip
+       yatim di baris kedua. */
+    @media (min-width: 1024px) {
+      #view-map .map-bottom { max-width: min(920px, calc(100% - 140px)); }
+      #mapLegend { width: 100%; }
+      #view-map .map-bottom .region-chip,
+      #view-map .map-bottom #kabkotaPinToggle {
+        flex: 1 1 auto; text-align: center; justify-content: center;
+      }
+    }
+
+    /* Panel provinsi di layar sempit: tabbar & footer mengikuti
+       padding isi panel (16px), bukan 20px. */
+    @media (max-width: 1023.98px) {
+      #drTabbar, #drFooter { padding-left: 16px; padding-right: 16px; }
+    }
   </style>
 </head>
 <body data-theme="rpg" class="min-h-screen flex flex-col retro-bg text-ink">
@@ -1258,7 +1361,7 @@
 
   <!-- ==================== TOP RETRO GAME HUD ==================== -->
   <header class="sticky top-0 z-40 bg-[#172c36] border-b-4 border-ink shadow-[0_4px_0_rgba(0,0,0,0.28)]">
-    <div class="header-inner max-w-[1600px] mx-auto px-2 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+    <div class="header-inner max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
 
       <!-- Brand / Cartridge Logo -->
       <button id="brandBtn" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none group">
@@ -1267,7 +1370,7 @@
         </div>
         <div class="leading-tight">
           <div class="brand-title font-pixel text-[11px] sm:text-[13px] text-gold tracking-wide drop-shadow-[2px_2px_0_#000]">NUSANTARA QUEST</div>
-          <div class="brand-subtitle font-ui text-[10px] text-[#bfe3ec] hidden sm:block tracking-wider">ENSIKLOPEDIA INTERAKTIF • 38 PROVINSI • v4.8</div>
+          <div class="brand-subtitle font-ui text-[10px] text-[#bfe3ec] hidden sm:block tracking-wider">ENSIKLOPEDIA INTERAKTIF • 38 PROVINSI • v4.9</div>
         </div>
       </button>
 
@@ -1420,7 +1523,7 @@
       <!-- Bar halaman Peta & Panel Data (v4.5): peta dan tiap panel data
            adalah halaman sendiri; klik tombolnya untuk berpindah halaman. -->
       <nav class="page-nav-strip bg-[#172c36] border-b-4 border-ink" aria-label="Halaman peta dan panel data">
-        <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 page-nav" role="tablist" aria-label="Pilih halaman peta atau panel data">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 page-nav" role="tablist" aria-label="Pilih halaman peta atau panel data">
           <button type="button" role="tab" aria-selected="true" data-page-view="map" data-page="peta" class="page-tab px-btn px-btn-gold"><i data-lucide="map" class="w-3.5 h-3.5"></i> PETA</button>
           <button type="button" role="tab" aria-selected="false" data-page-view="map" data-page="panel-penduduk" class="page-tab px-btn px-btn-cream"><i data-lucide="users" class="w-3.5 h-3.5"></i> PENDUDUK</button>
           <button type="button" role="tab" aria-selected="false" data-page-view="map" data-page="panel-ekonomi" class="page-tab px-btn px-btn-cream"><i data-lucide="coins" class="w-3.5 h-3.5"></i> EKONOMI</button>
@@ -1606,7 +1709,7 @@
       </div>
 
       <!-- Retro Ticker Status Strip -->
-      <div id="mapTicker" class="bg-[#172c36] text-[#d9eef3] px-4 py-2 border-b-4 border-ink">
+      <div id="mapTicker" class="bg-[#172c36] text-[#d9eef3] px-3 sm:px-6 py-2 border-b-4 border-ink">
         <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[16px]">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
             <span class="font-pixel text-[9px] text-gold">RINGKASAN:</span>
@@ -1626,7 +1729,7 @@
         <div id="homePanelsGrid">
 
           <!-- Panel Penduduk -->
-          <article id="panel-penduduk" class="home-panel px-box p-4 sm:p-5" data-panel-name="Panel Penduduk" data-panel-summary="284,44 juta jiwa • terbanyak Jawa Barat (50,76 jt)">
+          <article id="panel-penduduk" class="home-panel px-box p-4 sm:p-6" data-panel-name="Panel Penduduk" data-panel-summary="284,44 juta jiwa • terbanyak Jawa Barat (50,76 jt)">
             <div class="panel-head flex items-start gap-3 mb-1">
               <div class="panel-head-icon" aria-hidden="true"><i data-lucide="users" class="w-6 h-6 stroke-[2.5]"></i></div>
               <div class="min-w-0 flex-1">
@@ -1641,7 +1744,7 @@
           </article>
 
           <!-- Panel Ekonomi -->
-          <article id="panel-ekonomi" class="home-panel px-box p-4 sm:p-5" data-panel-name="Panel Ekonomi" data-panel-summary="PDRB/kapita Rp83,7 jt • UMP tertinggi DKI Jakarta">
+          <article id="panel-ekonomi" class="home-panel px-box p-4 sm:p-6" data-panel-name="Panel Ekonomi" data-panel-summary="PDRB/kapita Rp83,7 jt • UMP tertinggi DKI Jakarta">
             <div class="panel-head flex items-start gap-3 mb-1">
               <div class="panel-head-icon" aria-hidden="true"><i data-lucide="coins" class="w-6 h-6 stroke-[2.5]"></i></div>
               <div class="min-w-0 flex-1">
@@ -1656,7 +1759,7 @@
 
 
           <!-- Panel Sosial (v2.0) -->
-          <article id="panel-sosial" class="home-panel px-box p-4 sm:p-5" data-panel-name="Panel Sosial" data-panel-summary="IPM 76,59 • kemiskinan 8,07% • harapan hidup 74,68 thn">
+          <article id="panel-sosial" class="home-panel px-box p-4 sm:p-6" data-panel-name="Panel Sosial" data-panel-summary="IPM 76,59 • kemiskinan 8,07% • harapan hidup 74,68 thn">
             <div class="panel-head flex items-start gap-3 mb-1">
               <div class="panel-head-icon" aria-hidden="true"><span class="flex items-center gap-0.5"><i data-lucide="heart" class="w-[18px] h-[18px] stroke-[2.5]"></i><i data-lucide="book-open" class="w-[18px] h-[18px] stroke-[2.5]"></i></span></div>
               <div class="min-w-0 flex-1">
@@ -1675,7 +1778,7 @@
           </article>
 
           <!-- Panel Wilayah -->
-          <article id="panel-wilayah" class="home-panel px-box p-4 sm:p-5" data-panel-name="Panel Wilayah" data-panel-summary="38 provinsi • 514 kab/kota • 83.762 desa/kelurahan">
+          <article id="panel-wilayah" class="home-panel px-box p-4 sm:p-6" data-panel-name="Panel Wilayah" data-panel-summary="38 provinsi • 514 kab/kota • 83.762 desa/kelurahan">
             <div class="panel-head flex items-start gap-3 mb-1">
               <div class="panel-head-icon" aria-hidden="true"><i data-lucide="map" class="w-6 h-6 stroke-[2.5]"></i></div>
               <div class="min-w-0 flex-1">
@@ -1740,7 +1843,7 @@
           </article>
 
           <!-- Panel Sorotan Hari Ini -->
-          <article id="panel-sorotan" class="home-panel px-box p-4 sm:p-5" data-panel-name="Sorotan Hari Ini" data-panel-summary="Provinsi hari ini &amp; tema mingguan">
+          <article id="panel-sorotan" class="home-panel px-box p-4 sm:p-6" data-panel-name="Sorotan Hari Ini" data-panel-summary="Provinsi hari ini &amp; tema mingguan">
             <div class="panel-head flex items-start gap-3 mb-1">
               <div class="panel-head-icon" aria-hidden="true"><i data-lucide="sunrise" class="w-6 h-6 stroke-[2.5]"></i></div>
               <div class="min-w-0 flex-1">
@@ -1757,18 +1860,18 @@
 
     <!-- ==================== VIEW 2: KODEKS / INDEKS PROVINSI ==================== -->
     <section id="view-index" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div class="px-box px-4 py-3">
+      <div class="flex flex-col md:flex-row md:items-stretch justify-between gap-3 mb-4">
+        <div class="view-head px-box px-4 sm:px-5 py-3.5">
           <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">KODEKS 38 PROVINSI</h1>
           <p class="text-[19px] text-[#4a4132] mt-1">Koleksi kartu ensiklopedia dari Sabang sampai Merauke. Buka untuk menambah XP!</p>
         </div>
-        <div class="px-box-dark px-3.5 py-2 font-ui text-[11px] text-gold w-fit" id="indexResultCount">
+        <div class="px-box-dark px-3.5 py-2 font-ui text-[11px] text-gold w-fit flex items-center" id="indexResultCount">
           38 / 38 PROVINSI
         </div>
       </div>
 
       <!-- Filters Bar -->
-      <div class="px-box p-3.5 sm:p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="px-box p-3.5 sm:p-4 mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="relative">
           <i data-lucide="search" class="w-4 h-4 text-ink absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input id="indexSearchInput" type="text" placeholder="Cari nama, ibu kota, lagu, alat musik, wisata, upacara..." class="px-input w-full pl-9 pr-3 py-1.5 text-lg" />
@@ -1811,7 +1914,7 @@
 
     <!-- ==================== VIEW 3: JELAJAH ENSIKLOPEDIA ==================== -->
     <section id="view-explore" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
-      <div class="px-box px-4 py-3 mb-4 inline-block">
+      <div class="view-head px-box px-4 sm:px-5 py-3.5 mb-4">
         <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">JELAJAH ENSIKLOPEDIA</h1>
         <p class="text-[19px] text-[#4a4132] mt-1">Tema mingguan, provinsi hari ini, fakta Nusantara, perbandingan antarprovinsi, dan penjelajah budaya — tiap topik halamannya sendiri. Misi, kuis, tantangan, dan leaderboard ada di tab QUEST.</p>
       </div>
@@ -1825,8 +1928,8 @@
         <button type="button" data-goto-view="quest" class="page-tab px-btn px-btn-cream"><i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> KE QUEST</button>
       </nav>
 
-      <div class="px-box p-4 sm:p-5 mb-5" id="weeklySection" style="scroll-margin-top:72px">
-        <div class="flex flex-wrap items-center gap-2 mb-1">
+      <div class="px-box p-4 sm:p-6 mb-5" id="weeklySection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex flex-wrap items-center gap-2">
           <i data-lucide="calendar-days" class="w-5 h-5 text-[#9a5f00]"></i>
           <h2 class="font-ui text-[13px] font-bold text-ink">TEMA MINGGUAN</h2>
           <span id="weeklyInfo" class="font-ui text-[10px] text-[#6d604a] ml-auto"></span>
@@ -1834,8 +1937,8 @@
         <div id="weeklyBody"></div>
       </div>
 
-      <div class="px-box p-4 sm:p-5 mb-5 is-page-hidden" id="dailySection" style="scroll-margin-top:72px">
-        <div class="flex flex-wrap items-center gap-2 mb-3">
+      <div class="px-box p-4 sm:p-6 mb-5 is-page-hidden" id="dailySection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex flex-wrap items-center gap-2">
           <i data-lucide="calendar-days" class="w-5 h-5 text-[#9a5f00]"></i>
           <h2 class="font-ui text-[13px] font-bold text-ink">PROVINSI HARI INI</h2>
           <span id="dailyDate" class="font-ui text-[10px] text-[#6d604a] ml-auto"></span>
@@ -1843,8 +1946,8 @@
         <div id="dailyCard"></div>
       </div>
 
-      <div class="px-box p-4 sm:p-5 flex flex-col mb-5 is-page-hidden" id="factSection" style="scroll-margin-top:72px">
-        <div class="flex items-center gap-2 mb-3">
+      <div class="px-box p-4 sm:p-6 flex flex-col mb-5 is-page-hidden" id="factSection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex items-center gap-2">
           <i data-lucide="lightbulb" class="w-5 h-5 text-[#9a5f00]"></i>
           <h2 class="font-ui text-[13px] font-bold text-ink">FAKTA NUSANTARA</h2>
           <span id="factCount" class="font-ui text-[10px] text-[#6d604a] ml-auto"></span>
@@ -1862,8 +1965,8 @@
         </div>
       </div>
 
-      <div class="px-box p-4 sm:p-5 mb-5 is-page-hidden" id="compareSection" style="scroll-margin-top:72px">
-        <div class="flex items-center gap-2 mb-1">
+      <div class="px-box p-4 sm:p-6 mb-5 is-page-hidden" id="compareSection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex items-center gap-2">
           <i data-lucide="scale" class="w-5 h-5 text-[#9a5f00]"></i>
           <h2 class="font-ui text-[13px] font-bold text-ink">BANDINGKAN DUA PROVINSI</h2>
         </div>
@@ -1875,8 +1978,8 @@
         <div id="compareResult"></div>
       </div>
 
-      <div class="px-box p-4 sm:p-5 is-page-hidden" id="cultureSection" style="scroll-margin-top:72px">
-        <div class="flex items-center gap-2 mb-1">
+      <div class="px-box p-4 sm:p-6 is-page-hidden" id="cultureSection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex items-center gap-2">
           <i data-lucide="landmark" class="w-5 h-5 text-[#9a5f00]"></i>
           <h2 class="font-ui text-[13px] font-bold text-ink">PENJELAJAH BUDAYA</h2>
         </div>
@@ -1909,7 +2012,7 @@
          (terbuka tanpa akun), Kuis Tebak Provinsi & Tantangan Bandingkan
          (terkunci sebelum masuk akun), dan Leaderboard. -->
     <section id="view-quest" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
-      <div class="px-box px-4 py-3 mb-4 inline-block">
+      <div class="view-head px-box px-4 sm:px-5 py-3.5 mb-4">
         <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">QUEST &amp; TANTANGAN</h1>
         <p class="text-[19px] text-[#4a4132] mt-1">Misi Petunjuk 14 misi terbuka untuk semua. Kuis Tebak Provinsi dan Tantangan Bandingkan terbuka setelah masuk akun penjelajah — skor terbaikmu masuk leaderboard. Tiap bagian halamannya sendiri.</p>
       </div>
@@ -1922,10 +2025,10 @@
         <button type="button" role="tab" aria-selected="false" data-page-view="quest" data-page="leaderboard" class="page-tab px-btn px-btn-cream"><i data-lucide="trophy" class="w-3.5 h-3.5"></i> LEADERBOARD</button>
       </nav>
 
-      <div class="px-box p-4 sm:p-5 mb-5 is-page-hidden" id="accountStrip" style="scroll-margin-top:72px"></div>
+      <div class="px-box p-4 sm:p-6 mb-5 is-page-hidden" id="accountStrip" style="scroll-margin-top:72px"></div>
 
-      <div class="px-box p-4 sm:p-5 mb-5" id="missionSection" style="scroll-margin-top:72px">
-        <div class="flex items-center gap-3.5 mb-2">
+      <div class="px-box p-4 sm:p-6 mb-5" id="missionSection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex items-center gap-3.5">
           <div class="w-12 h-12 sm:w-14 sm:h-14 bg-gold border-[3px] border-ink shadow-[3px_3px_0_rgba(0,0,0,0.35)] flex items-center justify-center shrink-0">
             <i data-lucide="scroll-text" class="w-7 h-7 sm:w-8 sm:h-8 text-ink"></i>
           </div>
@@ -1938,8 +2041,8 @@
         <div id="missionBody"></div>
       </div>
 
-      <div class="px-box p-4 sm:p-5 mb-5 is-page-hidden" id="quizSection" style="scroll-margin-top:72px">
-        <div class="flex items-center gap-3.5 mb-2">
+      <div class="px-box p-4 sm:p-6 mb-5 is-page-hidden" id="quizSection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex items-center gap-3.5">
           <div class="w-12 h-12 sm:w-14 sm:h-14 bg-gold border-[3px] border-ink shadow-[3px_3px_0_rgba(0,0,0,0.35)] flex items-center justify-center shrink-0">
             <i data-lucide="target" class="w-7 h-7 sm:w-8 sm:h-8 text-ink"></i>
           </div>
@@ -1952,8 +2055,8 @@
         <div id="quizBody"></div>
       </div>
 
-      <div class="px-box p-4 sm:p-5 mb-5 is-page-hidden" id="challengeSection" style="scroll-margin-top:72px">
-        <div class="flex items-center gap-3.5 mb-2">
+      <div class="px-box p-4 sm:p-6 mb-5 is-page-hidden" id="challengeSection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex items-center gap-3.5">
           <div class="w-12 h-12 sm:w-14 sm:h-14 bg-gold border-[3px] border-ink shadow-[3px_3px_0_rgba(0,0,0,0.35)] flex items-center justify-center shrink-0">
             <i data-lucide="scale" class="w-7 h-7 sm:w-8 sm:h-8 text-ink"></i>
           </div>
@@ -1966,8 +2069,8 @@
         <div id="challengeBody"></div>
       </div>
 
-      <div class="px-box p-4 sm:p-5 mb-5 is-page-hidden" id="leaderboardSection" style="scroll-margin-top:72px">
-        <div class="flex items-center gap-3.5 mb-2">
+      <div class="px-box p-4 sm:p-6 mb-5 is-page-hidden" id="leaderboardSection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex items-center gap-3.5">
           <div class="w-12 h-12 sm:w-14 sm:h-14 bg-gold border-[3px] border-ink shadow-[3px_3px_0_rgba(0,0,0,0.35)] flex items-center justify-center shrink-0">
             <i data-lucide="trophy" class="w-7 h-7 sm:w-8 sm:h-8 text-ink"></i>
           </div>
@@ -1989,7 +2092,7 @@
          tombol LIPAT/BUKA, klik lagi tab DATA, atau klik lagi tombol
          SUMBER DATA di footer saat halaman ini sedang tampil. -->
     <section id="view-stats" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
-      <div id="statsHeaderToggle" class="px-box px-4 py-3 mb-4 inline-block cursor-pointer" role="button" tabindex="0" aria-expanded="true" aria-controls="statsSourceSection" aria-label="Lipat Panel Sumber Data" title="Klik untuk melipat/membuka panel Sumber Data">
+      <div id="statsHeaderToggle" class="view-head px-box px-4 sm:px-5 py-3.5 mb-4 cursor-pointer" role="button" tabindex="0" aria-expanded="true" aria-controls="statsSourceSection" aria-label="Lipat Panel Sumber Data" title="Klik untuk melipat/membuka panel Sumber Data">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">SUMBER DATA</h1>
           <span id="statsHeaderToggleHint" class="font-ui text-[10px] font-bold text-[#9a5f00]">KLIK: LIPAT ▲</span>
@@ -1997,7 +2100,7 @@
         <p class="text-[19px] text-[#4a4132] mt-1">Sumber resmi di balik angka-angka Nusantara Quest — BPS, Kemendagri, Kemnaker, serta atribusi peta dan budaya, lengkap dengan periodenya.</p>
       </div>
 
-      <article class="home-panel px-box p-4 sm:p-5" id="statsSourceSection" data-panel-name="Panel Sumber Data" data-panel-summary="BPS • Kemendagri • Kemnaker • atribusi peta &amp; budaya">
+      <article class="home-panel px-box p-4 sm:p-6" id="statsSourceSection" data-panel-name="Panel Sumber Data" data-panel-summary="BPS • Kemendagri • Kemnaker • atribusi peta &amp; budaya">
         <div class="panel-head flex items-start gap-3 mb-1">
           <div class="panel-head-icon" aria-hidden="true"><i data-lucide="book-open" class="w-6 h-6 stroke-[2.5]"></i></div>
           <div class="min-w-0 flex-1">
@@ -2039,8 +2142,8 @@
 
     <!-- ==================== VIEW 5: TAS / TERSIMPAN ==================== -->
     <section id="view-saved" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
-        <div class="px-box px-4 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-stretch justify-between gap-3 mb-4">
+        <div class="view-head px-box px-4 sm:px-5 py-3.5">
           <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">TAS MARKA BUKU</h1>
           <p class="text-[19px] text-[#4a4132] mt-1">Koleksi cap &amp; badge, kartu bagikan, dan provinsi favoritmu — tiap bagian halamannya sendiri.</p>
         </div>
@@ -2059,8 +2162,8 @@
         <button type="button" role="tab" aria-selected="false" data-page-view="saved" data-page="marka" class="page-tab px-btn px-btn-cream"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i> MARKA BUKU</button>
       </nav>
       <div id="collectionContainer"></div>
-      <div class="px-box p-4 sm:p-5 mb-6 is-page-hidden" id="shareSection" style="scroll-margin-top:72px">
-        <div class="flex flex-wrap items-center gap-2 mb-1">
+      <div class="px-box p-4 sm:p-6 mb-6 is-page-hidden" id="shareSection" style="scroll-margin-top:72px">
+        <div class="subpanel-head flex flex-wrap items-center gap-2">
           <i data-lucide="share-2" class="w-5 h-5 text-[#9a5f00]"></i>
           <h2 class="font-pixel text-[12px] sm:text-[13px] text-ink leading-relaxed">KARTU BAGIKAN</h2>
           <span class="font-ui text-[10px] text-[#6d604a] ml-auto">KARTU POS RETRO • PNG 1080×1350</span>
@@ -2074,14 +2177,14 @@
   </main>
 
   <footer class="bg-[#172c36] border-t-4 border-ink text-[#cfeaf2]">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[17px] leading-snug">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center text-[17px] leading-snug">
       <div class="max-w-3xl">
-        <h2 class="font-pixel text-[10px] leading-relaxed text-gold">TENTANG NUSANTARA QUEST <span class="text-[#8ab8c7]">v4.8</span></h2>
+        <h2 class="font-pixel text-[10px] leading-relaxed text-gold">TENTANG NUSANTARA QUEST <span class="text-[#8ab8c7]">v4.9</span></h2>
         <p class="mt-2 text-[#cfeaf2]">Ensiklopedia interaktif 38 provinsi Indonesia bergaya retro RPG. Jelajahi peta dan 514 kabupaten/kota, kenali budaya tiap daerah, bandingkan statistik antarprovinsi, lalu uji pengetahuanmu lewat misi, kuis, dan tantangan bersama Yoona, teman penjelajahmu.</p>
       </div>
       <button type="button" data-goto-view="stats" data-goto-page="sumber" class="px-btn px-btn-gold px-4 py-2.5 text-[11px] shrink-0 inline-flex items-center gap-1.5 self-start md:self-center"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> SUMBER DATA</button>
     </div>
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-4">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 pb-4">
       <div class="border-t-2 border-dashed border-[#3e6473] pt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span aria-hidden="true" class="inline-block w-2.5 h-2.5 border-2 border-ink shrink-0" style="background:var(--gold)"></span>
         <p class="font-pixel text-[9px] leading-relaxed break-words" style="color:var(--gold)">© 2026 Nusantara Quest — dibuat oleh <a class="copyright-link" href="https://www.instagram.com/rezaisme10" target="_blank" rel="noopener noreferrer" aria-label="Instagram rezarexx (buka tab baru)">rezarexx</a>. Hak cipta dilindungi.</p>
@@ -2138,7 +2241,7 @@
     </div>
 
     <!-- Inventory-style Tabs -->
-    <div id="drTabbar" class="drawer-tabbar flex px-3 pt-2 gap-1.5 shrink-0">
+    <div id="drTabbar" class="drawer-tabbar flex px-5 pt-2 gap-1.5 shrink-0">
       <button data-dtab="ringkasan" class="drawer-tab flex-1 min-w-0 py-2 px-1 text-[9px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px] leading-tight">RINGKASAN</button>
       <button data-dtab="budaya" class="drawer-tab flex-1 min-w-0 py-2 px-1 text-[9px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px] leading-tight">BUDAYA</button>
       <button data-dtab="banding" class="drawer-tab flex-1 min-w-0 py-2 px-1 text-[9px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px] leading-tight">STATISTIK</button>
@@ -2149,7 +2252,7 @@
     <div id="drBody" class="flex-1 overflow-y-auto custom-scroll p-5 bg-parchment"></div>
 
     <!-- Drawer Footer Controls -->
-    <div id="drFooter" class="p-3.5 border-t-4 border-ink bg-cream flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div id="drFooter" class="px-5 py-3.5 border-t-4 border-ink bg-cream flex flex-wrap items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-1.5">
         <button id="drPrevBtn" class="px-btn px-btn-cream px-2.5 py-1.5 text-[10px] inline-flex items-center gap-1">
           <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> PREV
@@ -4830,7 +4933,7 @@
       }).join('');
 
       el.innerHTML = `
-        <div class="px-box p-4 sm:p-5 mb-6">
+        <div class="px-box p-4 sm:p-6 mb-6">
           <div class="flex flex-wrap items-center gap-2 mb-4">
             <i data-lucide="stamp" class="w-5 h-5 text-[#9a5f00]"></i>
             <h2 class="font-pixel text-[12px] sm:text-[13px] text-ink leading-relaxed">KOLEKSI CAP &amp; BADGE</h2>
