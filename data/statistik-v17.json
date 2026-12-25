@@ -1,0 +1,371 @@
+{
+ "metadata": {
+  "title": "Statistik provinsi Nusantara Quest v1.7",
+  "data_year": 2025,
+  "accessed": "2026-12-25",
+  "population_source": "BPS, tabel 'Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2025' — Hasil Proyeksi Penduduk Indonesia 2020–2050 hasil Sensus Penduduk 2020 (pertengahan tahun/Juni 2025). Satuan sumber ribu jiwa (1 desimal); population di sini = ribu jiwa × 1.000, jadi kelipatan 100 jiwa.",
+  "population_url": "https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMyMwMDAw/jumlah-penduduk--laju-pertumbuhan-penduduk--distribusi-persentase-penduduk--kepadatan-penduduk--rasio-jenis-kelamin-penduduk-menurut-provinsi.html?year=2025",
+  "area_source": "BPS, 'Luas Daerah dan Jumlah Pulau Menurut Provinsi, 2024' (juga tabel 1.1.1 Statistik Indonesia 2025), luas provinsi berdasarkan Keputusan Menteri Dalam Negeri Nomor 100.1.1-6117 Tahun 2022 — basis luas yang sama dengan catatan kaki tabel kepadatan BPS 2025, sehingga density konsisten dengan population/area_km2.",
+  "area_url": "https://www.bps.go.id/id/statistics-table/3/VUZwV01tSlpPVlpsWlRKbmMxcFhhSGhEVjFoUFFUMDkjMw==/luas-daerah-dan-jumlah-pulau-menurut-provinsi.html?year=2025",
+  "density_note": "density = angka resmi BPS 2025 (jiwa/km², bilangan bulat), bukan hitungan sendiri; terverifikasi sama dengan round(population/area_km2) untuk 38 provinsi.",
+  "sex_ratio_note": "sex_ratio = rasio jenis kelamin BPS 2025 (laki-laki per 100 perempuan), lengkap 38 provinsi dari tabel yang sama.",
+  "growth_rate_note": "growth_rate_percent = laju pertumbuhan penduduk rata-rata per tahun 2020 (September) ke 2025 (Juni) menurut BPS, bukan pertumbuhan tahun-ke-tahun 2025.",
+  "national_population_official": 284438800,
+  "national_population_sum_provinces": 284438600,
+  "national_area_official_km2": 1892410.09,
+  "national_area_sum_provinces_km2": 1892410.11,
+  "caveats": [
+   "population adalah proyeksi pertengahan 2025, bukan pencacahan; SUPAS 2025 (dirilis BPS 5 Mei 2026) mencatat total nasional 284.667.253 jiwa, sedikit berbeda karena metodologi survei.",
+   "Angka Dukcapil Kemendagri (administrasi) lebih tinggi dan tidak dicampur ke dataset ini.",
+   "Luas memakai Kepmendagri 100.1.1-6117/2022 agar konsisten dengan kepadatan BPS 2025. Kepmendagri 300.2.2-2138/2025 dan penghitungan BIG (Des 2024) memberi luas sedikit berbeda (total 1.890.179,78 km²; mis. Papua 81.383,32 vs 82.680,96 km², DKI Jakarta 661,53 vs 660,98 km²); BPS tabel luas 2025 memakai basis baru itu.",
+   "Provinsi pemekaran Papua 2022 (Papua Selatan, Papua Tengah, Papua Pegunungan, Papua Barat Daya) sudah tercakup penuh sebagai provinsi tersendiri di kedua tabel.",
+   "Kode provinsi mengikuti kode Kemendagri yang dipakai proyek (91 Papua Barat, 92 Papua)."
+  ],
+  "area_url_note": "URL seri tabel BPS yang sama (edisi 2025 memakai basis Kepmendagri 2025); nilai area_km2 dataset ini adalah edisi 2024 (basis Kepmendagri 100.1.1-6117/2022) sebagaimana dimuat juga sebagai tabel 1.1.1 Statistik Indonesia 2025.",
+  "area_values_crosscheck_url": "https://dataloka.id/humaniora/2116/daftar-provinsi-terluas-di-indonesia-2024-kalteng-teratas/"
+ },
+ "provinces": [
+  {
+   "code": "11",
+   "name": "Aceh",
+   "population": 5626000,
+   "area_km2": 56834.75,
+   "density": 99,
+   "sex_ratio": 100.9,
+   "growth_rate_percent": 1.37
+  },
+  {
+   "code": "12",
+   "name": "Sumatera Utara",
+   "population": 15785800,
+   "area_km2": 72460.74,
+   "density": 218,
+   "sex_ratio": 100.8,
+   "growth_rate_percent": 1.37
+  },
+  {
+   "code": "13",
+   "name": "Sumatera Barat",
+   "population": 5914300,
+   "area_km2": 42119.54,
+   "density": 140,
+   "sex_ratio": 101.5,
+   "growth_rate_percent": 1.41
+  },
+  {
+   "code": "14",
+   "name": "Riau",
+   "population": 6811200,
+   "area_km2": 89935.9,
+   "density": 76,
+   "sex_ratio": 104.3,
+   "growth_rate_percent": 1.34
+  },
+  {
+   "code": "15",
+   "name": "Jambi",
+   "population": 3768500,
+   "area_km2": 49026.58,
+   "density": 77,
+   "sex_ratio": 103.2,
+   "growth_rate_percent": 1.28
+  },
+  {
+   "code": "16",
+   "name": "Sumatera Selatan",
+   "population": 8928500,
+   "area_km2": 86771.68,
+   "density": 103,
+   "sex_ratio": 103.6,
+   "growth_rate_percent": 1.12
+  },
+  {
+   "code": "17",
+   "name": "Bengkulu",
+   "population": 2138000,
+   "area_km2": 20128.34,
+   "density": 106,
+   "sex_ratio": 104.2,
+   "growth_rate_percent": 1.3
+  },
+  {
+   "code": "18",
+   "name": "Lampung",
+   "population": 9522900,
+   "area_km2": 33570.26,
+   "density": 284,
+   "sex_ratio": 104.1,
+   "growth_rate_percent": 1.18
+  },
+  {
+   "code": "19",
+   "name": "Kepulauan Bangka Belitung",
+   "population": 1550800,
+   "area_km2": 16690.13,
+   "density": 93,
+   "sex_ratio": 105.2,
+   "growth_rate_percent": 1.34
+  },
+  {
+   "code": "21",
+   "name": "Kepulauan Riau",
+   "population": 2213500,
+   "area_km2": 8269.71,
+   "density": 268,
+   "sex_ratio": 103.1,
+   "growth_rate_percent": 1.48
+  },
+  {
+   "code": "31",
+   "name": "DKI Jakarta",
+   "population": 10678000,
+   "area_km2": 660.98,
+   "density": 16155,
+   "sex_ratio": 100.8,
+   "growth_rate_percent": 0.23
+  },
+  {
+   "code": "32",
+   "name": "Jawa Barat",
+   "population": 50759000,
+   "area_km2": 37044.86,
+   "density": 1370,
+   "sex_ratio": 102.4,
+   "growth_rate_percent": 1.06
+  },
+  {
+   "code": "33",
+   "name": "Jawa Tengah",
+   "population": 38233900,
+   "area_km2": 34337.49,
+   "density": 1113,
+   "sex_ratio": 100.9,
+   "growth_rate_percent": 0.97
+  },
+  {
+   "code": "34",
+   "name": "DI Yogyakarta",
+   "population": 3781500,
+   "area_km2": 3170.65,
+   "density": 1193,
+   "sex_ratio": 97.8,
+   "growth_rate_percent": 0.64
+  },
+  {
+   "code": "35",
+   "name": "Jawa Timur",
+   "population": 42089300,
+   "area_km2": 48036.84,
+   "density": 876,
+   "sex_ratio": 99.4,
+   "growth_rate_percent": 0.73
+  },
+  {
+   "code": "36",
+   "name": "Banten",
+   "population": 12537400,
+   "area_km2": 9352.77,
+   "density": 1341,
+   "sex_ratio": 103.3,
+   "growth_rate_percent": 1.1
+  },
+  {
+   "code": "51",
+   "name": "Bali",
+   "population": 4461300,
+   "area_km2": 5590.15,
+   "density": 798,
+   "sex_ratio": 100.4,
+   "growth_rate_percent": 0.69
+  },
+  {
+   "code": "52",
+   "name": "Nusa Tenggara Barat",
+   "population": 5731100,
+   "area_km2": 19675.89,
+   "density": 291,
+   "sex_ratio": 100.9,
+   "growth_rate_percent": 1.58
+  },
+  {
+   "code": "53",
+   "name": "Nusa Tenggara Timur",
+   "population": 5742600,
+   "area_km2": 46446.64,
+   "density": 124,
+   "sex_ratio": 100.0,
+   "growth_rate_percent": 1.6
+  },
+  {
+   "code": "61",
+   "name": "Kalimantan Barat",
+   "population": 5766000,
+   "area_km2": 147037.04,
+   "density": 39,
+   "sex_ratio": 105.3,
+   "growth_rate_percent": 1.33
+  },
+  {
+   "code": "62",
+   "name": "Kalimantan Tengah",
+   "population": 2845000,
+   "area_km2": 153443.91,
+   "density": 19,
+   "sex_ratio": 106.5,
+   "growth_rate_percent": 1.35
+  },
+  {
+   "code": "63",
+   "name": "Kalimantan Selatan",
+   "population": 4323300,
+   "area_km2": 37135.05,
+   "density": 116,
+   "sex_ratio": 102.2,
+   "growth_rate_percent": 1.26
+  },
+  {
+   "code": "64",
+   "name": "Kalimantan Timur",
+   "population": 4267600,
+   "area_km2": 126981.28,
+   "density": 34,
+   "sex_ratio": 106.8,
+   "growth_rate_percent": 2.67
+  },
+  {
+   "code": "65",
+   "name": "Kalimantan Utara",
+   "population": 749400,
+   "area_km2": 70101.18,
+   "density": 11,
+   "sex_ratio": 110.4,
+   "growth_rate_percent": 1.39
+  },
+  {
+   "code": "71",
+   "name": "Sulawesi Utara",
+   "population": 2721400,
+   "area_km2": 14500.28,
+   "density": 188,
+   "sex_ratio": 104.1,
+   "growth_rate_percent": 0.79
+  },
+  {
+   "code": "72",
+   "name": "Sulawesi Tengah",
+   "population": 3156100,
+   "area_km2": 61605.72,
+   "density": 51,
+   "sex_ratio": 105.1,
+   "growth_rate_percent": 1.18
+  },
+  {
+   "code": "73",
+   "name": "Sulawesi Selatan",
+   "population": 9563100,
+   "area_km2": 45330.55,
+   "density": 211,
+   "sex_ratio": 98.8,
+   "growth_rate_percent": 1.11
+  },
+  {
+   "code": "74",
+   "name": "Sulawesi Tenggara",
+   "population": 2836700,
+   "area_km2": 36159.71,
+   "density": 78,
+   "sex_ratio": 102.6,
+   "growth_rate_percent": 1.65
+  },
+  {
+   "code": "75",
+   "name": "Gorontalo",
+   "population": 1242200,
+   "area_km2": 12025.15,
+   "density": 103,
+   "sex_ratio": 101.6,
+   "growth_rate_percent": 1.24
+  },
+  {
+   "code": "76",
+   "name": "Sulawesi Barat",
+   "population": 1525300,
+   "area_km2": 16594.75,
+   "density": 92,
+   "sex_ratio": 102.7,
+   "growth_rate_percent": 1.53
+  },
+  {
+   "code": "81",
+   "name": "Maluku",
+   "population": 1970600,
+   "area_km2": 46158.27,
+   "density": 43,
+   "sex_ratio": 102.2,
+   "growth_rate_percent": 1.35
+  },
+  {
+   "code": "82",
+   "name": "Maluku Utara",
+   "population": 1373800,
+   "area_km2": 32998.7,
+   "density": 42,
+   "sex_ratio": 105.1,
+   "growth_rate_percent": 1.45
+  },
+  {
+   "code": "91",
+   "name": "Papua Barat",
+   "population": 587600,
+   "area_km2": 60275.31,
+   "density": 10,
+   "sex_ratio": 110.5,
+   "growth_rate_percent": 1.68
+  },
+  {
+   "code": "92",
+   "name": "Papua",
+   "population": 1073600,
+   "area_km2": 82680.96,
+   "density": 13,
+   "sex_ratio": 109.4,
+   "growth_rate_percent": 1.34
+  },
+  {
+   "code": "93",
+   "name": "Papua Selatan",
+   "population": 549700,
+   "area_km2": 117849.16,
+   "density": 5,
+   "sex_ratio": 107.7,
+   "growth_rate_percent": 1.44
+  },
+  {
+   "code": "94",
+   "name": "Papua Tengah",
+   "population": 1492300,
+   "area_km2": 61072.91,
+   "density": 24,
+   "sex_ratio": 113.5,
+   "growth_rate_percent": 1.49
+  },
+  {
+   "code": "95",
+   "name": "Papua Pegunungan",
+   "population": 1484900,
+   "area_km2": 51213.33,
+   "density": 29,
+   "sex_ratio": 114.0,
+   "growth_rate_percent": 1.39
+  },
+  {
+   "code": "96",
+   "name": "Papua Barat Daya",
+   "population": 636400,
+   "area_km2": 39122.95,
+   "density": 16,
+   "sex_ratio": 108.5,
+   "growth_rate_percent": 1.57
+  }
+ ]
+}

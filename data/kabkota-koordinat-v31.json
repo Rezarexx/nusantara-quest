@@ -1,0 +1,3663 @@
+{
+ "metadata": {
+  "dataset": "Koordinat ibu kota kabupaten/kota Nusantara Quest v3.1",
+  "total": 514,
+  "matched": 514,
+  "null": 0,
+  "reference_dataset": "kabkota-v30.json (code, name, capital mengikuti dataset acuan)",
+  "source": "API Wilayah Indonesia emsifa v2 (https://www.emsifa.com/api-wilayah-indonesia/v2/regencies/{kode_provinsi}.json), agregator data cahyadsn/wilayah; lat/lng kabupaten/kota adalah penanda ibu kota/pusat pemerintahan",
+  "license": "MIT (repo emsifa/api-wilayah-indonesia dan repo sumber cahyadsn); atribusi sumber data dicantumkan",
+  "accessed": "2026-12-25",
+  "crs": "WGS84",
+  "precision": "lat/lng dibulatkan 4 desimal, cukup untuk pin peta",
+  "code_mapping": "Kode dataset acuan dipertahankan. Di DKI Jakarta dan NTT urutan kode sumber (Kemendagri) berbeda dari dataset acuan, baris dicocokkan lewat nama daerah dan diberi note berisi kode sumber. Provinsi lain kode cocok langsung.",
+  "caveat": "Koordinat penanda ibu kota dari agregator terbuka (menurut FAQ sumber, lat/lng provinsi/kab-kota berasal dari Google Maps), bukan titik resmi BIG/Kemendagri dan bukan centroid wilayah. Beberapa nama ibu kota sumber adalah nama kecamatan pusat pemerintahan atau varian ejaan; diberi note."
+ },
+ "points": [
+  {
+   "code": "11.01",
+   "name": "Aceh Selatan",
+   "capital": "Tapaktuan",
+   "lat": 3.2548,
+   "lng": 97.1741
+  },
+  {
+   "code": "11.02",
+   "name": "Aceh Tenggara",
+   "capital": "Kutacane",
+   "lat": 3.4734,
+   "lng": 97.8192
+  },
+  {
+   "code": "11.03",
+   "name": "Aceh Timur",
+   "capital": "Idi Rayeuk",
+   "lat": 4.9327,
+   "lng": 97.7838
+  },
+  {
+   "code": "11.04",
+   "name": "Aceh Tengah",
+   "capital": "Takengon",
+   "lat": 4.6221,
+   "lng": 96.8457
+  },
+  {
+   "code": "11.05",
+   "name": "Aceh Barat",
+   "capital": "Meulaboh",
+   "lat": 4.153,
+   "lng": 96.1314
+  },
+  {
+   "code": "11.06",
+   "name": "Aceh Besar",
+   "capital": "Kota Jantho",
+   "lat": 5.2973,
+   "lng": 95.6109
+  },
+  {
+   "code": "11.07",
+   "name": "Pidie",
+   "capital": "Sigli",
+   "lat": 5.3676,
+   "lng": 95.9579
+  },
+  {
+   "code": "11.08",
+   "name": "Aceh Utara",
+   "capital": "Lhoksukon",
+   "lat": 5.0757,
+   "lng": 97.3026
+  },
+  {
+   "code": "11.09",
+   "name": "Simeulue",
+   "capital": "Sinabang",
+   "lat": 2.4614,
+   "lng": 96.3804
+  },
+  {
+   "code": "11.10",
+   "name": "Aceh Singkil",
+   "capital": "Singkil",
+   "lat": 2.2711,
+   "lng": 97.8153
+  },
+  {
+   "code": "11.11",
+   "name": "Bireuen",
+   "capital": "Bireuen",
+   "lat": 5.2076,
+   "lng": 96.7264
+  },
+  {
+   "code": "11.12",
+   "name": "Aceh Barat Daya",
+   "capital": "Blangpidie",
+   "lat": 3.7391,
+   "lng": 96.8515
+  },
+  {
+   "code": "11.13",
+   "name": "Gayo Lues",
+   "capital": "Blang Kejeren",
+   "lat": 3.9935,
+   "lng": 97.3245
+  },
+  {
+   "code": "11.14",
+   "name": "Aceh Jaya",
+   "capital": "Calang",
+   "lat": 4.6241,
+   "lng": 95.6168
+  },
+  {
+   "code": "11.15",
+   "name": "Nagan Raya",
+   "capital": "Suka Makmue",
+   "lat": 4.1694,
+   "lng": 96.3244
+  },
+  {
+   "code": "11.16",
+   "name": "Aceh Tamiang",
+   "capital": "Karang Baru",
+   "lat": 4.3013,
+   "lng": 98.0457
+  },
+  {
+   "code": "11.17",
+   "name": "Bener Meriah",
+   "capital": "Simpang Tiga Redelong",
+   "lat": 4.7028,
+   "lng": 96.862
+  },
+  {
+   "code": "11.18",
+   "name": "Pidie Jaya",
+   "capital": "Meureudu",
+   "lat": 5.2289,
+   "lng": 96.2448
+  },
+  {
+   "code": "11.71",
+   "name": "Banda Aceh",
+   "capital": "Banda Aceh",
+   "lat": 5.55,
+   "lng": 95.3178
+  },
+  {
+   "code": "11.72",
+   "name": "Sabang",
+   "capital": "Sabang",
+   "lat": 5.8927,
+   "lng": 95.3211
+  },
+  {
+   "code": "11.73",
+   "name": "Lhokseumawe",
+   "capital": "Lhokseumawe",
+   "lat": 5.1794,
+   "lng": 97.1489
+  },
+  {
+   "code": "11.74",
+   "name": "Langsa",
+   "capital": "Langsa",
+   "lat": 4.4695,
+   "lng": 97.9664
+  },
+  {
+   "code": "11.75",
+   "name": "Subulussalam",
+   "capital": "Subulussalam",
+   "lat": 2.6708,
+   "lng": 97.993
+  },
+  {
+   "code": "12.01",
+   "name": "Tapanuli Tengah",
+   "capital": "Pandan",
+   "lat": 1.6847,
+   "lng": 98.8277
+  },
+  {
+   "code": "12.02",
+   "name": "Tapanuli Utara",
+   "capital": "Tarutung",
+   "lat": 2.0218,
+   "lng": 98.9618
+  },
+  {
+   "code": "12.03",
+   "name": "Tapanuli Selatan",
+   "capital": "Sipirok",
+   "lat": 1.5197,
+   "lng": 99.3028
+  },
+  {
+   "code": "12.04",
+   "name": "Nias",
+   "capital": "Gido",
+   "lat": 1.2418,
+   "lng": 97.6499
+  },
+  {
+   "code": "12.05",
+   "name": "Langkat",
+   "capital": "Stabat",
+   "lat": 3.7427,
+   "lng": 98.4475
+  },
+  {
+   "code": "12.06",
+   "name": "Karo",
+   "capital": "Kabanjahe",
+   "lat": 3.1107,
+   "lng": 98.5013
+  },
+  {
+   "code": "12.07",
+   "name": "Deli Serdang",
+   "capital": "Lubuk Pakam",
+   "lat": 3.5507,
+   "lng": 98.8664
+  },
+  {
+   "code": "12.08",
+   "name": "Simalungun",
+   "capital": "Raya",
+   "lat": 2.9653,
+   "lng": 98.8621
+  },
+  {
+   "code": "12.09",
+   "name": "Asahan",
+   "capital": "Kisaran",
+   "lat": 2.9881,
+   "lng": 99.6128
+  },
+  {
+   "code": "12.10",
+   "name": "Labuhanbatu",
+   "capital": "Rantau Prapat",
+   "lat": 2.0701,
+   "lng": 99.8571
+  },
+  {
+   "code": "12.11",
+   "name": "Dairi",
+   "capital": "Sidikalang",
+   "lat": 2.748,
+   "lng": 98.314
+  },
+  {
+   "code": "12.12",
+   "name": "Toba",
+   "capital": "Balige",
+   "lat": 2.3318,
+   "lng": 99.051
+  },
+  {
+   "code": "12.13",
+   "name": "Mandailing Natal",
+   "capital": "Panyabungan",
+   "lat": 0.7967,
+   "lng": 99.5788
+  },
+  {
+   "code": "12.14",
+   "name": "Nias Selatan",
+   "capital": "Teluk Dalam",
+   "lat": 0.5834,
+   "lng": 97.7779
+  },
+  {
+   "code": "12.15",
+   "name": "Pakpak Bharat",
+   "capital": "Salak",
+   "lat": 2.5411,
+   "lng": 98.3226
+  },
+  {
+   "code": "12.16",
+   "name": "Humbang Hasundutan",
+   "capital": "Dolok Sanggul",
+   "lat": 2.2503,
+   "lng": 98.7905
+  },
+  {
+   "code": "12.17",
+   "name": "Samosir",
+   "capital": "Pangururan",
+   "lat": 2.5599,
+   "lng": 98.7224
+  },
+  {
+   "code": "12.18",
+   "name": "Serdang Bedagai",
+   "capital": "Sei Rampah",
+   "lat": 3.4913,
+   "lng": 99.1259
+  },
+  {
+   "code": "12.19",
+   "name": "Batu Bara",
+   "capital": "Lima Puluh",
+   "lat": 3.1718,
+   "lng": 99.421
+  },
+  {
+   "code": "12.20",
+   "name": "Padang Lawas Utara",
+   "capital": "Gunung Tua",
+   "lat": 1.4945,
+   "lng": 99.6197
+  },
+  {
+   "code": "12.21",
+   "name": "Padang Lawas",
+   "capital": "Sibuhuan",
+   "lat": 1.0556,
+   "lng": 99.7755
+  },
+  {
+   "code": "12.22",
+   "name": "Labuhanbatu Selatan",
+   "capital": "Kota Pinang",
+   "lat": 1.8682,
+   "lng": 100.0411
+  },
+  {
+   "code": "12.23",
+   "name": "Labuhanbatu Utara",
+   "capital": "Aek Kanopan",
+   "lat": 2.5628,
+   "lng": 99.6581
+  },
+  {
+   "code": "12.24",
+   "name": "Nias Utara",
+   "capital": "Lotu",
+   "lat": 1.3893,
+   "lng": 97.3814
+  },
+  {
+   "code": "12.25",
+   "name": "Nias Barat",
+   "capital": "Sirombu",
+   "lat": 0.999,
+   "lng": 97.4953,
+   "note": "Nama ibu kota di sumber: Lahomi; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "12.71",
+   "name": "Medan",
+   "capital": "Medan",
+   "lat": 3.5902,
+   "lng": 98.675
+  },
+  {
+   "code": "12.72",
+   "name": "Pematangsiantar",
+   "capital": "Pematangsiantar",
+   "lat": 2.9565,
+   "lng": 99.0618
+  },
+  {
+   "code": "12.73",
+   "name": "Sibolga",
+   "capital": "Sibolga",
+   "lat": 1.746,
+   "lng": 98.7756
+  },
+  {
+   "code": "12.74",
+   "name": "Tanjungbalai",
+   "capital": "Tanjungbalai",
+   "lat": 2.9478,
+   "lng": 99.7667
+  },
+  {
+   "code": "12.75",
+   "name": "Binjai",
+   "capital": "Binjai",
+   "lat": 3.603,
+   "lng": 98.4832
+  },
+  {
+   "code": "12.76",
+   "name": "Tebing Tinggi",
+   "capital": "Tebing Tinggi",
+   "lat": 3.3276,
+   "lng": 99.1663
+  },
+  {
+   "code": "12.77",
+   "name": "Padangsidimpuan",
+   "capital": "Padangsidimpuan",
+   "lat": 1.3776,
+   "lng": 99.2714
+  },
+  {
+   "code": "12.78",
+   "name": "Gunungsitoli",
+   "capital": "Gunungsitoli",
+   "lat": 1.2826,
+   "lng": 97.6135
+  },
+  {
+   "code": "13.01",
+   "name": "Pesisir Selatan",
+   "capital": "Painan",
+   "lat": -1.348,
+   "lng": 100.5777
+  },
+  {
+   "code": "13.02",
+   "name": "Solok",
+   "capital": "Arosuka",
+   "lat": -0.9516,
+   "lng": 100.6214
+  },
+  {
+   "code": "13.03",
+   "name": "Sijunjung",
+   "capital": "Muaro Sijunjung",
+   "lat": -0.6658,
+   "lng": 100.9446
+  },
+  {
+   "code": "13.04",
+   "name": "Tanah Datar",
+   "capital": "Batusangkar",
+   "lat": -0.4744,
+   "lng": 100.6234
+  },
+  {
+   "code": "13.05",
+   "name": "Padang Pariaman",
+   "capital": "Parik Malintang",
+   "lat": -0.621,
+   "lng": 100.3065,
+   "note": "Nama ibu kota di sumber: Parit Malintang; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "13.06",
+   "name": "Agam",
+   "capital": "Lubuk Basung",
+   "lat": -0.3152,
+   "lng": 100.0297
+  },
+  {
+   "code": "13.07",
+   "name": "Lima Puluh Kota",
+   "capital": "Sarilamak",
+   "lat": -0.1524,
+   "lng": 100.6607
+  },
+  {
+   "code": "13.08",
+   "name": "Pasaman",
+   "capital": "Lubuk Sikaping",
+   "lat": 0.1404,
+   "lng": 100.167
+  },
+  {
+   "code": "13.09",
+   "name": "Kepulauan Mentawai",
+   "capital": "Tua Pejat",
+   "lat": -2.0542,
+   "lng": 99.5805
+  },
+  {
+   "code": "13.10",
+   "name": "Dharmasraya",
+   "capital": "Pulau Punjung",
+   "lat": -0.953,
+   "lng": 101.4941
+  },
+  {
+   "code": "13.11",
+   "name": "Solok Selatan",
+   "capital": "Padang Aro",
+   "lat": -1.5562,
+   "lng": 101.2395
+  },
+  {
+   "code": "13.12",
+   "name": "Pasaman Barat",
+   "capital": "Simpang Empat",
+   "lat": 0.1104,
+   "lng": 99.8278,
+   "note": "Nama ibu kota di sumber: Simpang Ampek; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "13.71",
+   "name": "Padang",
+   "capital": "Padang",
+   "lat": -0.8759,
+   "lng": 100.3873
+  },
+  {
+   "code": "13.72",
+   "name": "Solok",
+   "capital": "Solok",
+   "lat": -0.7995,
+   "lng": 100.6528
+  },
+  {
+   "code": "13.73",
+   "name": "Sawahlunto",
+   "capital": "Sawahlunto",
+   "lat": -0.675,
+   "lng": 100.7675
+  },
+  {
+   "code": "13.74",
+   "name": "Padang Panjang",
+   "capital": "Padang Panjang",
+   "lat": -0.4621,
+   "lng": 100.3904
+  },
+  {
+   "code": "13.75",
+   "name": "Bukittinggi",
+   "capital": "Bukittinggi",
+   "lat": -0.2855,
+   "lng": 100.3678
+  },
+  {
+   "code": "13.76",
+   "name": "Payakumbuh",
+   "capital": "Payakumbuh",
+   "lat": -0.2225,
+   "lng": 100.632
+  },
+  {
+   "code": "13.77",
+   "name": "Pariaman",
+   "capital": "Pariaman",
+   "lat": -0.629,
+   "lng": 100.1377
+  },
+  {
+   "code": "14.01",
+   "name": "Kampar",
+   "capital": "Bangkinang",
+   "lat": 0.3139,
+   "lng": 101.018
+  },
+  {
+   "code": "14.02",
+   "name": "Indragiri Hulu",
+   "capital": "Rengat",
+   "lat": -0.393,
+   "lng": 102.4376
+  },
+  {
+   "code": "14.03",
+   "name": "Bengkalis",
+   "capital": "Bengkalis",
+   "lat": 1.4732,
+   "lng": 102.1133
+  },
+  {
+   "code": "14.04",
+   "name": "Indragiri Hilir",
+   "capital": "Tembilahan",
+   "lat": -0.3152,
+   "lng": 103.1579
+  },
+  {
+   "code": "14.05",
+   "name": "Pelalawan",
+   "capital": "Pangkalan Kerinci",
+   "lat": 0.3838,
+   "lng": 101.842
+  },
+  {
+   "code": "14.06",
+   "name": "Rokan Hulu",
+   "capital": "Pasir Pengaraian",
+   "lat": 0.8997,
+   "lng": 100.3074
+  },
+  {
+   "code": "14.07",
+   "name": "Rokan Hilir",
+   "capital": "Bagan Siapi-api",
+   "lat": 2.0995,
+   "lng": 100.8177
+  },
+  {
+   "code": "14.08",
+   "name": "Siak",
+   "capital": "Siak Sri Indrapura",
+   "lat": 0.8045,
+   "lng": 102.0203
+  },
+  {
+   "code": "14.09",
+   "name": "Kuantan Singingi",
+   "capital": "Teluk Kuantan",
+   "lat": -0.5053,
+   "lng": 101.5381,
+   "note": "Nama ibu kota di sumber: Taluk Kuantan; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "14.10",
+   "name": "Kepulauan Meranti",
+   "capital": "Selat Panjang",
+   "lat": 1.0007,
+   "lng": 102.7257
+  },
+  {
+   "code": "14.71",
+   "name": "Pekanbaru",
+   "capital": "Pekanbaru",
+   "lat": 0.5134,
+   "lng": 101.447
+  },
+  {
+   "code": "14.72",
+   "name": "Dumai",
+   "capital": "Dumai",
+   "lat": 1.6054,
+   "lng": 101.3917
+  },
+  {
+   "code": "15.01",
+   "name": "Kerinci",
+   "capital": "Siulak",
+   "lat": -2.0574,
+   "lng": 101.3885
+  },
+  {
+   "code": "15.02",
+   "name": "Merangin",
+   "capital": "Bangko",
+   "lat": -2.0601,
+   "lng": 102.2743
+  },
+  {
+   "code": "15.03",
+   "name": "Sarolangun",
+   "capital": "Sarolangun",
+   "lat": -2.3132,
+   "lng": 102.7504
+  },
+  {
+   "code": "15.04",
+   "name": "Batang Hari",
+   "capital": "Muara Bulian",
+   "lat": -1.6936,
+   "lng": 103.273
+  },
+  {
+   "code": "15.05",
+   "name": "Muaro Jambi",
+   "capital": "Sengeti",
+   "lat": -1.4483,
+   "lng": 103.5155
+  },
+  {
+   "code": "15.06",
+   "name": "Tanjung Jabung Barat",
+   "capital": "Kuala Tungkal",
+   "lat": -0.8267,
+   "lng": 103.4612
+  },
+  {
+   "code": "15.07",
+   "name": "Tanjung Jabung Timur",
+   "capital": "Muara Sabak",
+   "lat": -1.2062,
+   "lng": 103.7904
+  },
+  {
+   "code": "15.08",
+   "name": "Bungo",
+   "capital": "Muara Bungo",
+   "lat": -1.5163,
+   "lng": 102.1187
+  },
+  {
+   "code": "15.09",
+   "name": "Tebo",
+   "capital": "Muara Tebo",
+   "lat": -1.4662,
+   "lng": 102.3583
+  },
+  {
+   "code": "15.71",
+   "name": "Jambi",
+   "capital": "Jambi",
+   "lat": -1.6305,
+   "lng": 103.6073
+  },
+  {
+   "code": "15.72",
+   "name": "Sungai Penuh",
+   "capital": "Sungai Penuh",
+   "lat": -2.0709,
+   "lng": 101.3961
+  },
+  {
+   "code": "16.01",
+   "name": "Ogan Komering Ulu",
+   "capital": "Baturaja",
+   "lat": -4.1657,
+   "lng": 104.1978
+  },
+  {
+   "code": "16.02",
+   "name": "Ogan Komering Ilir",
+   "capital": "Kayu Agung",
+   "lat": -3.4116,
+   "lng": 104.823
+  },
+  {
+   "code": "16.03",
+   "name": "Muara Enim",
+   "capital": "Muara Enim",
+   "lat": -3.6556,
+   "lng": 103.777
+  },
+  {
+   "code": "16.04",
+   "name": "Lahat",
+   "capital": "Lahat",
+   "lat": -3.7782,
+   "lng": 103.5505
+  },
+  {
+   "code": "16.05",
+   "name": "Musi Rawas",
+   "capital": "Muara Beliti",
+   "lat": -3.2435,
+   "lng": 103.0116,
+   "note": "Nama ibu kota di sumber: Muara Beliti Baru; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "16.06",
+   "name": "Musi Banyuasin",
+   "capital": "Sekayu",
+   "lat": -2.8888,
+   "lng": 103.8402
+  },
+  {
+   "code": "16.07",
+   "name": "Banyuasin",
+   "capital": "Pangkalan Balai",
+   "lat": -2.9168,
+   "lng": 104.4066
+  },
+  {
+   "code": "16.08",
+   "name": "Ogan Komering Ulu Timur",
+   "capital": "Martapura",
+   "lat": -4.3688,
+   "lng": 104.3584
+  },
+  {
+   "code": "16.09",
+   "name": "Ogan Komering Ulu Selatan",
+   "capital": "Muara Dua",
+   "lat": -4.5323,
+   "lng": 104.0954
+  },
+  {
+   "code": "16.10",
+   "name": "Ogan Ilir",
+   "capital": "Indralaya",
+   "lat": -3.2606,
+   "lng": 104.6525
+  },
+  {
+   "code": "16.11",
+   "name": "Empat Lawang",
+   "capital": "Tebing Tinggi",
+   "lat": -3.6098,
+   "lng": 103.1028
+  },
+  {
+   "code": "16.12",
+   "name": "Penukal Abab Lematang Ilir",
+   "capital": "Talang Ubi",
+   "lat": -3.3099,
+   "lng": 103.8841
+  },
+  {
+   "code": "16.13",
+   "name": "Musi Rawas Utara",
+   "capital": "Muara Rupit",
+   "lat": -2.7347,
+   "lng": 102.9011,
+   "note": "Nama ibu kota di sumber: Rupit; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "16.71",
+   "name": "Palembang",
+   "capital": "Palembang",
+   "lat": -2.991,
+   "lng": 104.7568
+  },
+  {
+   "code": "16.72",
+   "name": "Pagar Alam",
+   "capital": "Pagar Alam",
+   "lat": -4.0393,
+   "lng": 103.197
+  },
+  {
+   "code": "16.73",
+   "name": "Lubuk Linggau",
+   "capital": "Lubuk Linggau",
+   "lat": -3.3258,
+   "lng": 102.8254
+  },
+  {
+   "code": "16.74",
+   "name": "Prabumulih",
+   "capital": "Prabumulih",
+   "lat": -3.3689,
+   "lng": 104.3084
+  },
+  {
+   "code": "17.01",
+   "name": "Bengkulu Selatan",
+   "capital": "Manna",
+   "lat": -4.4399,
+   "lng": 102.8952
+  },
+  {
+   "code": "17.02",
+   "name": "Rejang Lebong",
+   "capital": "Curup",
+   "lat": -3.478,
+   "lng": 102.5319
+  },
+  {
+   "code": "17.03",
+   "name": "Bengkulu Utara",
+   "capital": "Arga Makmur",
+   "lat": -3.4369,
+   "lng": 102.2018
+  },
+  {
+   "code": "17.04",
+   "name": "Kaur",
+   "capital": "Bintuhan",
+   "lat": -4.7591,
+   "lng": 103.3491
+  },
+  {
+   "code": "17.05",
+   "name": "Seluma",
+   "capital": "Tais",
+   "lat": -4.0776,
+   "lng": 102.5563
+  },
+  {
+   "code": "17.06",
+   "name": "Mukomuko",
+   "capital": "Mukomuko",
+   "lat": -2.5528,
+   "lng": 101.1042
+  },
+  {
+   "code": "17.07",
+   "name": "Lebong",
+   "capital": "Tubei",
+   "lat": -3.1574,
+   "lng": 102.1828,
+   "note": "Nama ibu kota di sumber: Muara Aman; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "17.08",
+   "name": "Kepahiang",
+   "capital": "Kepahiang",
+   "lat": -3.6251,
+   "lng": 102.5563
+  },
+  {
+   "code": "17.09",
+   "name": "Bengkulu Tengah",
+   "capital": "Karang Tinggi",
+   "lat": -3.7729,
+   "lng": 102.39
+  },
+  {
+   "code": "17.71",
+   "name": "Bengkulu",
+   "capital": "Bengkulu",
+   "lat": -3.7928,
+   "lng": 102.2608
+  },
+  {
+   "code": "18.01",
+   "name": "Lampung Selatan",
+   "capital": "Kalianda",
+   "lat": -5.7177,
+   "lng": 105.5853
+  },
+  {
+   "code": "18.02",
+   "name": "Lampung Tengah",
+   "capital": "Gunung Sugih",
+   "lat": -4.9772,
+   "lng": 105.2101
+  },
+  {
+   "code": "18.03",
+   "name": "Lampung Utara",
+   "capital": "Kotabumi",
+   "lat": -4.8292,
+   "lng": 104.8874
+  },
+  {
+   "code": "18.04",
+   "name": "Lampung Barat",
+   "capital": "Liwa",
+   "lat": -5.019,
+   "lng": 104.0608
+  },
+  {
+   "code": "18.05",
+   "name": "Tulang Bawang",
+   "capital": "Menggala",
+   "lat": -4.495,
+   "lng": 105.2202
+  },
+  {
+   "code": "18.06",
+   "name": "Tanggamus",
+   "capital": "Kota Agung",
+   "lat": -5.4807,
+   "lng": 104.6823
+  },
+  {
+   "code": "18.07",
+   "name": "Lampung Timur",
+   "capital": "Sukadana",
+   "lat": -5.0482,
+   "lng": 105.5283
+  },
+  {
+   "code": "18.08",
+   "name": "Way Kanan",
+   "capital": "Blambangan Umpu",
+   "lat": -4.5062,
+   "lng": 104.5113
+  },
+  {
+   "code": "18.09",
+   "name": "Pesawaran",
+   "capital": "Gedong Tataan",
+   "lat": -5.3975,
+   "lng": 105.0701
+  },
+  {
+   "code": "18.10",
+   "name": "Pringsewu",
+   "capital": "Pringsewu",
+   "lat": -5.3442,
+   "lng": 105.0064
+  },
+  {
+   "code": "18.11",
+   "name": "Mesuji",
+   "capital": "Wiralaga Mulya",
+   "lat": -3.8732,
+   "lng": 105.4279
+  },
+  {
+   "code": "18.12",
+   "name": "Tulang Bawang Barat",
+   "capital": "Panaragan",
+   "lat": -4.4994,
+   "lng": 105.1199,
+   "note": "Nama ibu kota di sumber: Tulang Bawang Tengah; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "18.13",
+   "name": "Pesisir Barat",
+   "capital": "Krui",
+   "lat": -5.1884,
+   "lng": 103.9346
+  },
+  {
+   "code": "18.71",
+   "name": "Bandar Lampung",
+   "capital": "Bandar Lampung",
+   "lat": -5.4296,
+   "lng": 105.2626
+  },
+  {
+   "code": "18.72",
+   "name": "Metro",
+   "capital": "Metro",
+   "lat": -5.1137,
+   "lng": 105.3069
+  },
+  {
+   "code": "19.01",
+   "name": "Bangka",
+   "capital": "Sungai Liat",
+   "lat": -1.8873,
+   "lng": 106.1048
+  },
+  {
+   "code": "19.02",
+   "name": "Belitung",
+   "capital": "Tanjung Pandan",
+   "lat": -2.7423,
+   "lng": 107.6543
+  },
+  {
+   "code": "19.03",
+   "name": "Bangka Selatan",
+   "capital": "Toboali",
+   "lat": -3.0197,
+   "lng": 106.5117
+  },
+  {
+   "code": "19.04",
+   "name": "Bangka Tengah",
+   "capital": "Koba",
+   "lat": -2.5153,
+   "lng": 106.4159
+  },
+  {
+   "code": "19.05",
+   "name": "Bangka Barat",
+   "capital": "Mentok",
+   "lat": -2.0586,
+   "lng": 105.2014,
+   "note": "Nama ibu kota di sumber: Muntok; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "19.06",
+   "name": "Belitung Timur",
+   "capital": "Manggar",
+   "lat": -2.8833,
+   "lng": 108.2393
+  },
+  {
+   "code": "19.71",
+   "name": "Pangkal Pinang",
+   "capital": "Pangkal Pinang",
+   "lat": -2.141,
+   "lng": 106.1159
+  },
+  {
+   "code": "21.01",
+   "name": "Bintan",
+   "capital": "Bandar Sri Bentan",
+   "lat": 1.0867,
+   "lng": 104.5021,
+   "note": "Nama ibu kota di sumber: Bandar Seri Bentan; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "21.02",
+   "name": "Karimun",
+   "capital": "Tanjung Balai Karimun",
+   "lat": 1.033,
+   "lng": 103.3758
+  },
+  {
+   "code": "21.03",
+   "name": "Natuna",
+   "capital": "Ranai",
+   "lat": 3.9234,
+   "lng": 108.3369
+  },
+  {
+   "code": "21.04",
+   "name": "Lingga",
+   "capital": "Daik",
+   "lat": -0.21,
+   "lng": 104.6047
+  },
+  {
+   "code": "21.05",
+   "name": "Kepulauan Anambas",
+   "capital": "Tarempa",
+   "lat": 3.2145,
+   "lng": 106.2487
+  },
+  {
+   "code": "21.71",
+   "name": "Batam",
+   "capital": "Batam",
+   "lat": 1.1287,
+   "lng": 104.0553
+  },
+  {
+   "code": "21.72",
+   "name": "Tanjungpinang",
+   "capital": "Tanjungpinang",
+   "lat": 0.9653,
+   "lng": 104.441
+  },
+  {
+   "code": "31.01",
+   "name": "Kepulauan Seribu",
+   "capital": "Pulau Pramuka",
+   "lat": -5.7465,
+   "lng": 106.6132
+  },
+  {
+   "code": "31.71",
+   "name": "Jakarta Selatan",
+   "capital": "Kebayoran Baru",
+   "lat": -6.2478,
+   "lng": 106.8076,
+   "note": "Kode sumber API 31.74 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "31.72",
+   "name": "Jakarta Timur",
+   "capital": "Cakung",
+   "lat": -6.2137,
+   "lng": 106.944,
+   "note": "Kode sumber API 31.75 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "31.73",
+   "name": "Jakarta Pusat",
+   "capital": "Menteng",
+   "lat": -6.1729,
+   "lng": 106.8187,
+   "note": "Kode sumber API 31.71 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "31.74",
+   "name": "Jakarta Barat",
+   "capital": "Kembangan",
+   "lat": -6.1843,
+   "lng": 106.7366,
+   "note": "Kode sumber API 31.73 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "31.75",
+   "name": "Jakarta Utara",
+   "capital": "Koja",
+   "lat": -6.12,
+   "lng": 106.8925,
+   "note": "Kode sumber API 31.72 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "32.01",
+   "name": "Bogor",
+   "capital": "Cibinong",
+   "lat": -6.4795,
+   "lng": 106.8247
+  },
+  {
+   "code": "32.02",
+   "name": "Sukabumi",
+   "capital": "Pelabuhan Ratu",
+   "lat": -6.9892,
+   "lng": 106.5502,
+   "note": "Nama ibu kota di sumber: Palabuhanratu; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "32.03",
+   "name": "Cianjur",
+   "capital": "Cianjur",
+   "lat": -6.8227,
+   "lng": 107.1395
+  },
+  {
+   "code": "32.04",
+   "name": "Bandung",
+   "capital": "Soreang",
+   "lat": -7.0219,
+   "lng": 107.5276
+  },
+  {
+   "code": "32.05",
+   "name": "Garut",
+   "capital": "Garut",
+   "lat": -7.2027,
+   "lng": 107.8861,
+   "note": "Nama ibu kota di sumber: Tarogong Kidul; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "32.06",
+   "name": "Tasikmalaya",
+   "capital": "Singaparna",
+   "lat": -7.361,
+   "lng": 108.1131
+  },
+  {
+   "code": "32.07",
+   "name": "Ciamis",
+   "capital": "Ciamis",
+   "lat": -7.3259,
+   "lng": 108.3514
+  },
+  {
+   "code": "32.08",
+   "name": "Kuningan",
+   "capital": "Kuningan",
+   "lat": -6.9759,
+   "lng": 108.4831
+  },
+  {
+   "code": "32.09",
+   "name": "Cirebon",
+   "capital": "Sumber",
+   "lat": -6.7645,
+   "lng": 108.4786
+  },
+  {
+   "code": "32.10",
+   "name": "Majalengka",
+   "capital": "Majalengka",
+   "lat": -6.8363,
+   "lng": 108.2276
+  },
+  {
+   "code": "32.11",
+   "name": "Sumedang",
+   "capital": "Sumedang",
+   "lat": -6.8612,
+   "lng": 107.9206,
+   "note": "Nama ibu kota di sumber: Sumedang Utara; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "32.12",
+   "name": "Indramayu",
+   "capital": "Indramayu",
+   "lat": -6.3271,
+   "lng": 108.3232
+  },
+  {
+   "code": "32.13",
+   "name": "Subang",
+   "capital": "Subang",
+   "lat": -6.5713,
+   "lng": 107.7624
+  },
+  {
+   "code": "32.14",
+   "name": "Purwakarta",
+   "capital": "Purwakarta",
+   "lat": -6.5562,
+   "lng": 107.4413
+  },
+  {
+   "code": "32.15",
+   "name": "Karawang",
+   "capital": "Karawang",
+   "lat": -6.3016,
+   "lng": 107.3049,
+   "note": "Nama ibu kota di sumber: Karawang Barat; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "32.16",
+   "name": "Bekasi",
+   "capital": "Cikarang",
+   "lat": -6.2474,
+   "lng": 107.1485,
+   "note": "Nama ibu kota di sumber: Cikarang Pusat; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "32.17",
+   "name": "Bandung Barat",
+   "capital": "Ngamprah",
+   "lat": -6.8652,
+   "lng": 107.492
+  },
+  {
+   "code": "32.18",
+   "name": "Pangandaran",
+   "capital": "Parigi",
+   "lat": -7.6151,
+   "lng": 108.4988
+  },
+  {
+   "code": "32.71",
+   "name": "Bogor",
+   "capital": "Bogor",
+   "lat": -6.5951,
+   "lng": 106.7941
+  },
+  {
+   "code": "32.72",
+   "name": "Sukabumi",
+   "capital": "Sukabumi",
+   "lat": -6.9176,
+   "lng": 106.9319
+  },
+  {
+   "code": "32.73",
+   "name": "Bandung",
+   "capital": "Bandung",
+   "lat": -6.9107,
+   "lng": 107.6099
+  },
+  {
+   "code": "32.74",
+   "name": "Cirebon",
+   "capital": "Cirebon",
+   "lat": -6.7067,
+   "lng": 108.5582
+  },
+  {
+   "code": "32.75",
+   "name": "Bekasi",
+   "capital": "Bekasi",
+   "lat": -6.236,
+   "lng": 106.9942
+  },
+  {
+   "code": "32.76",
+   "name": "Depok",
+   "capital": "Depok",
+   "lat": -6.3942,
+   "lng": 106.8227
+  },
+  {
+   "code": "32.77",
+   "name": "Cimahi",
+   "capital": "Cimahi",
+   "lat": -6.8708,
+   "lng": 107.5552
+  },
+  {
+   "code": "32.78",
+   "name": "Tasikmalaya",
+   "capital": "Tasikmalaya",
+   "lat": -7.3161,
+   "lng": 108.197
+  },
+  {
+   "code": "32.79",
+   "name": "Banjar",
+   "capital": "Banjar",
+   "lat": -7.3622,
+   "lng": 108.5596
+  },
+  {
+   "code": "33.01",
+   "name": "Cilacap",
+   "capital": "Cilacap",
+   "lat": -7.7256,
+   "lng": 109.0095
+  },
+  {
+   "code": "33.02",
+   "name": "Banyumas",
+   "capital": "Purwokerto",
+   "lat": -7.4228,
+   "lng": 109.2301
+  },
+  {
+   "code": "33.03",
+   "name": "Purbalingga",
+   "capital": "Purbalingga",
+   "lat": -7.3888,
+   "lng": 109.3641
+  },
+  {
+   "code": "33.04",
+   "name": "Banjarnegara",
+   "capital": "Banjarnegara",
+   "lat": -7.3957,
+   "lng": 109.6961
+  },
+  {
+   "code": "33.05",
+   "name": "Kebumen",
+   "capital": "Kebumen",
+   "lat": -7.6684,
+   "lng": 109.6537
+  },
+  {
+   "code": "33.06",
+   "name": "Purworejo",
+   "capital": "Purworejo",
+   "lat": -7.714,
+   "lng": 110.0083
+  },
+  {
+   "code": "33.07",
+   "name": "Wonosobo",
+   "capital": "Wonosobo",
+   "lat": -7.3583,
+   "lng": 109.9052
+  },
+  {
+   "code": "33.08",
+   "name": "Magelang",
+   "capital": "Mungkid",
+   "lat": -7.597,
+   "lng": 110.2235
+  },
+  {
+   "code": "33.09",
+   "name": "Boyolali",
+   "capital": "Boyolali",
+   "lat": -7.5457,
+   "lng": 110.6106
+  },
+  {
+   "code": "33.10",
+   "name": "Klaten",
+   "capital": "Klaten",
+   "lat": -7.7124,
+   "lng": 110.5921
+  },
+  {
+   "code": "33.11",
+   "name": "Sukoharjo",
+   "capital": "Sukoharjo",
+   "lat": -7.6646,
+   "lng": 110.8359
+  },
+  {
+   "code": "33.12",
+   "name": "Wonogiri",
+   "capital": "Wonogiri",
+   "lat": -7.8151,
+   "lng": 110.9257
+  },
+  {
+   "code": "33.13",
+   "name": "Karanganyar",
+   "capital": "Karanganyar",
+   "lat": -7.5955,
+   "lng": 110.9396
+  },
+  {
+   "code": "33.14",
+   "name": "Sragen",
+   "capital": "Sragen",
+   "lat": -7.4264,
+   "lng": 111.0232
+  },
+  {
+   "code": "33.15",
+   "name": "Grobogan",
+   "capital": "Purwodadi",
+   "lat": -7.0821,
+   "lng": 110.9174
+  },
+  {
+   "code": "33.16",
+   "name": "Blora",
+   "capital": "Blora",
+   "lat": -6.9697,
+   "lng": 111.4149
+  },
+  {
+   "code": "33.17",
+   "name": "Rembang",
+   "capital": "Rembang",
+   "lat": -6.7035,
+   "lng": 111.3426
+  },
+  {
+   "code": "33.18",
+   "name": "Pati",
+   "capital": "Pati",
+   "lat": -6.7522,
+   "lng": 111.0399
+  },
+  {
+   "code": "33.19",
+   "name": "Kudus",
+   "capital": "Kudus",
+   "lat": -6.8057,
+   "lng": 110.8422
+  },
+  {
+   "code": "33.20",
+   "name": "Jepara",
+   "capital": "Jepara",
+   "lat": -6.5901,
+   "lng": 110.6681
+  },
+  {
+   "code": "33.21",
+   "name": "Demak",
+   "capital": "Demak",
+   "lat": -6.8914,
+   "lng": 110.6384
+  },
+  {
+   "code": "33.22",
+   "name": "Semarang",
+   "capital": "Ungaran",
+   "lat": -7.129,
+   "lng": 110.4041
+  },
+  {
+   "code": "33.23",
+   "name": "Temanggung",
+   "capital": "Temanggung",
+   "lat": -7.3153,
+   "lng": 110.1819
+  },
+  {
+   "code": "33.24",
+   "name": "Kendal",
+   "capital": "Kendal",
+   "lat": -6.9228,
+   "lng": 110.2036
+  },
+  {
+   "code": "33.25",
+   "name": "Batang",
+   "capital": "Batang",
+   "lat": -6.9107,
+   "lng": 109.7297
+  },
+  {
+   "code": "33.26",
+   "name": "Pekalongan",
+   "capital": "Kajen",
+   "lat": -7.025,
+   "lng": 109.5911
+  },
+  {
+   "code": "33.27",
+   "name": "Pemalang",
+   "capital": "Pemalang",
+   "lat": -6.8932,
+   "lng": 109.3807
+  },
+  {
+   "code": "33.28",
+   "name": "Tegal",
+   "capital": "Slawi",
+   "lat": -6.9954,
+   "lng": 109.1279
+  },
+  {
+   "code": "33.29",
+   "name": "Brebes",
+   "capital": "Brebes",
+   "lat": -6.8701,
+   "lng": 109.0392
+  },
+  {
+   "code": "33.71",
+   "name": "Magelang",
+   "capital": "Magelang",
+   "lat": -7.5037,
+   "lng": 110.2215
+  },
+  {
+   "code": "33.72",
+   "name": "Surakarta",
+   "capital": "Surakarta",
+   "lat": -7.5693,
+   "lng": 110.8295
+  },
+  {
+   "code": "33.73",
+   "name": "Salatiga",
+   "capital": "Salatiga",
+   "lat": -7.3304,
+   "lng": 110.5008
+  },
+  {
+   "code": "33.74",
+   "name": "Semarang",
+   "capital": "Semarang",
+   "lat": -6.9817,
+   "lng": 110.4122
+  },
+  {
+   "code": "33.75",
+   "name": "Pekalongan",
+   "capital": "Pekalongan",
+   "lat": -6.8969,
+   "lng": 109.6621
+  },
+  {
+   "code": "33.76",
+   "name": "Tegal",
+   "capital": "Tegal",
+   "lat": -6.8704,
+   "lng": 109.1374
+  },
+  {
+   "code": "34.01",
+   "name": "Kulon Progo",
+   "capital": "Wates",
+   "lat": -7.8578,
+   "lng": 110.1592
+  },
+  {
+   "code": "34.02",
+   "name": "Bantul",
+   "capital": "Bantul",
+   "lat": -7.8862,
+   "lng": 110.3278
+  },
+  {
+   "code": "34.03",
+   "name": "Gunungkidul",
+   "capital": "Wonosari",
+   "lat": -7.9641,
+   "lng": 110.6015
+  },
+  {
+   "code": "34.04",
+   "name": "Sleman",
+   "capital": "Sleman",
+   "lat": -7.7165,
+   "lng": 110.3558
+  },
+  {
+   "code": "34.71",
+   "name": "Yogyakarta",
+   "capital": "Yogyakarta",
+   "lat": -7.7999,
+   "lng": 110.3914
+  },
+  {
+   "code": "35.01",
+   "name": "Pacitan",
+   "capital": "Pacitan",
+   "lat": -8.1945,
+   "lng": 111.1032
+  },
+  {
+   "code": "35.02",
+   "name": "Ponorogo",
+   "capital": "Ponorogo",
+   "lat": -7.8709,
+   "lng": 111.4625
+  },
+  {
+   "code": "35.03",
+   "name": "Trenggalek",
+   "capital": "Trenggalek",
+   "lat": -8.0479,
+   "lng": 111.7092
+  },
+  {
+   "code": "35.04",
+   "name": "Tulungagung",
+   "capital": "Tulungagung",
+   "lat": -8.0644,
+   "lng": 111.9007
+  },
+  {
+   "code": "35.05",
+   "name": "Blitar",
+   "capital": "Blitar",
+   "lat": -8.1239,
+   "lng": 112.2131,
+   "note": "Nama ibu kota di sumber: Kanigoro; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "35.06",
+   "name": "Kediri",
+   "capital": "Ngasem",
+   "lat": -7.8022,
+   "lng": 112.0411
+  },
+  {
+   "code": "35.07",
+   "name": "Malang",
+   "capital": "Kepanjen",
+   "lat": -8.1055,
+   "lng": 112.5733
+  },
+  {
+   "code": "35.08",
+   "name": "Lumajang",
+   "capital": "Lumajang",
+   "lat": -8.1352,
+   "lng": 113.2244
+  },
+  {
+   "code": "35.09",
+   "name": "Jember",
+   "capital": "Jember",
+   "lat": -8.1697,
+   "lng": 113.7022
+  },
+  {
+   "code": "35.10",
+   "name": "Banyuwangi",
+   "capital": "Banyuwangi",
+   "lat": -8.223,
+   "lng": 114.3664
+  },
+  {
+   "code": "35.11",
+   "name": "Bondowoso",
+   "capital": "Bondowoso",
+   "lat": -7.9144,
+   "lng": 113.8219
+  },
+  {
+   "code": "35.12",
+   "name": "Situbondo",
+   "capital": "Situbondo",
+   "lat": -7.7073,
+   "lng": 114.0018
+  },
+  {
+   "code": "35.13",
+   "name": "Probolinggo",
+   "capital": "Kraksaan",
+   "lat": -7.7618,
+   "lng": 113.416
+  },
+  {
+   "code": "35.14",
+   "name": "Pasuruan",
+   "capital": "Bangil",
+   "lat": -7.649,
+   "lng": 112.9052
+  },
+  {
+   "code": "35.15",
+   "name": "Sidoarjo",
+   "capital": "Sidoarjo",
+   "lat": -7.4472,
+   "lng": 112.7181
+  },
+  {
+   "code": "35.16",
+   "name": "Mojokerto",
+   "capital": "Mojosari",
+   "lat": -7.4628,
+   "lng": 112.4334
+  },
+  {
+   "code": "35.17",
+   "name": "Jombang",
+   "capital": "Jombang",
+   "lat": -7.5564,
+   "lng": 112.2346
+  },
+  {
+   "code": "35.18",
+   "name": "Nganjuk",
+   "capital": "Nganjuk",
+   "lat": -7.602,
+   "lng": 111.9019
+  },
+  {
+   "code": "35.19",
+   "name": "Madiun",
+   "capital": "Caruban",
+   "lat": -7.5385,
+   "lng": 111.6535
+  },
+  {
+   "code": "35.20",
+   "name": "Magetan",
+   "capital": "Magetan",
+   "lat": -7.6562,
+   "lng": 111.3293
+  },
+  {
+   "code": "35.21",
+   "name": "Ngawi",
+   "capital": "Ngawi",
+   "lat": -7.4013,
+   "lng": 111.4454
+  },
+  {
+   "code": "35.22",
+   "name": "Bojonegoro",
+   "capital": "Bojonegoro",
+   "lat": -7.1499,
+   "lng": 111.8815
+  },
+  {
+   "code": "35.23",
+   "name": "Tuban",
+   "capital": "Tuban",
+   "lat": -6.8961,
+   "lng": 112.0651
+  },
+  {
+   "code": "35.24",
+   "name": "Lamongan",
+   "capital": "Lamongan",
+   "lat": -7.121,
+   "lng": 112.4154
+  },
+  {
+   "code": "35.25",
+   "name": "Gresik",
+   "capital": "Gresik",
+   "lat": -7.1706,
+   "lng": 112.5997
+  },
+  {
+   "code": "35.26",
+   "name": "Bangkalan",
+   "capital": "Bangkalan",
+   "lat": -7.0464,
+   "lng": 112.7371
+  },
+  {
+   "code": "35.27",
+   "name": "Sampang",
+   "capital": "Sampang",
+   "lat": -7.1875,
+   "lng": 113.2373
+  },
+  {
+   "code": "35.28",
+   "name": "Pamekasan",
+   "capital": "Pamekasan",
+   "lat": -7.1569,
+   "lng": 113.4719
+  },
+  {
+   "code": "35.29",
+   "name": "Sumenep",
+   "capital": "Sumenep",
+   "lat": -7.014,
+   "lng": 113.8635
+  },
+  {
+   "code": "35.71",
+   "name": "Kediri",
+   "capital": "Kediri",
+   "lat": -7.8122,
+   "lng": 112.0143
+  },
+  {
+   "code": "35.72",
+   "name": "Blitar",
+   "capital": "Blitar",
+   "lat": -8.0992,
+   "lng": 112.1646
+  },
+  {
+   "code": "35.73",
+   "name": "Malang",
+   "capital": "Malang",
+   "lat": -7.9778,
+   "lng": 112.6338
+  },
+  {
+   "code": "35.74",
+   "name": "Probolinggo",
+   "capital": "Probolinggo",
+   "lat": -7.7537,
+   "lng": 113.2142
+  },
+  {
+   "code": "35.75",
+   "name": "Pasuruan",
+   "capital": "Pasuruan",
+   "lat": -7.6474,
+   "lng": 112.9086
+  },
+  {
+   "code": "35.76",
+   "name": "Mojokerto",
+   "capital": "Mojokerto",
+   "lat": -7.4628,
+   "lng": 112.4334
+  },
+  {
+   "code": "35.77",
+   "name": "Madiun",
+   "capital": "Madiun",
+   "lat": -7.6244,
+   "lng": 111.5206
+  },
+  {
+   "code": "35.78",
+   "name": "Surabaya",
+   "capital": "Surabaya",
+   "lat": -7.2589,
+   "lng": 112.747
+  },
+  {
+   "code": "35.79",
+   "name": "Batu",
+   "capital": "Batu",
+   "lat": -7.8625,
+   "lng": 112.5134
+  },
+  {
+   "code": "36.01",
+   "name": "Pandeglang",
+   "capital": "Pandeglang",
+   "lat": -6.3169,
+   "lng": 106.1148
+  },
+  {
+   "code": "36.02",
+   "name": "Lebak",
+   "capital": "Rangkasbitung",
+   "lat": -6.3608,
+   "lng": 106.2462
+  },
+  {
+   "code": "36.03",
+   "name": "Tangerang",
+   "capital": "Tigaraksa",
+   "lat": -6.2696,
+   "lng": 106.4844
+  },
+  {
+   "code": "36.04",
+   "name": "Serang",
+   "capital": "Ciruas",
+   "lat": -6.1153,
+   "lng": 106.152
+  },
+  {
+   "code": "36.71",
+   "name": "Tangerang",
+   "capital": "Tangerang",
+   "lat": -6.1644,
+   "lng": 106.6411
+  },
+  {
+   "code": "36.72",
+   "name": "Cilegon",
+   "capital": "Purwakarta",
+   "lat": -6.0098,
+   "lng": 106.0421
+  },
+  {
+   "code": "36.73",
+   "name": "Serang",
+   "capital": "Serang",
+   "lat": -6.1197,
+   "lng": 106.1735
+  },
+  {
+   "code": "36.74",
+   "name": "Tangerang Selatan",
+   "capital": "Ciputat",
+   "lat": -6.3216,
+   "lng": 106.7077
+  },
+  {
+   "code": "51.01",
+   "name": "Jembrana",
+   "capital": "Negara",
+   "lat": -8.3573,
+   "lng": 114.6369
+  },
+  {
+   "code": "51.02",
+   "name": "Tabanan",
+   "capital": "Singasana",
+   "lat": -8.5395,
+   "lng": 115.131
+  },
+  {
+   "code": "51.03",
+   "name": "Badung",
+   "capital": "Mangupura",
+   "lat": -8.6019,
+   "lng": 115.1791
+  },
+  {
+   "code": "51.04",
+   "name": "Gianyar",
+   "capital": "Gianyar",
+   "lat": -8.5409,
+   "lng": 115.3241
+  },
+  {
+   "code": "51.05",
+   "name": "Klungkung",
+   "capital": "Semarapura",
+   "lat": -8.5344,
+   "lng": 115.403
+  },
+  {
+   "code": "51.06",
+   "name": "Bangli",
+   "capital": "Bangli",
+   "lat": -8.4618,
+   "lng": 115.3525
+  },
+  {
+   "code": "51.07",
+   "name": "Karangasem",
+   "capital": "Amlapura",
+   "lat": -8.4388,
+   "lng": 115.6122
+  },
+  {
+   "code": "51.08",
+   "name": "Buleleng",
+   "capital": "Singaraja",
+   "lat": -8.1252,
+   "lng": 115.0928
+  },
+  {
+   "code": "51.71",
+   "name": "Denpasar",
+   "capital": "Denpasar",
+   "lat": -8.6545,
+   "lng": 115.2165
+  },
+  {
+   "code": "52.01",
+   "name": "Lombok Barat",
+   "capital": "Gerung",
+   "lat": -8.6814,
+   "lng": 116.1367
+  },
+  {
+   "code": "52.02",
+   "name": "Lombok Tengah",
+   "capital": "Praya",
+   "lat": -8.7061,
+   "lng": 116.27
+  },
+  {
+   "code": "52.03",
+   "name": "Lombok Timur",
+   "capital": "Selong",
+   "lat": -8.6509,
+   "lng": 116.5297
+  },
+  {
+   "code": "52.04",
+   "name": "Sumbawa",
+   "capital": "Sumbawa Besar",
+   "lat": -8.4895,
+   "lng": 117.4197
+  },
+  {
+   "code": "52.05",
+   "name": "Dompu",
+   "capital": "Dompu",
+   "lat": -8.5341,
+   "lng": 118.4647
+  },
+  {
+   "code": "52.06",
+   "name": "Bima",
+   "capital": "Woha",
+   "lat": -8.5565,
+   "lng": 118.6702
+  },
+  {
+   "code": "52.07",
+   "name": "Sumbawa Barat",
+   "capital": "Taliwang",
+   "lat": -8.7539,
+   "lng": 116.8543
+  },
+  {
+   "code": "52.08",
+   "name": "Lombok Utara",
+   "capital": "Tanjung",
+   "lat": -8.3563,
+   "lng": 116.1593
+  },
+  {
+   "code": "52.71",
+   "name": "Mataram",
+   "capital": "Mataram",
+   "lat": -8.5827,
+   "lng": 116.1081
+  },
+  {
+   "code": "52.72",
+   "name": "Bima",
+   "capital": "Raba",
+   "lat": -8.4617,
+   "lng": 118.7487
+  },
+  {
+   "code": "53.01",
+   "name": "Sumba Barat",
+   "capital": "Waikabubak",
+   "lat": -9.6473,
+   "lng": 119.394,
+   "note": "Kode sumber API 53.12 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.02",
+   "name": "Sumba Timur",
+   "capital": "Waingapu",
+   "lat": -9.6608,
+   "lng": 120.2613,
+   "note": "Kode sumber API 53.11 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.03",
+   "name": "Kupang",
+   "capital": "Kupang",
+   "lat": -10.0728,
+   "lng": 123.8645,
+   "note": "Kode sumber API 53.01 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.04",
+   "name": "Timor Tengah Selatan",
+   "capital": "Soe",
+   "lat": -9.8518,
+   "lng": 124.2665,
+   "note": "Kode sumber API 53.02 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.05",
+   "name": "Timor Tengah Utara",
+   "capital": "Kefamenanu",
+   "lat": -9.4569,
+   "lng": 124.4751,
+   "note": "Kode sumber API 53.03 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.06",
+   "name": "Belu",
+   "capital": "Atambua",
+   "lat": -9.1059,
+   "lng": 124.8736,
+   "note": "Kode sumber API 53.04 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.07",
+   "name": "Alor",
+   "capital": "Kalabahi",
+   "lat": -8.2093,
+   "lng": 124.5735,
+   "note": "Kode sumber API 53.05 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.08",
+   "name": "Lembata",
+   "capital": "Lewoleba",
+   "lat": -8.3599,
+   "lng": 123.4592,
+   "note": "Kode sumber API 53.13 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.09",
+   "name": "Flores Timur",
+   "capital": "Larantuka",
+   "lat": -8.3265,
+   "lng": 123.0031,
+   "note": "Kode sumber API 53.06 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.10",
+   "name": "Sikka",
+   "capital": "Maumere",
+   "lat": -8.6166,
+   "lng": 122.2081,
+   "note": "Kode sumber API 53.07 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.11",
+   "name": "Ende",
+   "capital": "Ende",
+   "lat": -8.8434,
+   "lng": 121.6622,
+   "note": "Kode sumber API 53.08 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.12",
+   "name": "Ngada",
+   "capital": "Bajawa",
+   "lat": -8.7852,
+   "lng": 120.9747,
+   "note": "Kode sumber API 53.09 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.13",
+   "name": "Manggarai",
+   "capital": "Ruteng",
+   "lat": -8.6114,
+   "lng": 120.4643,
+   "note": "Kode sumber API 53.10 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.14",
+   "name": "Rote Ndao",
+   "capital": "Baa",
+   "lat": -10.7578,
+   "lng": 123.0626
+  },
+  {
+   "code": "53.15",
+   "name": "Manggarai Barat",
+   "capital": "Labuan Bajo",
+   "lat": -8.496,
+   "lng": 119.8943
+  },
+  {
+   "code": "53.16",
+   "name": "Sumba Tengah",
+   "capital": "Waibakul",
+   "lat": -9.6227,
+   "lng": 119.6004,
+   "note": "Kode sumber API 53.17 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.17",
+   "name": "Sumba Barat Daya",
+   "capital": "Tambolaka",
+   "lat": -9.3917,
+   "lng": 119.181,
+   "note": "Kode sumber API 53.18 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.18",
+   "name": "Nagekeo",
+   "capital": "Mbay",
+   "lat": -8.5755,
+   "lng": 121.2811,
+   "note": "Kode sumber API 53.16 (urutan kode Kemendagri berbeda dari kode dataset acuan); dicocokkan lewat nama daerah."
+  },
+  {
+   "code": "53.19",
+   "name": "Manggarai Timur",
+   "capital": "Borong",
+   "lat": -8.7495,
+   "lng": 120.6086
+  },
+  {
+   "code": "53.20",
+   "name": "Sabu Raijua",
+   "capital": "Sabu Barat",
+   "lat": -10.4528,
+   "lng": 121.878,
+   "note": "Nama ibu kota di sumber: Seba; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "53.21",
+   "name": "Malaka",
+   "capital": "Malaka Tengah",
+   "lat": -9.4446,
+   "lng": 124.9176,
+   "note": "Nama ibu kota di sumber: Betun; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "53.71",
+   "name": "Kupang",
+   "capital": "Kupang",
+   "lat": -10.1539,
+   "lng": 123.6194
+  },
+  {
+   "code": "61.01",
+   "name": "Sambas",
+   "capital": "Sambas",
+   "lat": 1.3611,
+   "lng": 109.3285
+  },
+  {
+   "code": "61.02",
+   "name": "Mempawah",
+   "capital": "Mempawah",
+   "lat": 0.3507,
+   "lng": 108.9625
+  },
+  {
+   "code": "61.03",
+   "name": "Sanggau",
+   "capital": "Kapuas",
+   "lat": 0.1235,
+   "lng": 110.596
+  },
+  {
+   "code": "61.04",
+   "name": "Ketapang",
+   "capital": "Delta Pawan",
+   "lat": -1.8442,
+   "lng": 109.9789
+  },
+  {
+   "code": "61.05",
+   "name": "Sintang",
+   "capital": "Sintang",
+   "lat": 0.0787,
+   "lng": 111.4955
+  },
+  {
+   "code": "61.06",
+   "name": "Kapuas Hulu",
+   "capital": "Putussibau",
+   "lat": 0.8793,
+   "lng": 112.9254
+  },
+  {
+   "code": "61.07",
+   "name": "Bengkayang",
+   "capital": "Bengkayang",
+   "lat": 0.8691,
+   "lng": 109.4975
+  },
+  {
+   "code": "61.08",
+   "name": "Landak",
+   "capital": "Ngabang",
+   "lat": 0.3748,
+   "lng": 109.9383
+  },
+  {
+   "code": "61.09",
+   "name": "Sekadau",
+   "capital": "Sekadau",
+   "lat": 0.0072,
+   "lng": 110.9547
+  },
+  {
+   "code": "61.10",
+   "name": "Melawi",
+   "capital": "Nanga Pinoh",
+   "lat": -0.3769,
+   "lng": 111.7644
+  },
+  {
+   "code": "61.11",
+   "name": "Kayong Utara",
+   "capital": "Sukadana",
+   "lat": -1.2533,
+   "lng": 109.9544
+  },
+  {
+   "code": "61.12",
+   "name": "Kubu Raya",
+   "capital": "Sungai Raya",
+   "lat": -0.1269,
+   "lng": 109.404
+  },
+  {
+   "code": "61.71",
+   "name": "Pontianak",
+   "capital": "Pontianak",
+   "lat": -0.0221,
+   "lng": 109.3381
+  },
+  {
+   "code": "61.72",
+   "name": "Singkawang",
+   "capital": "Singkawang",
+   "lat": 0.9048,
+   "lng": 108.9774
+  },
+  {
+   "code": "62.01",
+   "name": "Kotawaringin Barat",
+   "capital": "Pangkalan Bun",
+   "lat": -2.6922,
+   "lng": 111.6343
+  },
+  {
+   "code": "62.02",
+   "name": "Kotawaringin Timur",
+   "capital": "Sampit",
+   "lat": -2.5375,
+   "lng": 112.941
+  },
+  {
+   "code": "62.03",
+   "name": "Kapuas",
+   "capital": "Kuala Kapuas",
+   "lat": -2.9645,
+   "lng": 114.4161
+  },
+  {
+   "code": "62.04",
+   "name": "Barito Selatan",
+   "capital": "Buntok",
+   "lat": -1.719,
+   "lng": 114.8451
+  },
+  {
+   "code": "62.05",
+   "name": "Barito Utara",
+   "capital": "Muara Teweh",
+   "lat": -0.9521,
+   "lng": 114.8985
+  },
+  {
+   "code": "62.06",
+   "name": "Katingan",
+   "capital": "Kasongan",
+   "lat": -1.8807,
+   "lng": 113.3992
+  },
+  {
+   "code": "62.07",
+   "name": "Seruyan",
+   "capital": "Kuala Pembuang",
+   "lat": -3.4138,
+   "lng": 112.5417
+  },
+  {
+   "code": "62.08",
+   "name": "Sukamara",
+   "capital": "Sukamara",
+   "lat": -2.7605,
+   "lng": 111.1766
+  },
+  {
+   "code": "62.09",
+   "name": "Lamandau",
+   "capital": "Nanga Bulik",
+   "lat": -2.1848,
+   "lng": 111.4276
+  },
+  {
+   "code": "62.10",
+   "name": "Gunung Mas",
+   "capital": "Kuala Kurun",
+   "lat": -1.1273,
+   "lng": 113.8439
+  },
+  {
+   "code": "62.11",
+   "name": "Pulang Pisau",
+   "capital": "Pulang Pisau",
+   "lat": -2.7164,
+   "lng": 114.3047
+  },
+  {
+   "code": "62.12",
+   "name": "Murung Raya",
+   "capital": "Puruk Cahu",
+   "lat": -0.6402,
+   "lng": 114.5687
+  },
+  {
+   "code": "62.13",
+   "name": "Barito Timur",
+   "capital": "Tamiang Layang",
+   "lat": -2.1153,
+   "lng": 115.1692
+  },
+  {
+   "code": "62.71",
+   "name": "Palangka Raya",
+   "capital": "Palangka Raya",
+   "lat": -2.174,
+   "lng": 113.8803
+  },
+  {
+   "code": "63.01",
+   "name": "Tanah Laut",
+   "capital": "Pelaihari",
+   "lat": -3.7995,
+   "lng": 114.7826
+  },
+  {
+   "code": "63.02",
+   "name": "Kotabaru",
+   "capital": "Kotabaru",
+   "lat": -3.2362,
+   "lng": 116.228
+  },
+  {
+   "code": "63.03",
+   "name": "Banjar",
+   "capital": "Martapura",
+   "lat": -3.4087,
+   "lng": 114.8482
+  },
+  {
+   "code": "63.04",
+   "name": "Barito Kuala",
+   "capital": "Marabahan",
+   "lat": -2.9783,
+   "lng": 114.7658
+  },
+  {
+   "code": "63.05",
+   "name": "Tapin",
+   "capital": "Rantau",
+   "lat": -2.9321,
+   "lng": 115.1633
+  },
+  {
+   "code": "63.06",
+   "name": "Hulu Sungai Selatan",
+   "capital": "Kandangan",
+   "lat": -2.7865,
+   "lng": 115.2659
+  },
+  {
+   "code": "63.07",
+   "name": "Hulu Sungai Tengah",
+   "capital": "Barabai",
+   "lat": -2.5848,
+   "lng": 115.3845
+  },
+  {
+   "code": "63.08",
+   "name": "Hulu Sungai Utara",
+   "capital": "Amuntai",
+   "lat": -2.4189,
+   "lng": 115.2543
+  },
+  {
+   "code": "63.09",
+   "name": "Tabalong",
+   "capital": "Tanjung",
+   "lat": -2.1644,
+   "lng": 115.3824
+  },
+  {
+   "code": "63.10",
+   "name": "Tanah Bumbu",
+   "capital": "Batulicin",
+   "lat": -3.4832,
+   "lng": 115.9468
+  },
+  {
+   "code": "63.11",
+   "name": "Balangan",
+   "capital": "Paringin",
+   "lat": -2.3636,
+   "lng": 115.4711
+  },
+  {
+   "code": "63.71",
+   "name": "Banjarmasin",
+   "capital": "Banjarmasin",
+   "lat": -3.3275,
+   "lng": 114.589
+  },
+  {
+   "code": "63.72",
+   "name": "Banjarbaru",
+   "capital": "Banjarbaru",
+   "lat": -3.4386,
+   "lng": 114.8311
+  },
+  {
+   "code": "64.01",
+   "name": "Paser",
+   "capital": "Tana Paser",
+   "lat": -1.9104,
+   "lng": 116.1913
+  },
+  {
+   "code": "64.02",
+   "name": "Kutai Kartanegara",
+   "capital": "Tenggarong",
+   "lat": -0.4428,
+   "lng": 116.9987
+  },
+  {
+   "code": "64.03",
+   "name": "Berau",
+   "capital": "Tanjung Redeb",
+   "lat": 2.15,
+   "lng": 117.5076
+  },
+  {
+   "code": "64.07",
+   "name": "Kutai Barat",
+   "capital": "Sendawar",
+   "lat": -0.2365,
+   "lng": 115.6964
+  },
+  {
+   "code": "64.08",
+   "name": "Kutai Timur",
+   "capital": "Sangatta",
+   "lat": 0.5257,
+   "lng": 117.6082
+  },
+  {
+   "code": "64.09",
+   "name": "Penajam Paser Utara",
+   "capital": "Penajam",
+   "lat": -1.3082,
+   "lng": 116.7269
+  },
+  {
+   "code": "64.11",
+   "name": "Mahakam Ulu",
+   "capital": "Long Bagun",
+   "lat": 0.5057,
+   "lng": 115.2708,
+   "note": "Nama ibu kota di sumber: Ujoh Bilang; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "64.71",
+   "name": "Balikpapan",
+   "capital": "Balikpapan",
+   "lat": -1.2763,
+   "lng": 116.8278
+  },
+  {
+   "code": "64.72",
+   "name": "Samarinda",
+   "capital": "Samarinda",
+   "lat": -0.4914,
+   "lng": 117.146
+  },
+  {
+   "code": "64.74",
+   "name": "Bontang",
+   "capital": "Bontang",
+   "lat": 0.0695,
+   "lng": 117.4442
+  },
+  {
+   "code": "65.01",
+   "name": "Bulungan",
+   "capital": "Tanjung Selor",
+   "lat": 2.8409,
+   "lng": 117.3981
+  },
+  {
+   "code": "65.02",
+   "name": "Malinau",
+   "capital": "Malinau Kota",
+   "lat": 3.5519,
+   "lng": 116.6221
+  },
+  {
+   "code": "65.03",
+   "name": "Nunukan",
+   "capital": "Nunukan",
+   "lat": 4.0771,
+   "lng": 117.7189
+  },
+  {
+   "code": "65.04",
+   "name": "Tana Tidung",
+   "capital": "Tideng Pale",
+   "lat": 3.6023,
+   "lng": 116.9028
+  },
+  {
+   "code": "65.71",
+   "name": "Tarakan",
+   "capital": "Tarakan",
+   "lat": 3.3137,
+   "lng": 117.6049
+  },
+  {
+   "code": "71.01",
+   "name": "Bolaang Mongondow",
+   "capital": "Lolak",
+   "lat": 0.8706,
+   "lng": 124.0244
+  },
+  {
+   "code": "71.02",
+   "name": "Minahasa",
+   "capital": "Tondano",
+   "lat": 1.3008,
+   "lng": 124.9109
+  },
+  {
+   "code": "71.03",
+   "name": "Kepulauan Sangihe",
+   "capital": "Tahuna",
+   "lat": 3.6125,
+   "lng": 125.4996
+  },
+  {
+   "code": "71.04",
+   "name": "Kepulauan Talaud",
+   "capital": "Melonguane",
+   "lat": 4.0058,
+   "lng": 126.6819
+  },
+  {
+   "code": "71.05",
+   "name": "Minahasa Selatan",
+   "capital": "Amurang",
+   "lat": 1.2133,
+   "lng": 124.5972
+  },
+  {
+   "code": "71.06",
+   "name": "Minahasa Utara",
+   "capital": "Airmadidi",
+   "lat": 1.4591,
+   "lng": 124.9747
+  },
+  {
+   "code": "71.07",
+   "name": "Minahasa Tenggara",
+   "capital": "Ratahan",
+   "lat": 1.0418,
+   "lng": 124.7976
+  },
+  {
+   "code": "71.08",
+   "name": "Bolaang Mongondow Utara",
+   "capital": "Boroko",
+   "lat": 0.9065,
+   "lng": 123.2591
+  },
+  {
+   "code": "71.09",
+   "name": "Kepulauan Siau Tagulandang Biaro",
+   "capital": "Ondong Siau",
+   "lat": 2.7446,
+   "lng": 125.3623
+  },
+  {
+   "code": "71.10",
+   "name": "Bolaang Mongondow Timur",
+   "capital": "Tutuyan",
+   "lat": 0.7685,
+   "lng": 124.6132
+  },
+  {
+   "code": "71.11",
+   "name": "Bolaang Mongondow Selatan",
+   "capital": "Bolang Uki",
+   "lat": 0.3835,
+   "lng": 124.0479,
+   "note": "Nama ibu kota di sumber: Molibagu; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "71.71",
+   "name": "Manado",
+   "capital": "Manado",
+   "lat": 1.4846,
+   "lng": 124.8491
+  },
+  {
+   "code": "71.72",
+   "name": "Bitung",
+   "capital": "Bitung",
+   "lat": 1.4454,
+   "lng": 125.182
+  },
+  {
+   "code": "71.73",
+   "name": "Tomohon",
+   "capital": "Tomohon",
+   "lat": 1.3145,
+   "lng": 124.8274
+  },
+  {
+   "code": "71.74",
+   "name": "Kotamobagu",
+   "capital": "Kotamobagu",
+   "lat": 0.7435,
+   "lng": 124.3127
+  },
+  {
+   "code": "72.01",
+   "name": "Banggai",
+   "capital": "Luwuk",
+   "lat": -0.9943,
+   "lng": 122.7885
+  },
+  {
+   "code": "72.02",
+   "name": "Poso",
+   "capital": "Poso Kota",
+   "lat": -1.3952,
+   "lng": 120.7548
+  },
+  {
+   "code": "72.03",
+   "name": "Donggala",
+   "capital": "Banawa",
+   "lat": -0.6785,
+   "lng": 119.7526
+  },
+  {
+   "code": "72.04",
+   "name": "Tolitoli",
+   "capital": "Baolan",
+   "lat": 1.0185,
+   "lng": 120.798
+  },
+  {
+   "code": "72.05",
+   "name": "Buol",
+   "capital": "Biau",
+   "lat": 1.1691,
+   "lng": 121.4098
+  },
+  {
+   "code": "72.06",
+   "name": "Morowali",
+   "capital": "Bungku",
+   "lat": -2.4809,
+   "lng": 121.9343
+  },
+  {
+   "code": "72.07",
+   "name": "Banggai Kepulauan",
+   "capital": "Salakan",
+   "lat": -1.3119,
+   "lng": 123.2984
+  },
+  {
+   "code": "72.08",
+   "name": "Parigi Moutong",
+   "capital": "Parigi",
+   "lat": -0.8054,
+   "lng": 120.1603
+  },
+  {
+   "code": "72.09",
+   "name": "Tojo Una-Una",
+   "capital": "Ampana",
+   "lat": -0.9147,
+   "lng": 121.5885
+  },
+  {
+   "code": "72.10",
+   "name": "Sigi",
+   "capital": "Bora",
+   "lat": -1.0474,
+   "lng": 119.9503,
+   "note": "Nama ibu kota di sumber: Sigi Biromaru; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "72.11",
+   "name": "Banggai Laut",
+   "capital": "Banggai",
+   "lat": -1.6063,
+   "lng": 123.4964
+  },
+  {
+   "code": "72.12",
+   "name": "Morowali Utara",
+   "capital": "Kolonodale",
+   "lat": -1.9773,
+   "lng": 121.3355
+  },
+  {
+   "code": "72.71",
+   "name": "Palu",
+   "capital": "Palu",
+   "lat": -0.9,
+   "lng": 119.891
+  },
+  {
+   "code": "73.01",
+   "name": "Kepulauan Selayar",
+   "capital": "Benteng",
+   "lat": -6.1202,
+   "lng": 120.4663
+  },
+  {
+   "code": "73.02",
+   "name": "Bulukumba",
+   "capital": "Bulukumba",
+   "lat": -5.5582,
+   "lng": 120.1931
+  },
+  {
+   "code": "73.03",
+   "name": "Bantaeng",
+   "capital": "Bantaeng",
+   "lat": -5.5532,
+   "lng": 119.9672
+  },
+  {
+   "code": "73.04",
+   "name": "Jeneponto",
+   "capital": "Bontosunggu",
+   "lat": -5.6769,
+   "lng": 119.7494
+  },
+  {
+   "code": "73.05",
+   "name": "Takalar",
+   "capital": "Pattallassang",
+   "lat": -5.4255,
+   "lng": 119.4406
+  },
+  {
+   "code": "73.06",
+   "name": "Gowa",
+   "capital": "Sungguminasa",
+   "lat": -5.1998,
+   "lng": 119.4532
+  },
+  {
+   "code": "73.07",
+   "name": "Sinjai",
+   "capital": "Sinjai",
+   "lat": -5.1199,
+   "lng": 120.2354,
+   "note": "Nama ibu kota di sumber: Balangnipa; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "73.08",
+   "name": "Bone",
+   "capital": "Watampone",
+   "lat": -4.5393,
+   "lng": 120.3093
+  },
+  {
+   "code": "73.09",
+   "name": "Maros",
+   "capital": "Turikale",
+   "lat": -5.0161,
+   "lng": 119.5745
+  },
+  {
+   "code": "73.10",
+   "name": "Pangkajene dan Kepulauan",
+   "capital": "Pangkajene",
+   "lat": -4.8457,
+   "lng": 119.5598
+  },
+  {
+   "code": "73.11",
+   "name": "Barru",
+   "capital": "Barru",
+   "lat": -4.414,
+   "lng": 119.6173
+  },
+  {
+   "code": "73.12",
+   "name": "Soppeng",
+   "capital": "Watansoppeng",
+   "lat": -4.3644,
+   "lng": 119.8978
+  },
+  {
+   "code": "73.13",
+   "name": "Wajo",
+   "capital": "Sengkang",
+   "lat": -4.1121,
+   "lng": 120.0272
+  },
+  {
+   "code": "73.14",
+   "name": "Sidenreng Rappang",
+   "capital": "Pangkajene Sidenreng",
+   "lat": -3.9331,
+   "lng": 119.7693
+  },
+  {
+   "code": "73.15",
+   "name": "Pinrang",
+   "capital": "Pinrang",
+   "lat": -3.8093,
+   "lng": 119.65
+  },
+  {
+   "code": "73.16",
+   "name": "Enrekang",
+   "capital": "Enrekang",
+   "lat": -3.5883,
+   "lng": 119.7703
+  },
+  {
+   "code": "73.17",
+   "name": "Luwu",
+   "capital": "Belopa",
+   "lat": -3.3947,
+   "lng": 120.3655
+  },
+  {
+   "code": "73.18",
+   "name": "Tana Toraja",
+   "capital": "Makale",
+   "lat": -3.0865,
+   "lng": 119.8571
+  },
+  {
+   "code": "73.22",
+   "name": "Luwu Utara",
+   "capital": "Masamba",
+   "lat": -2.5499,
+   "lng": 120.3462
+  },
+  {
+   "code": "73.24",
+   "name": "Luwu Timur",
+   "capital": "Malili",
+   "lat": -2.6162,
+   "lng": 121.1241
+  },
+  {
+   "code": "73.26",
+   "name": "Toraja Utara",
+   "capital": "Rantepao",
+   "lat": -2.9736,
+   "lng": 119.8948
+  },
+  {
+   "code": "73.71",
+   "name": "Makassar",
+   "capital": "Makassar",
+   "lat": -5.1332,
+   "lng": 119.4078
+  },
+  {
+   "code": "73.72",
+   "name": "Parepare",
+   "capital": "Parepare",
+   "lat": -4.0278,
+   "lng": 119.6333
+  },
+  {
+   "code": "73.73",
+   "name": "Palopo",
+   "capital": "Palopo",
+   "lat": -3.0084,
+   "lng": 120.2016
+  },
+  {
+   "code": "74.01",
+   "name": "Kolaka",
+   "capital": "Kolaka",
+   "lat": -4.0608,
+   "lng": 121.6161
+  },
+  {
+   "code": "74.02",
+   "name": "Konawe",
+   "capital": "Unaaha",
+   "lat": -3.8542,
+   "lng": 122.0427
+  },
+  {
+   "code": "74.03",
+   "name": "Muna",
+   "capital": "Raha",
+   "lat": -4.7979,
+   "lng": 122.719
+  },
+  {
+   "code": "74.04",
+   "name": "Buton",
+   "capital": "Pasarwajo",
+   "lat": -5.4958,
+   "lng": 122.8401
+  },
+  {
+   "code": "74.05",
+   "name": "Konawe Selatan",
+   "capital": "Andoolo",
+   "lat": -4.332,
+   "lng": 122.2813,
+   "note": "Nama ibu kota di sumber: Andolo; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "74.06",
+   "name": "Bombana",
+   "capital": "Rumbia",
+   "lat": -4.7472,
+   "lng": 122.0111
+  },
+  {
+   "code": "74.07",
+   "name": "Wakatobi",
+   "capital": "Wangi-Wangi",
+   "lat": -5.3285,
+   "lng": 123.5389
+  },
+  {
+   "code": "74.08",
+   "name": "Kolaka Utara",
+   "capital": "Lasusua",
+   "lat": -3.4901,
+   "lng": 120.8875
+  },
+  {
+   "code": "74.09",
+   "name": "Konawe Utara",
+   "capital": "Wanggudu",
+   "lat": -3.5124,
+   "lng": 122.1107
+  },
+  {
+   "code": "74.10",
+   "name": "Buton Utara",
+   "capital": "Buranga",
+   "lat": -4.801,
+   "lng": 122.9831
+  },
+  {
+   "code": "74.11",
+   "name": "Kolaka Timur",
+   "capital": "Tirawuta",
+   "lat": -4.0005,
+   "lng": 121.8619
+  },
+  {
+   "code": "74.12",
+   "name": "Konawe Kepulauan",
+   "capital": "Wawonii Barat",
+   "lat": -4.0526,
+   "lng": 122.9886,
+   "note": "Nama ibu kota di sumber: Langara; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "74.13",
+   "name": "Muna Barat",
+   "capital": "Sawerigadi",
+   "lat": -4.7917,
+   "lng": 122.4942
+  },
+  {
+   "code": "74.14",
+   "name": "Buton Tengah",
+   "capital": "Lakudo",
+   "lat": -5.3164,
+   "lng": 122.532,
+   "note": "Nama ibu kota di sumber: Labungkari; koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "74.15",
+   "name": "Buton Selatan",
+   "capital": "Batauga",
+   "lat": -5.6082,
+   "lng": 122.6006
+  },
+  {
+   "code": "74.71",
+   "name": "Kendari",
+   "capital": "Kendari",
+   "lat": -3.9729,
+   "lng": 122.5117
+  },
+  {
+   "code": "74.72",
+   "name": "Baubau",
+   "capital": "Baubau",
+   "lat": -5.4851,
+   "lng": 122.5848
+  },
+  {
+   "code": "75.01",
+   "name": "Gorontalo",
+   "capital": "Limboto",
+   "lat": 0.629,
+   "lng": 122.9809
+  },
+  {
+   "code": "75.02",
+   "name": "Boalemo",
+   "capital": "Tilamuta",
+   "lat": 0.5293,
+   "lng": 122.3475
+  },
+  {
+   "code": "75.03",
+   "name": "Bone Bolango",
+   "capital": "Suwawa",
+   "lat": 0.5574,
+   "lng": 123.1439
+  },
+  {
+   "code": "75.04",
+   "name": "Pohuwato",
+   "capital": "Marisa",
+   "lat": 0.7055,
+   "lng": 121.7195
+  },
+  {
+   "code": "75.05",
+   "name": "Gorontalo Utara",
+   "capital": "Kwandang",
+   "lat": 0.7909,
+   "lng": 122.8687
+  },
+  {
+   "code": "75.71",
+   "name": "Gorontalo",
+   "capital": "Gorontalo",
+   "lat": 0.5319,
+   "lng": 123.0595
+  },
+  {
+   "code": "76.01",
+   "name": "Pasangkayu",
+   "capital": "Pasangkayu",
+   "lat": -1.1737,
+   "lng": 119.3772
+  },
+  {
+   "code": "76.02",
+   "name": "Mamuju",
+   "capital": "Mamuju",
+   "lat": -2.6897,
+   "lng": 118.8845
+  },
+  {
+   "code": "76.03",
+   "name": "Mamasa",
+   "capital": "Mamasa",
+   "lat": -2.9556,
+   "lng": 119.3629
+  },
+  {
+   "code": "76.04",
+   "name": "Polewali Mandar",
+   "capital": "Polewali",
+   "lat": -3.4077,
+   "lng": 119.3112
+  },
+  {
+   "code": "76.05",
+   "name": "Majene",
+   "capital": "Banggae",
+   "lat": -3.5481,
+   "lng": 118.9593
+  },
+  {
+   "code": "76.06",
+   "name": "Mamuju Tengah",
+   "capital": "Tobadak",
+   "lat": -2.0819,
+   "lng": 119.301
+  },
+  {
+   "code": "81.01",
+   "name": "Maluku Tengah",
+   "capital": "Masohi",
+   "lat": -3.3043,
+   "lng": 128.9541
+  },
+  {
+   "code": "81.02",
+   "name": "Maluku Tenggara",
+   "capital": "Langgur",
+   "lat": -5.6829,
+   "lng": 132.7173
+  },
+  {
+   "code": "81.03",
+   "name": "Kepulauan Tanimbar",
+   "capital": "Saumlaki",
+   "lat": -7.9701,
+   "lng": 131.3123,
+   "note": "Nama ibu kota di sumber: (tidak ada); koordinat penanda ibu kota/pusat pemerintahan sumber."
+  },
+  {
+   "code": "81.04",
+   "name": "Buru",
+   "capital": "Namlea",
+   "lat": -3.2592,
+   "lng": 127.1028
+  },
+  {
+   "code": "81.05",
+   "name": "Seram Bagian Timur",
+   "capital": "Bula",
+   "lat": -3.1037,
+   "lng": 130.4886
+  },
+  {
+   "code": "81.06",
+   "name": "Seram Bagian Barat",
+   "capital": "Piru",
+   "lat": -3.0667,
+   "lng": 128.23
+  },
+  {
+   "code": "81.07",
+   "name": "Kepulauan Aru",
+   "capital": "Dobo",
+   "lat": -5.7752,
+   "lng": 134.2146
+  },
+  {
+   "code": "81.08",
+   "name": "Maluku Barat Daya",
+   "capital": "Tiakur",
+   "lat": -8.148,
+   "lng": 127.8016
+  },
+  {
+   "code": "81.09",
+   "name": "Buru Selatan",
+   "capital": "Namrole",
+   "lat": -3.8378,
+   "lng": 126.7343
+  },
+  {
+   "code": "81.71",
+   "name": "Ambon",
+   "capital": "Ambon",
+   "lat": -3.6943,
+   "lng": 128.1813
+  },
+  {
+   "code": "81.72",
+   "name": "Tual",
+   "capital": "Tual",
+   "lat": -5.6347,
+   "lng": 132.7517
+  },
+  {
+   "code": "82.01",
+   "name": "Halmahera Barat",
+   "capital": "Jailolo",
+   "lat": 1.0805,
+   "lng": 127.4802
+  },
+  {
+   "code": "82.02",
+   "name": "Halmahera Tengah",
+   "capital": "Weda",
+   "lat": 0.3304,
+   "lng": 127.8703
+  },
+  {
+   "code": "82.03",
+   "name": "Halmahera Utara",
+   "capital": "Tobelo",
+   "lat": 1.7282,
+   "lng": 127.9922
+  },
+  {
+   "code": "82.04",
+   "name": "Halmahera Selatan",
+   "capital": "Labuha",
+   "lat": -0.6455,
+   "lng": 127.505
+  },
+  {
+   "code": "82.05",
+   "name": "Kepulauan Sula",
+   "capital": "Sanana",
+   "lat": -2.007,
+   "lng": 125.9641
+  },
+  {
+   "code": "82.06",
+   "name": "Halmahera Timur",
+   "capital": "Maba",
+   "lat": 0.6774,
+   "lng": 128.2841
+  },
+  {
+   "code": "82.07",
+   "name": "Pulau Morotai",
+   "capital": "Daruba",
+   "lat": 2.0133,
+   "lng": 128.2837
+  },
+  {
+   "code": "82.08",
+   "name": "Pulau Taliabu",
+   "capital": "Bobong",
+   "lat": -1.9474,
+   "lng": 124.3872
+  },
+  {
+   "code": "82.71",
+   "name": "Ternate",
+   "capital": "Ternate",
+   "lat": 0.7858,
+   "lng": 127.3878
+  },
+  {
+   "code": "82.72",
+   "name": "Tidore Kepulauan",
+   "capital": "Soasio",
+   "lat": 0.6716,
+   "lng": 127.4467
+  },
+  {
+   "code": "92.02",
+   "name": "Manokwari",
+   "capital": "Manokwari",
+   "lat": -0.8908,
+   "lng": 134.0401
+  },
+  {
+   "code": "92.03",
+   "name": "Fakfak",
+   "capital": "Fakfak",
+   "lat": -2.9289,
+   "lng": 132.2936
+  },
+  {
+   "code": "92.06",
+   "name": "Teluk Bintuni",
+   "capital": "Bintuni",
+   "lat": -2.035,
+   "lng": 133.7318
+  },
+  {
+   "code": "92.07",
+   "name": "Teluk Wondama",
+   "capital": "Rasiei",
+   "lat": -2.8277,
+   "lng": 134.5357
+  },
+  {
+   "code": "92.08",
+   "name": "Kaimana",
+   "capital": "Kaimana",
+   "lat": -3.6397,
+   "lng": 133.7401
+  },
+  {
+   "code": "92.11",
+   "name": "Manokwari Selatan",
+   "capital": "Ransiki",
+   "lat": -1.5064,
+   "lng": 134.1686
+  },
+  {
+   "code": "92.12",
+   "name": "Pegunungan Arfak",
+   "capital": "Anggi",
+   "lat": -1.325,
+   "lng": 133.9166
+  },
+  {
+   "code": "91.03",
+   "name": "Jayapura",
+   "capital": "Sentani",
+   "lat": -2.5499,
+   "lng": 140.4771
+  },
+  {
+   "code": "91.05",
+   "name": "Kepulauan Yapen",
+   "capital": "Serui",
+   "lat": -1.8741,
+   "lng": 136.2371
+  },
+  {
+   "code": "91.06",
+   "name": "Biak Numfor",
+   "capital": "Biak",
+   "lat": -1.1707,
+   "lng": 136.0902
+  },
+  {
+   "code": "91.10",
+   "name": "Sarmi",
+   "capital": "Sarmi",
+   "lat": -1.8686,
+   "lng": 138.7442
+  },
+  {
+   "code": "91.11",
+   "name": "Keerom",
+   "capital": "Waris",
+   "lat": -2.9087,
+   "lng": 140.7733
+  },
+  {
+   "code": "91.15",
+   "name": "Waropen",
+   "capital": "Botawa",
+   "lat": -2.2408,
+   "lng": 136.3795
+  },
+  {
+   "code": "91.19",
+   "name": "Supiori",
+   "capital": "Sorendiweri",
+   "lat": -0.7307,
+   "lng": 135.7326
+  },
+  {
+   "code": "91.20",
+   "name": "Mamberamo Raya",
+   "capital": "Burmeso",
+   "lat": -2.3708,
+   "lng": 138.0499
+  },
+  {
+   "code": "91.71",
+   "name": "Jayapura",
+   "capital": "Jayapura",
+   "lat": -2.5626,
+   "lng": 140.6926
+  },
+  {
+   "code": "93.01",
+   "name": "Merauke",
+   "capital": "Merauke",
+   "lat": -8.5087,
+   "lng": 140.4097
+  },
+  {
+   "code": "93.02",
+   "name": "Boven Digoel",
+   "capital": "Tanah Merah",
+   "lat": -6.1004,
+   "lng": 140.3206
+  },
+  {
+   "code": "93.03",
+   "name": "Mappi",
+   "capital": "Kepi",
+   "lat": -6.5281,
+   "lng": 139.3193
+  },
+  {
+   "code": "93.04",
+   "name": "Asmat",
+   "capital": "Agats",
+   "lat": -5.5409,
+   "lng": 138.1368
+  },
+  {
+   "code": "94.01",
+   "name": "Nabire",
+   "capital": "Nabire",
+   "lat": -3.3634,
+   "lng": 135.5039
+  },
+  {
+   "code": "94.02",
+   "name": "Puncak Jaya",
+   "capital": "Mulia",
+   "lat": -3.7162,
+   "lng": 137.9878
+  },
+  {
+   "code": "94.03",
+   "name": "Paniai",
+   "capital": "Enarotali",
+   "lat": -3.9414,
+   "lng": 136.4216
+  },
+  {
+   "code": "94.04",
+   "name": "Mimika",
+   "capital": "Timika",
+   "lat": -4.4559,
+   "lng": 136.8537
+  },
+  {
+   "code": "94.05",
+   "name": "Puncak",
+   "capital": "Ilaga",
+   "lat": -3.9716,
+   "lng": 137.6418
+  },
+  {
+   "code": "94.06",
+   "name": "Dogiyai",
+   "capital": "Kigamani",
+   "lat": -4.0046,
+   "lng": 136.0378
+  },
+  {
+   "code": "94.07",
+   "name": "Intan Jaya",
+   "capital": "Sugapa",
+   "lat": -3.7405,
+   "lng": 137.044
+  },
+  {
+   "code": "94.08",
+   "name": "Deiyai",
+   "capital": "Tigi",
+   "lat": -4.0322,
+   "lng": 136.299
+  },
+  {
+   "code": "95.01",
+   "name": "Jayawijaya",
+   "capital": "Wamena",
+   "lat": -4.0993,
+   "lng": 138.9431
+  },
+  {
+   "code": "95.02",
+   "name": "Pegunungan Bintang",
+   "capital": "Oksibil",
+   "lat": -4.8909,
+   "lng": 140.6399
+  },
+  {
+   "code": "95.03",
+   "name": "Yahukimo",
+   "capital": "Sumohai",
+   "lat": -4.8869,
+   "lng": 139.5205
+  },
+  {
+   "code": "95.04",
+   "name": "Tolikara",
+   "capital": "Karubaga",
+   "lat": -3.6823,
+   "lng": 138.4735
+  },
+  {
+   "code": "95.05",
+   "name": "Mamberamo Tengah",
+   "capital": "Kobakma",
+   "lat": -3.6716,
+   "lng": 139.0608
+  },
+  {
+   "code": "95.06",
+   "name": "Yalimo",
+   "capital": "Elelim",
+   "lat": -3.7789,
+   "lng": 139.3832
+  },
+  {
+   "code": "95.07",
+   "name": "Lanny Jaya",
+   "capital": "Tiom",
+   "lat": -3.9236,
+   "lng": 138.4496
+  },
+  {
+   "code": "95.08",
+   "name": "Nduga",
+   "capital": "Kenyam",
+   "lat": -4.4069,
+   "lng": 138.2394
+  },
+  {
+   "code": "96.01",
+   "name": "Sorong",
+   "capital": "Aimas",
+   "lat": -0.9882,
+   "lng": 131.3662
+  },
+  {
+   "code": "96.02",
+   "name": "Sorong Selatan",
+   "capital": "Teminabuan",
+   "lat": -1.4752,
+   "lng": 132.0856
+  },
+  {
+   "code": "96.03",
+   "name": "Raja Ampat",
+   "capital": "Waisai",
+   "lat": -0.4185,
+   "lng": 130.8288
+  },
+  {
+   "code": "96.04",
+   "name": "Tambrauw",
+   "capital": "Fef",
+   "lat": -0.4973,
+   "lng": 132.0881
+  },
+  {
+   "code": "96.05",
+   "name": "Maybrat",
+   "capital": "Kumurkek",
+   "lat": -1.2573,
+   "lng": 132.4986
+  },
+  {
+   "code": "96.71",
+   "name": "Sorong",
+   "capital": "Sorong",
+   "lat": -0.8811,
+   "lng": 131.2876
+  }
+ ]
+}

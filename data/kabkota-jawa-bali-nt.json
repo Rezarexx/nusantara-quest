@@ -1,0 +1,1649 @@
+{
+ "metadata": {
+  "title": "Kabupaten/kota kawasan Jawa, Bali, dan Nusa Tenggara — Nusantara Quest",
+  "region": "Jawa + Bali + Nusa Tenggara (9 provinsi)",
+  "accessed": "2026-12-25",
+  "total_regencies": 160,
+  "counts_by_province_code": {
+   "31": 6,
+   "32": 27,
+   "33": 35,
+   "34": 5,
+   "35": 38,
+   "36": 8,
+   "51": 9,
+   "52": 10,
+   "53": 22
+  },
+  "provinces_project_code": {
+   "31": "DKI Jakarta",
+   "32": "Jawa Barat",
+   "33": "Jawa Tengah",
+   "34": "DI Yogyakarta",
+   "35": "Jawa Timur",
+   "36": "Banten",
+   "51": "Bali",
+   "52": "Nusa Tenggara Barat",
+   "53": "Nusa Tenggara Timur"
+  },
+  "code_basis": "code = kode Kemendagri kabupaten/kota (awalan = kode provinsi Kemendagri, sama dengan province_code proyek untuk kawasan ini); kabupaten .01 dst., kota .71 dst. Nama tanpa awalan Kabupaten/Kota. DKI Jakarta: 1 kabupaten administrasi (Kepulauan Seribu) + 5 kota administrasi, ditandai field administrative_status; type tetap 'kabupaten'/'kota'.",
+  "population_basis": "BPS, proyeksi penduduk pertengahan tahun (Juni) 2025 hasil Sensus Penduduk 2020, Tabel 3.1.1 publikasi 'Provinsi ... Dalam Angka 2026' (rilis 27 Februari 2026) untuk 8 provinsi; Jawa Timur dari edisi 2025 (Tabel 3.1.1 kolom 2025, seri proyeksi yang sama) karena PDF edisi 2026 tidak terindeks/terbuka saat riset. Lengkap untuk seluruh 160 kabupaten/kota. Presisi terbitan berbeda: DKI Jakarta dan Jawa Timur jiwa eksak; Jawa Barat, Jawa Tengah, DI Yogyakarta, Banten, NTT ribu jiwa 2 desimal (kelipatan 10 jiwa); Bali dan NTB ribu jiwa 1 desimal (kelipatan 100 jiwa). Nilai dikali 1.000 apa adanya tanpa mengarang digit; karena pembulatan, jumlah komponen dapat berselisih kecil dari total provinsi terbitan (Jawa Tengah -10, NTB +100, NTT +20 jiwa). Bukan data Dukcapil dan bukan hasil SUPAS 2025.",
+  "area_basis": "Luas daratan km2 Tabel 1.1.1 publikasi yang sama, basis Kepmendagri TIDAK seragam antarprovinsi: Kepmendagri 300.2.2-2138/2025 (25 April 2025) untuk Jawa Barat, Jawa Tengah, DI Yogyakarta, Banten, Bali, NTT; Kepmendagri 100.1.1-6117/2022 (9 November 2022) untuk DKI Jakarta, Jawa Timur, NTB. Jawa Tengah dan DI Yogyakarta terbit 3 desimal, provinsi lain 2 desimal. Jumlah komponen vs total provinsi terbitan: sama persis kecuali Jawa Timur +0,01, Banten +0,01, NTT +0,02 km2 (pembulatan). Dataset provinsi proyek (statistik-v17) memakai basis 2022 untuk semua provinsi, jadi luas provinsi dari dataset ini dapat berbeda untuk provinsi basis 2025.",
+  "capital_basis": "Ibu kota/pusat pemerintahan menurut kolom ibu kota Tabel 1.1.1 BPS masing-masing provinsi; untuk kota umumnya nama kota itu sendiri, kecuali mis. Kota Cilegon (Purwakarta), Kota Tangerang Selatan (Ciputat), Kota Bima (Raba). Varian nama dicatat pada field note (Kab. Bekasi, Kab. Blitar, Kab. Kupang, Sabu Raijua, Malaka).",
+  "completeness": "160/160 kabupaten/kota terisi penuh (code, name, type, capital, population, area_km2); tidak ada null.",
+  "sources_file": "kabkota-jawa-bali-nt-sumber.md"
+ },
+ "regencies": [
+  {
+   "province_code": "31",
+   "province_name": "DKI Jakarta",
+   "code": "31.01",
+   "name": "Kepulauan Seribu",
+   "type": "kabupaten",
+   "capital": "Pulau Pramuka",
+   "population": 29088,
+   "area_km2": 10.72,
+   "administrative_status": "kabupaten administrasi"
+  },
+  {
+   "province_code": "31",
+   "province_name": "DKI Jakarta",
+   "code": "31.71",
+   "name": "Jakarta Selatan",
+   "type": "kota",
+   "capital": "Kebayoran Baru",
+   "population": 2219225,
+   "area_km2": 144.94,
+   "administrative_status": "kota administrasi"
+  },
+  {
+   "province_code": "31",
+   "province_name": "DKI Jakarta",
+   "code": "31.72",
+   "name": "Jakarta Timur",
+   "type": "kota",
+   "capital": "Cakung",
+   "population": 3085058,
+   "area_km2": 185.54,
+   "administrative_status": "kota administrasi"
+  },
+  {
+   "province_code": "31",
+   "province_name": "DKI Jakarta",
+   "code": "31.73",
+   "name": "Jakarta Pusat",
+   "type": "kota",
+   "capital": "Menteng",
+   "population": 1038396,
+   "area_km2": 47.57,
+   "administrative_status": "kota administrasi"
+  },
+  {
+   "province_code": "31",
+   "province_name": "DKI Jakarta",
+   "code": "31.74",
+   "name": "Jakarta Barat",
+   "type": "kota",
+   "capital": "Kembangan",
+   "population": 2487199,
+   "area_km2": 125.0,
+   "administrative_status": "kota administrasi"
+  },
+  {
+   "province_code": "31",
+   "province_name": "DKI Jakarta",
+   "code": "31.75",
+   "name": "Jakarta Utara",
+   "type": "kota",
+   "capital": "Koja",
+   "population": 1819009,
+   "area_km2": 147.21,
+   "administrative_status": "kota administrasi"
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.01",
+   "name": "Bogor",
+   "type": "kabupaten",
+   "capital": "Cibinong",
+   "population": 5721620,
+   "area_km2": 2991.78
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.02",
+   "name": "Sukabumi",
+   "type": "kabupaten",
+   "capital": "Pelabuhan Ratu",
+   "population": 2852110,
+   "area_km2": 4163.82
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.03",
+   "name": "Cianjur",
+   "type": "kabupaten",
+   "capital": "Cianjur",
+   "population": 2610320,
+   "area_km2": 3631.97
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.04",
+   "name": "Bandung",
+   "type": "kabupaten",
+   "capital": "Soreang",
+   "population": 3783210,
+   "area_km2": 1740.84
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.05",
+   "name": "Garut",
+   "type": "kabupaten",
+   "capital": "Garut",
+   "population": 2748700,
+   "area_km2": 3101.13
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.06",
+   "name": "Tasikmalaya",
+   "type": "kabupaten",
+   "capital": "Singaparna",
+   "population": 1933810,
+   "area_km2": 2706.97
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.07",
+   "name": "Ciamis",
+   "type": "kabupaten",
+   "capital": "Ciamis",
+   "population": 1266330,
+   "area_km2": 1595.94
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.08",
+   "name": "Kuningan",
+   "type": "kabupaten",
+   "capital": "Kuningan",
+   "population": 1225490,
+   "area_km2": 1193.45
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.09",
+   "name": "Cirebon",
+   "type": "kabupaten",
+   "capital": "Sumber",
+   "population": 2413810,
+   "area_km2": 1073.77
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.10",
+   "name": "Majalengka",
+   "type": "kabupaten",
+   "capital": "Majalengka",
+   "population": 1363760,
+   "area_km2": 1331.55
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.11",
+   "name": "Sumedang",
+   "type": "kabupaten",
+   "capital": "Sumedang",
+   "population": 1195530,
+   "area_km2": 1566.2
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.12",
+   "name": "Indramayu",
+   "type": "kabupaten",
+   "capital": "Indramayu",
+   "population": 1932520,
+   "area_km2": 2076.27
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.13",
+   "name": "Subang",
+   "type": "kabupaten",
+   "capital": "Subang",
+   "population": 1675520,
+   "area_km2": 2168.91
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.14",
+   "name": "Purwakarta",
+   "type": "kabupaten",
+   "capital": "Purwakarta",
+   "population": 1062970,
+   "area_km2": 993.09
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.15",
+   "name": "Karawang",
+   "type": "kabupaten",
+   "capital": "Karawang",
+   "population": 2581250,
+   "area_km2": 1916.06
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.16",
+   "name": "Bekasi",
+   "type": "kabupaten",
+   "capital": "Cikarang",
+   "population": 3303020,
+   "area_km2": 1255.0,
+   "note": "Ibu kota tertulis 'Cikarang' pada tabel BPS Jawa Barat; sumber lain menulis 'Cikarang Pusat'."
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.17",
+   "name": "Bandung Barat",
+   "type": "kabupaten",
+   "capital": "Ngamprah",
+   "population": 1907820,
+   "area_km2": 1283.44
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.18",
+   "name": "Pangandaran",
+   "type": "kabupaten",
+   "capital": "Parigi",
+   "population": 436490,
+   "area_km2": 1128.12
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.71",
+   "name": "Bogor",
+   "type": "kota",
+   "capital": "Bogor",
+   "population": 1083780,
+   "area_km2": 111.37
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.72",
+   "name": "Sukabumi",
+   "type": "kota",
+   "capital": "Sukabumi",
+   "population": 370680,
+   "area_km2": 48.31
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.73",
+   "name": "Bandung",
+   "type": "kota",
+   "capital": "Bandung",
+   "population": 2548780,
+   "area_km2": 166.59
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.74",
+   "name": "Cirebon",
+   "type": "kota",
+   "capital": "Cirebon",
+   "population": 347540,
+   "area_km2": 39.4
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.75",
+   "name": "Bekasi",
+   "type": "kota",
+   "capital": "Bekasi",
+   "population": 2648270,
+   "area_km2": 213.04
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.76",
+   "name": "Depok",
+   "type": "kota",
+   "capital": "Depok",
+   "population": 2167960,
+   "area_km2": 199.91
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.77",
+   "name": "Cimahi",
+   "type": "kota",
+   "capital": "Cimahi",
+   "population": 606380,
+   "area_km2": 42.43
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.78",
+   "name": "Tasikmalaya",
+   "type": "kota",
+   "capital": "Tasikmalaya",
+   "population": 759370,
+   "area_km2": 182.96
+  },
+  {
+   "province_code": "32",
+   "province_name": "Jawa Barat",
+   "code": "32.79",
+   "name": "Banjar",
+   "type": "kota",
+   "capital": "Banjar",
+   "population": 211960,
+   "area_km2": 131.01
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.01",
+   "name": "Cilacap",
+   "type": "kabupaten",
+   "capital": "Cilacap",
+   "population": 2046390,
+   "area_km2": 2325.173
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.02",
+   "name": "Banyumas",
+   "type": "kabupaten",
+   "capital": "Purwokerto",
+   "population": 1865270,
+   "area_km2": 1391.153
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.03",
+   "name": "Purbalingga",
+   "type": "kabupaten",
+   "capital": "Purbalingga",
+   "population": 1047760,
+   "area_km2": 805.757
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.04",
+   "name": "Banjarnegara",
+   "type": "kabupaten",
+   "capital": "Banjarnegara",
+   "population": 1067610,
+   "area_km2": 1144.896
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.05",
+   "name": "Kebumen",
+   "type": "kabupaten",
+   "capital": "Kebumen",
+   "population": 1431780,
+   "area_km2": 1333.902
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.06",
+   "name": "Purworejo",
+   "type": "kabupaten",
+   "capital": "Purworejo",
+   "population": 801670,
+   "area_km2": 1081.763
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.07",
+   "name": "Wonosobo",
+   "type": "kabupaten",
+   "capital": "Wonosobo",
+   "population": 931140,
+   "area_km2": 1011.623
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.08",
+   "name": "Magelang",
+   "type": "kabupaten",
+   "capital": "Mungkid",
+   "population": 1351950,
+   "area_km2": 1129.983
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.09",
+   "name": "Boyolali",
+   "type": "kabupaten",
+   "capital": "Boyolali",
+   "population": 1109330,
+   "area_km2": 1096.613
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.10",
+   "name": "Klaten",
+   "type": "kabupaten",
+   "capital": "Klaten",
+   "population": 1300940,
+   "area_km2": 701.511
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.11",
+   "name": "Sukoharjo",
+   "type": "kabupaten",
+   "capital": "Sukoharjo",
+   "population": 950420,
+   "area_km2": 493.601
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.12",
+   "name": "Wonogiri",
+   "type": "kabupaten",
+   "capital": "Wonogiri",
+   "population": 1057050,
+   "area_km2": 1905.823
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.13",
+   "name": "Karanganyar",
+   "type": "kabupaten",
+   "capital": "Karanganyar",
+   "population": 968480,
+   "area_km2": 802.848
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.14",
+   "name": "Sragen",
+   "type": "kabupaten",
+   "capital": "Sragen",
+   "population": 1011820,
+   "area_km2": 994.573
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.15",
+   "name": "Grobogan",
+   "type": "kabupaten",
+   "capital": "Purwodadi",
+   "population": 1519380,
+   "area_km2": 2023.849
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.16",
+   "name": "Blora",
+   "type": "kabupaten",
+   "capital": "Blora",
+   "population": 914170,
+   "area_km2": 1957.289
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.17",
+   "name": "Rembang",
+   "type": "kabupaten",
+   "capital": "Rembang",
+   "population": 670100,
+   "area_km2": 1038.32
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.18",
+   "name": "Pati",
+   "type": "kabupaten",
+   "capital": "Pati",
+   "population": 1381910,
+   "area_km2": 1576.69
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.19",
+   "name": "Kudus",
+   "type": "kabupaten",
+   "capital": "Kudus",
+   "population": 891720,
+   "area_km2": 447.445
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.20",
+   "name": "Jepara",
+   "type": "kabupaten",
+   "capital": "Jepara",
+   "population": 1244310,
+   "area_km2": 1020.124
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.21",
+   "name": "Demak",
+   "type": "kabupaten",
+   "capital": "Demak",
+   "population": 1265050,
+   "area_km2": 970.077
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.22",
+   "name": "Semarang",
+   "type": "kabupaten",
+   "capital": "Ungaran",
+   "population": 1098570,
+   "area_km2": 1019.27
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.23",
+   "name": "Temanggung",
+   "type": "kabupaten",
+   "capital": "Temanggung",
+   "population": 821120,
+   "area_km2": 864.834
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.24",
+   "name": "Kendal",
+   "type": "kabupaten",
+   "capital": "Kendal",
+   "population": 1076480,
+   "area_km2": 1006.174
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.25",
+   "name": "Batang",
+   "type": "kabupaten",
+   "capital": "Batang",
+   "population": 847180,
+   "area_km2": 857.073
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.26",
+   "name": "Pekalongan",
+   "type": "kabupaten",
+   "capital": "Kajen",
+   "population": 1030340,
+   "area_km2": 892.578
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.27",
+   "name": "Pemalang",
+   "type": "kabupaten",
+   "capital": "Pemalang",
+   "population": 1559310,
+   "area_km2": 1135.757
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.28",
+   "name": "Tegal",
+   "type": "kabupaten",
+   "capital": "Slawi",
+   "population": 1694240,
+   "area_km2": 983.713
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.29",
+   "name": "Brebes",
+   "type": "kabupaten",
+   "capital": "Brebes",
+   "population": 2087330,
+   "area_km2": 1754.77
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.71",
+   "name": "Magelang",
+   "type": "kota",
+   "capital": "Magelang",
+   "population": 122670,
+   "area_km2": 18.558
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.72",
+   "name": "Surakarta",
+   "type": "kota",
+   "capital": "Surakarta",
+   "population": 529080,
+   "area_km2": 46.802
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.73",
+   "name": "Salatiga",
+   "type": "kota",
+   "capital": "Salatiga",
+   "population": 203550,
+   "area_km2": 54.983
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.74",
+   "name": "Semarang",
+   "type": "kota",
+   "capital": "Semarang",
+   "population": 1722420,
+   "area_km2": 374.747
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.75",
+   "name": "Pekalongan",
+   "type": "kota",
+   "capital": "Pekalongan",
+   "population": 324560,
+   "area_km2": 46.076
+  },
+  {
+   "province_code": "33",
+   "province_name": "Jawa Tengah",
+   "code": "33.76",
+   "name": "Tegal",
+   "type": "kota",
+   "capital": "Tegal",
+   "population": 288820,
+   "area_km2": 39.08
+  },
+  {
+   "province_code": "34",
+   "province_name": "DI Yogyakarta",
+   "code": "34.01",
+   "name": "Kulon Progo",
+   "type": "kabupaten",
+   "capital": "Wates",
+   "population": 447460,
+   "area_km2": 576.803
+  },
+  {
+   "province_code": "34",
+   "province_name": "DI Yogyakarta",
+   "code": "34.02",
+   "name": "Bantul",
+   "type": "kabupaten",
+   "capital": "Bantul",
+   "population": 1025750,
+   "area_km2": 511.527
+  },
+  {
+   "province_code": "34",
+   "province_name": "DI Yogyakarta",
+   "code": "34.03",
+   "name": "Gunungkidul",
+   "type": "kabupaten",
+   "capital": "Wonosari",
+   "population": 753190,
+   "area_km2": 1475.465
+  },
+  {
+   "province_code": "34",
+   "province_name": "DI Yogyakarta",
+   "code": "34.04",
+   "name": "Sleman",
+   "type": "kabupaten",
+   "capital": "Sleman",
+   "population": 1179380,
+   "area_km2": 573.749
+  },
+  {
+   "province_code": "34",
+   "province_name": "DI Yogyakarta",
+   "code": "34.71",
+   "name": "Yogyakarta",
+   "type": "kota",
+   "capital": "Yogyakarta",
+   "population": 375770,
+   "area_km2": 32.819
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.01",
+   "name": "Pacitan",
+   "type": "kabupaten",
+   "capital": "Pacitan",
+   "population": 589034,
+   "area_km2": 1433.59
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.02",
+   "name": "Ponorogo",
+   "type": "kabupaten",
+   "capital": "Ponorogo",
+   "population": 966111,
+   "area_km2": 1418.62
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.03",
+   "name": "Trenggalek",
+   "type": "kabupaten",
+   "capital": "Trenggalek",
+   "population": 747614,
+   "area_km2": 1249.23
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.04",
+   "name": "Tulungagung",
+   "type": "kabupaten",
+   "capital": "Tulungagung",
+   "population": 1119588,
+   "area_km2": 1144.53
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.05",
+   "name": "Blitar",
+   "type": "kabupaten",
+   "capital": "Blitar",
+   "population": 1273451,
+   "area_km2": 1745.16,
+   "note": "Ibu kota tertulis 'Blitar' pada tabel BPS Jawa Timur; pusat pemerintahan Kabupaten Blitar umumnya dikenal di Kanigoro."
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.06",
+   "name": "Kediri",
+   "type": "kabupaten",
+   "capital": "Ngasem",
+   "population": 1702262,
+   "area_km2": 1523.56
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.07",
+   "name": "Malang",
+   "type": "kabupaten",
+   "capital": "Kepanjen",
+   "population": 2755438,
+   "area_km2": 3473.44
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.08",
+   "name": "Lumajang",
+   "type": "kabupaten",
+   "capital": "Lumajang",
+   "population": 1152264,
+   "area_km2": 1797.1
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.09",
+   "name": "Jember",
+   "type": "kabupaten",
+   "capital": "Jember",
+   "population": 2620135,
+   "area_km2": 3313.46
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.10",
+   "name": "Banyuwangi",
+   "type": "kabupaten",
+   "capital": "Banyuwangi",
+   "population": 1764540,
+   "area_km2": 3592.9
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.11",
+   "name": "Bondowoso",
+   "type": "kabupaten",
+   "capital": "Bondowoso",
+   "population": 796300,
+   "area_km2": 1554.99
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.12",
+   "name": "Situbondo",
+   "type": "kabupaten",
+   "capital": "Situbondo",
+   "population": 704243,
+   "area_km2": 1653.72
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.13",
+   "name": "Probolinggo",
+   "type": "kabupaten",
+   "capital": "Kraksaan",
+   "population": 1193272,
+   "area_km2": 1724.51
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.14",
+   "name": "Pasuruan",
+   "type": "kabupaten",
+   "capital": "Bangil",
+   "population": 1669400,
+   "area_km2": 1493.29
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.15",
+   "name": "Sidoarjo",
+   "type": "kabupaten",
+   "capital": "Sidoarjo",
+   "population": 2193692,
+   "area_km2": 724.04
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.16",
+   "name": "Mojokerto",
+   "type": "kabupaten",
+   "capital": "Mojosari",
+   "population": 1162696,
+   "area_km2": 984.64
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.17",
+   "name": "Jombang",
+   "type": "kabupaten",
+   "capital": "Jombang",
+   "population": 1373793,
+   "area_km2": 1109.84
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.18",
+   "name": "Nganjuk",
+   "type": "kabupaten",
+   "capital": "Nganjuk",
+   "population": 1138604,
+   "area_km2": 1289.07
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.19",
+   "name": "Madiun",
+   "type": "kabupaten",
+   "capital": "Caruban",
+   "population": 760948,
+   "area_km2": 1113.63
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.20",
+   "name": "Magetan",
+   "type": "kabupaten",
+   "capital": "Magetan",
+   "population": 689209,
+   "area_km2": 706.44
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.21",
+   "name": "Ngawi",
+   "type": "kabupaten",
+   "capital": "Ngawi",
+   "population": 887172,
+   "area_km2": 1395.8
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.22",
+   "name": "Bojonegoro",
+   "type": "kabupaten",
+   "capital": "Bojonegoro",
+   "population": 1330516,
+   "area_km2": 2312.63
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.23",
+   "name": "Tuban",
+   "type": "kabupaten",
+   "capital": "Tuban",
+   "population": 1231374,
+   "area_km2": 1973.5
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.24",
+   "name": "Lamongan",
+   "type": "kabupaten",
+   "capital": "Lamongan",
+   "population": 1386390,
+   "area_km2": 1752.71
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.25",
+   "name": "Gresik",
+   "type": "kabupaten",
+   "capital": "Gresik",
+   "population": 1377287,
+   "area_km2": 1256.36
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.26",
+   "name": "Bangkalan",
+   "type": "kabupaten",
+   "capital": "Bangkalan",
+   "population": 1112956,
+   "area_km2": 1301.03
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.27",
+   "name": "Sampang",
+   "type": "kabupaten",
+   "capital": "Sampang",
+   "population": 1027538,
+   "area_km2": 1228.25
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.28",
+   "name": "Pamekasan",
+   "type": "kabupaten",
+   "capital": "Pamekasan",
+   "population": 893327,
+   "area_km2": 795.15
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.29",
+   "name": "Sumenep",
+   "type": "kabupaten",
+   "capital": "Sumenep",
+   "population": 1159397,
+   "area_km2": 2084.02
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.71",
+   "name": "Kediri",
+   "type": "kota",
+   "capital": "Kediri",
+   "population": 301202,
+   "area_km2": 67.23
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.72",
+   "name": "Blitar",
+   "type": "kota",
+   "capital": "Blitar",
+   "population": 156330,
+   "area_km2": 33.2
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.73",
+   "name": "Malang",
+   "type": "kota",
+   "capital": "Malang",
+   "population": 879873,
+   "area_km2": 111.08
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.74",
+   "name": "Probolinggo",
+   "type": "kota",
+   "capital": "Probolinggo",
+   "population": 252085,
+   "area_km2": 54.68
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.75",
+   "name": "Pasuruan",
+   "type": "kota",
+   "capital": "Pasuruan",
+   "population": 222334,
+   "area_km2": 39.0
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.76",
+   "name": "Mojokerto",
+   "type": "kota",
+   "capital": "Mojokerto",
+   "population": 138613,
+   "area_km2": 20.22
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.77",
+   "name": "Madiun",
+   "type": "kota",
+   "capital": "Madiun",
+   "population": 203552,
+   "area_km2": 36.13
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.78",
+   "name": "Surabaya",
+   "type": "kota",
+   "capital": "Surabaya",
+   "population": 2931611,
+   "area_km2": 335.93
+  },
+  {
+   "province_code": "35",
+   "province_name": "Jawa Timur",
+   "code": "35.79",
+   "name": "Batu",
+   "type": "kota",
+   "capital": "Batu",
+   "population": 225120,
+   "area_km2": 194.17
+  },
+  {
+   "province_code": "36",
+   "province_name": "Banten",
+   "code": "36.01",
+   "name": "Pandeglang",
+   "type": "kabupaten",
+   "capital": "Pandeglang",
+   "population": 1338370,
+   "area_km2": 2771.49
+  },
+  {
+   "province_code": "36",
+   "province_name": "Banten",
+   "code": "36.02",
+   "name": "Lebak",
+   "type": "kabupaten",
+   "capital": "Rangkasbitung",
+   "population": 1463820,
+   "area_km2": 3312.3
+  },
+  {
+   "province_code": "36",
+   "province_name": "Banten",
+   "code": "36.03",
+   "name": "Tangerang",
+   "type": "kabupaten",
+   "capital": "Tigaraksa",
+   "population": 3435160,
+   "area_km2": 1028.34
+  },
+  {
+   "province_code": "36",
+   "province_name": "Banten",
+   "code": "36.04",
+   "name": "Serang",
+   "type": "kabupaten",
+   "capital": "Ciruas",
+   "population": 1720320,
+   "area_km2": 1471.54
+  },
+  {
+   "province_code": "36",
+   "province_name": "Banten",
+   "code": "36.71",
+   "name": "Tangerang",
+   "type": "kota",
+   "capital": "Tangerang",
+   "population": 1971650,
+   "area_km2": 178.35
+  },
+  {
+   "province_code": "36",
+   "province_name": "Banten",
+   "code": "36.72",
+   "name": "Cilegon",
+   "type": "kota",
+   "capital": "Purwakarta",
+   "population": 460400,
+   "area_km2": 162.58
+  },
+  {
+   "province_code": "36",
+   "province_name": "Banten",
+   "code": "36.73",
+   "name": "Serang",
+   "type": "kota",
+   "capital": "Serang",
+   "population": 745560,
+   "area_km2": 266.31
+  },
+  {
+   "province_code": "36",
+   "province_name": "Banten",
+   "code": "36.74",
+   "name": "Tangerang Selatan",
+   "type": "kota",
+   "capital": "Ciputat",
+   "population": 1402160,
+   "area_km2": 164.86
+  },
+  {
+   "province_code": "51",
+   "province_name": "Bali",
+   "code": "51.01",
+   "name": "Jembrana",
+   "type": "kabupaten",
+   "capital": "Negara",
+   "population": 327700,
+   "area_km2": 847.52
+  },
+  {
+   "province_code": "51",
+   "province_name": "Bali",
+   "code": "51.02",
+   "name": "Tabanan",
+   "type": "kabupaten",
+   "capital": "Singasana",
+   "population": 469100,
+   "area_km2": 848.54
+  },
+  {
+   "province_code": "51",
+   "province_name": "Bali",
+   "code": "51.03",
+   "name": "Badung",
+   "type": "kabupaten",
+   "capital": "Mangupura",
+   "population": 573700,
+   "area_km2": 397.4
+  },
+  {
+   "province_code": "51",
+   "province_name": "Bali",
+   "code": "51.04",
+   "name": "Gianyar",
+   "type": "kabupaten",
+   "capital": "Gianyar",
+   "population": 530100,
+   "area_km2": 363.78
+  },
+  {
+   "province_code": "51",
+   "province_name": "Bali",
+   "code": "51.05",
+   "name": "Klungkung",
+   "type": "kabupaten",
+   "capital": "Semarapura",
+   "population": 209900,
+   "area_km2": 312.12
+  },
+  {
+   "province_code": "51",
+   "province_name": "Bali",
+   "code": "51.06",
+   "name": "Bangli",
+   "type": "kabupaten",
+   "capital": "Bangli",
+   "population": 263200,
+   "area_km2": 526.76
+  },
+  {
+   "province_code": "51",
+   "province_name": "Bali",
+   "code": "51.07",
+   "name": "Karangasem",
+   "type": "kabupaten",
+   "capital": "Amlapura",
+   "population": 504600,
+   "area_km2": 838.9
+  },
+  {
+   "province_code": "51",
+   "province_name": "Bali",
+   "code": "51.08",
+   "name": "Buleleng",
+   "type": "kabupaten",
+   "capital": "Singaraja",
+   "population": 820500,
+   "area_km2": 1322.12
+  },
+  {
+   "province_code": "51",
+   "province_name": "Bali",
+   "code": "51.71",
+   "name": "Denpasar",
+   "type": "kota",
+   "capital": "Denpasar",
+   "population": 762500,
+   "area_km2": 125.69
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.01",
+   "name": "Lombok Barat",
+   "type": "kabupaten",
+   "capital": "Gerung",
+   "population": 776300,
+   "area_km2": 923.06
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.02",
+   "name": "Lombok Tengah",
+   "type": "kabupaten",
+   "capital": "Praya",
+   "population": 1129800,
+   "area_km2": 1169.52
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.03",
+   "name": "Lombok Timur",
+   "type": "kabupaten",
+   "capital": "Selong",
+   "population": 1437400,
+   "area_km2": 1606.47
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.04",
+   "name": "Sumbawa",
+   "type": "kabupaten",
+   "capital": "Sumbawa Besar",
+   "population": 543700,
+   "area_km2": 6655.92
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.05",
+   "name": "Dompu",
+   "type": "kabupaten",
+   "capital": "Dompu",
+   "population": 254700,
+   "area_km2": 2281.75
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.06",
+   "name": "Bima",
+   "type": "kabupaten",
+   "capital": "Woha",
+   "population": 551400,
+   "area_km2": 4216.09
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.07",
+   "name": "Sumbawa Barat",
+   "type": "kabupaten",
+   "capital": "Taliwang",
+   "population": 158100,
+   "area_km2": 1743.58
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.08",
+   "name": "Lombok Utara",
+   "type": "kabupaten",
+   "capital": "Tanjung",
+   "population": 265200,
+   "area_km2": 811.19
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.71",
+   "name": "Mataram",
+   "type": "kota",
+   "capital": "Mataram",
+   "population": 448800,
+   "area_km2": 60.42
+  },
+  {
+   "province_code": "52",
+   "province_name": "Nusa Tenggara Barat",
+   "code": "52.72",
+   "name": "Bima",
+   "type": "kota",
+   "capital": "Raba",
+   "population": 165800,
+   "area_km2": 207.89
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.01",
+   "name": "Sumba Barat",
+   "type": "kabupaten",
+   "capital": "Waikabubak",
+   "population": 157600,
+   "area_km2": 755.84
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.02",
+   "name": "Sumba Timur",
+   "type": "kabupaten",
+   "capital": "Waingapu",
+   "population": 262980,
+   "area_km2": 6975.2
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.03",
+   "name": "Kupang",
+   "type": "kabupaten",
+   "capital": "Kupang",
+   "population": 383390,
+   "area_km2": 5130.66,
+   "note": "Ibu kota tertulis 'Kupang' pada tabel BPS NTT; pusat pemerintahan Kabupaten Kupang umumnya dikenal di Oelamasi."
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.04",
+   "name": "Timor Tengah Selatan",
+   "type": "kabupaten",
+   "capital": "Soe",
+   "population": 488000,
+   "area_km2": 3931.75
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.05",
+   "name": "Timor Tengah Utara",
+   "type": "kabupaten",
+   "capital": "Kefamenanu",
+   "population": 279640,
+   "area_km2": 2622.29
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.06",
+   "name": "Belu",
+   "type": "kabupaten",
+   "capital": "Atambua",
+   "population": 240390,
+   "area_km2": 1126.77
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.07",
+   "name": "Alor",
+   "type": "kabupaten",
+   "capital": "Kalabahi",
+   "population": 228500,
+   "area_km2": 2918.75
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.08",
+   "name": "Lembata",
+   "type": "kabupaten",
+   "capital": "Lewoleba",
+   "population": 145270,
+   "area_km2": 1263.77
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.09",
+   "name": "Flores Timur",
+   "type": "kabupaten",
+   "capital": "Larantuka",
+   "population": 296760,
+   "area_km2": 1741.06
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.10",
+   "name": "Sikka",
+   "type": "kabupaten",
+   "capital": "Maumere",
+   "population": 345320,
+   "area_km2": 1669.71
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.11",
+   "name": "Ende",
+   "type": "kabupaten",
+   "capital": "Ende",
+   "population": 284170,
+   "area_km2": 2084.08
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.12",
+   "name": "Ngada",
+   "type": "kabupaten",
+   "capital": "Bajawa",
+   "population": 176460,
+   "area_km2": 1736.74
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.13",
+   "name": "Manggarai",
+   "type": "kabupaten",
+   "capital": "Ruteng",
+   "population": 340150,
+   "area_km2": 1343.34
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.14",
+   "name": "Rote Ndao",
+   "type": "kabupaten",
+   "capital": "Baa",
+   "population": 155370,
+   "area_km2": 1277.26
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.15",
+   "name": "Manggarai Barat",
+   "type": "kabupaten",
+   "capital": "Labuan Bajo",
+   "population": 281690,
+   "area_km2": 3120.03
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.16",
+   "name": "Sumba Tengah",
+   "type": "kabupaten",
+   "capital": "Waibakul",
+   "population": 94190,
+   "area_km2": 1786.44
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.17",
+   "name": "Sumba Barat Daya",
+   "type": "kabupaten",
+   "capital": "Tambolaka",
+   "population": 335500,
+   "area_km2": 1381.94
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.18",
+   "name": "Nagekeo",
+   "type": "kabupaten",
+   "capital": "Mbay",
+   "population": 170670,
+   "area_km2": 1397.97
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.19",
+   "name": "Manggarai Timur",
+   "type": "kabupaten",
+   "capital": "Borong",
+   "population": 301530,
+   "area_km2": 2389.5
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.20",
+   "name": "Sabu Raijua",
+   "type": "kabupaten",
+   "capital": "Sabu Barat",
+   "population": 96260,
+   "area_km2": 457.14,
+   "note": "Ibu kota tertulis 'Sabu Barat' pada tabel BPS NTT (nama kecamatan pusat pemerintahan)."
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.21",
+   "name": "Malaka",
+   "type": "kabupaten",
+   "capital": "Malaka Tengah",
+   "population": 196010,
+   "area_km2": 1109.0,
+   "note": "Ibu kota tertulis 'Malaka Tengah' pada tabel BPS NTT; pusat pemerintahan Kabupaten Malaka umumnya dikenal di Betun."
+  },
+  {
+   "province_code": "53",
+   "province_name": "Nusa Tenggara Timur",
+   "code": "53.71",
+   "name": "Kupang",
+   "type": "kota",
+   "capital": "Kupang",
+   "population": 482730,
+   "area_km2": 158.89
+  }
+ ]
+}

@@ -1,0 +1,974 @@
+{
+  "metadata": {
+    "judul": "Budaya mendalam lanjutan Nusantara Quest v3.5",
+    "tanggal_riset": "2026-12-25",
+    "cakupan": "38 provinsi x lagu_daerah, alat_musik, wisata_ikon, upacara_publik",
+    "sumber_utama": "Kemendikdasmen/Warisan Budaya Takbenda (WBTb), Kemenparekraf/indonesia.travel, UNESCO, pemda, museum, jurnal/universitas, ensiklopedia terpercaya; rincian per klaim di budaya-v35-sumber.md",
+    "prinsip": [
+      "Satu provinsi multietnis = contoh terdokumentasi dari satu kelompok budaya, bukan seragam provinsi; kelompok disebut dalam data/catatan.",
+      "Budaya lintas provinsi tidak diklaim eksklusif (mis. angklung Jabar-Banten, sape Dayak lintas Kalimantan, saron/sekaten-garebeg Jateng-DIY warisan Mataram, Apuse Papua Barat, Sajojo Papua Barat Daya).",
+      "Upacara dipilih yang publik/boleh ditonton umum; unsur sakral/tertutup tidak dijadikan tontonan dan batasannya dicatat (mis. ritual inti Tabot, pendahuluan Pasola, Karapao Kamoro tidak dipilih, Rambu Solo' tidak dipilih, Tiwah/Balia tidak dipilih).",
+      "Atribusi pencipta lagu yang diperdebatkan ditandai di field pencipta/catatan, tidak diklaim pasti.",
+      "Status UNESCO dibedakan tegas: Situs Warisan Dunia vs Daftar Tentatif vs Cagar Biosfer vs Global Geopark vs Daftar Representatif WBTb.",
+      "Jadwal festival tahunan dapat berubah per edisi pemda; upacara kalender Hijriah/adat mengikuti penentuan setempat."
+    ],
+    "file_kawasan": [
+      "budaya-v35-sumatra.json",
+      "budaya-v35-jawa-bali-nt.json",
+      "budaya-v35-kalimantan-sulawesi.json",
+      "budaya-v35-maluku-papua.json"
+    ]
+  },
+  "provinces": [
+    {
+      "alat_musik": {
+        "bahan": "Lingkaran/bingkai kayu dengan membran kulit sapi atau kerbau.",
+        "cara_main": "Ditabuh dengan telapak/jari tangan, sering berkelompok mengiringi tari dan syair Aceh.",
+        "nama": "Rapa'i"
+      },
+      "catatan": "Contoh dari budaya Aceh pesisir; Aceh juga rumah budaya Gayo, Alas, Singkil, dan lainnya yang tidak terwakili satu contoh ini.",
+      "lagu_daerah": {
+        "judul": "Bungong Jeumpa",
+        "makna": "Lagu berbahasa Aceh memuji bunga cempaka sebagai lambang keindahan dan semangat Tanah Aceh, juga mengiringi tari bernama sama.",
+        "pencipta": "Tidak diketahui pasti (diperdebatkan: sebagian sumber menyebut Ibrahim/Abraham Abduh, musisi Aceh menganggap lagu rakyat tanpa pencipta pasti)"
+      },
+      "province": "Aceh",
+      "upacara_publik": {
+        "catatan": "Festival publik; bukan ritual sakral tertutup. Tetap hormati norma setempat, terutama busana dan adab di ruang ibadah.",
+        "makna": "Perhelatan publik menampilkan atraksi budaya, kesenian, pameran, dan kuliner dari kabupaten/kota se-Aceh untuk melestarikan adat dan sejarah.",
+        "nama": "Pekan Kebudayaan Aceh (PKA)",
+        "waktu": "Berkala sekitar lima tahunan di Banda Aceh (edisi ke-8: 4-12 November 2023); jadwal edisi berikutnya mengikuti Pemerintah Aceh"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Masjid bersejarah berkubah hitam dan payung elektrik di pusat kota, ikon wisata religi dan simbol ketahanan masyarakat Aceh termasuk saat tsunami 2004.",
+        "lokasi": "Kota Banda Aceh",
+        "nama": "Masjid Raya Baiturrahman"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kayu dan kulit hewan untuk gendang, logam untuk gong/ogung, kayu/bambu untuk sarune.",
+        "cara_main": "Ansambel dimainkan bersama: taganing dan gordang dipukul, ogung (gong) dipukul, sarune bolon ditiup, hesek memberi ketukan.",
+        "nama": "Gondang Sabangunan (Batak Toba)"
+      },
+      "catatan": "Contoh Batak Toba; Sumatra Utara juga rumah Karo, Simalungun, Pakpak, Mandailing/Angkola, Nias, Melayu Deli, dan lainnya — jangan disamaratakan sebagai 'Batak' saja.",
+      "lagu_daerah": {
+        "judul": "Sinanggar Tulo",
+        "makna": "Lagu Batak Toba jenaka tentang pemuda yang dinasihati/diperintah ibunya mencari istri pariban bermarga ibu, sering mengiringi tortor.",
+        "pencipta": "Tilhang Gultom (dipopulerkan Opera Batak)"
+      },
+      "province": "Sumatra Utara",
+      "upacara_publik": {
+        "catatan": "Versi festival untuk umum; ritual adat Batak yang sakral/keluarga (mis. mangongkal holi, horja bius inti) tidak otomatis terbuka dan harus seizin pemangku adat/keluarga.",
+        "makna": "Festival publik mempromosikan pariwisata dan melestarikan seni Batak lewat tortor, gondang, pawai budaya, dan lomba solu bolon.",
+        "nama": "Festival Budaya Danau Toba (Pesta Danau Toba)",
+        "waktu": "Tahunan di kawasan Danau Toba, lokasi bergilir (mis. Parapat, Balige, Samosir); tanggal mengikuti pemda/Kemenpar"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Danau kaldera supervulkan dengan Pulau Samosir di tengahnya; kawasan Kaldera Toba berstatus UNESCO Global Geopark sejak 2020 dan menjadi pusat budaya Batak.",
+        "lokasi": "Kabupaten Samosir dan kabupaten sekeliling danau (antara lain Toba, Simalungun, Karo, Dairi, Humbang Hasundutan, Tapanuli Utara)",
+        "nama": "Danau Toba dan Pulau Samosir"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bambu tipis/talang (Schizostachyum brachycladum), panjang sekitar 40-60 cm.",
+        "cara_main": "Ditiup dengan teknik manyisiahan angok/circular breathing sambil jari membuka-menutup empat lubang nada, biasanya mengiringi dendang.",
+        "nama": "Saluang (Minangkabau)"
+      },
+      "catatan": "Contoh Minangkabau pesisir/darek; Sumatra Barat juga rumah masyarakat Mentawai dengan budaya berbeda.",
+      "lagu_daerah": {
+        "judul": "Kampuang Nan Jauah di Mato",
+        "makna": "Lagu Minangkabau tentang kerinduan perantau pada kampung halaman, keluarga, dan kawan masa kecil.",
+        "pencipta": "Belum pasti (diperdebatkan: banyak sumber menulis A. Minos; dipopulerkan antara lain Oslan Husein pada 1960-an)"
+      },
+      "province": "Sumatra Barat",
+      "upacara_publik": {
+        "catatan": "Prosesi jalanan/pantai terbuka ditonton umum, tetapi ini peringatan keagamaan yang khidmat: jaga jarak dari pengarak, jangan menghalangi prosesi, dan hormati arahan panitia/pemangku tradisi.",
+        "makna": "Tradisi masyarakat Pariaman mengenang gugurnya Imam Husain bin Ali di Karbala, dengan dua tabuik besar (Pasa dan Subarang) diarak lalu dilarung ke laut.",
+        "nama": "Hoyak Tabuik / Pesta Tabuik Pariaman",
+        "waktu": "1-10 Muharam setiap tahun, puncak pelarungan tabuik pada 10 Muharam di Kota Pariaman"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Menara jam bersejarah dibangun 1926 di pusat Bukittinggi, beratap gonjong khas Minangkabau dan menjadi landmark kota.",
+        "lokasi": "Kota Bukittinggi",
+        "nama": "Jam Gadang"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kayu cempedak/nangka, perut ditutup kulit kambing, tujuh dawai.",
+        "cara_main": "Dipetik tangan kanan sementara tangan kiri menekan dawai di leher tanpa fret, sering sambil bernyanyi dan mengiringi zapin.",
+        "nama": "Gambus Selodang Siak (Melayu Riau)"
+      },
+      "catatan": "Budaya Melayu Riau lintas Riau-Kepri-Sumatra Timur; contoh gambus Siak dan Pacu Jalur Kuantan Singingi menunjukkan keragaman di dalam provinsi.",
+      "lagu_daerah": {
+        "judul": "Lancang Kuning",
+        "makna": "Syair Melayu tentang kapal lancang kuning dan nakhoda sebagai kiasan pemimpin: nakhoda yang kurang paham membuat kapal tenggelam.",
+        "pencipta": "Diperdebatkan (sebagian sumber menyebut H. Sulaiman Sjafe'i dari Pelalawan, dipopulerkan Tengku Naziruddin Alfahmi sekitar 1960-an)"
+      },
+      "province": "Riau",
+      "upacara_publik": {
+        "catatan": "Lomba publik; jalur dan ritual pendukungnya dihormati masyarakat setempat, penonton mengikuti area dan arahan panitia.",
+        "makna": "Lomba perahu panjang tradisional masyarakat Kuantan Singingi yang merayakan kebersamaan dan sportivitas; ditetapkan Warisan Budaya Takbenda Indonesia 2015.",
+        "nama": "Pacu Jalur",
+        "waktu": "Tahunan sekitar Agustus di Tepian Narosa, Teluk Kuantan, Kabupaten Kuantan Singingi (mis. 20-24 Agustus 2025)"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Istana Kesultanan Siak dibangun 1889-1893 berarsitektur Melayu-Arab-Eropa, kini museum dan destinasi wisata sejarah yang direkomendasikan Kementerian Pariwisata.",
+        "lokasi": "Kabupaten Siak",
+        "nama": "Istana Siak Sri Indrapura"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Badan gendang kayu dengan membran kulit dan gong logam (bahan rinci bervariasi lokal; verifikasi ke pemangku setempat bila untuk produksi detail).",
+        "cara_main": "Ansambel dua gendang panjang bermuka dua dipukul bersama gong (dan dalam perkembangan juga biola) mengiringi pantun/nyanyian nasihat.",
+        "nama": "Gendang Siantan (Melayu Anambas)"
+      },
+      "catatan": "Contoh Melayu Kepri; provinsi ini juga dihuni dan dipengaruhi komunitas Tionghoa, Bugis, Jawa, dan lainnya, serta tradisi pulau-pulau seperti Anambas/Natuna yang berbeda.",
+      "lagu_daerah": {
+        "judul": "Segantang Lada",
+        "makna": "Lagu Melayu Kepri menyebut Kepulauan Riau dan ibu kotanya di Pulau Bintan, berpadu kerinduan pada pujaan hati/kampung halaman; 'segantang lada' menjadi julukan provinsi kepulauan.",
+        "pencipta": "Mohd Daud Kadir (Drs. Daud Kadir), seniman Tanjungpinang asal Daik, Lingga"
+      },
+      "province": "Kepulauan Riau",
+      "upacara_publik": {
+        "catatan": "Festival publik; Pulau Penyengat kawasan religius-bersejarah, berpakaian sopan dan hormati masjid/makam serta warga.",
+        "makna": "Festival publik merayakan warisan Melayu Penyengat lewat lomba gasing/jong, pertunjukan seni, dan pengenalan situs sejarah.",
+        "nama": "Penyengat Heritage Fest",
+        "waktu": "Festival tahunan di Pulau Penyengat, Tanjungpinang; tanggal berubah (mis. 12-14 September 2025, edisi 2026 pada Juni)"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Pulau bersejarah bekas jantung Kesultanan Riau-Lingga dengan Masjid Raya Sultan Riau dan jejak Raja Ali Haji, disebut Pemprov Kepri ikon/mahkota budaya Melayu dan kawasan cagar budaya.",
+        "lokasi": "Kota Tanjungpinang",
+        "nama": "Pulau Penyengat"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kayu (lima batang/bilah pada kelintang jolo).",
+        "cara_main": "Bilah-bilah kayu digantung tali lalu dipukul dua tongkat kayu, dimainkan bersama alat pengiring lain.",
+        "nama": "Kelintang Kayu / Kelintang Jolo (Melayu Jambi)"
+      },
+      "catatan": "Contoh Melayu Jambi; provinsi ini juga rumah Kerinci, Batin, Orang Rimba, dan kelompok lain dengan lagu/tradisi sendiri.",
+      "lagu_daerah": {
+        "judul": "Injit-Injit Semut",
+        "makna": "Lagu permainan anak pengiring cubit-cubitan di punggung tangan, diajarkan sebagai lagu daerah Jambi.",
+        "pencipta": "Diperdebatkan (mayoritas sumber menyebut Rinto Harahap; sumber lain menyebut Heidy Diana 1987 sebagai pencipta/versi populer, ada pula yang mencatat NN/tradisional)"
+      },
+      "province": "Jambi",
+      "upacara_publik": {
+        "catatan": "Festival publik di kawasan cagar budaya; prosesi Waisak umat Buddha di situs bersifat ibadah — penonton menjaga ketenangan dan tidak mengganggu.",
+        "makna": "Festival publik merayakan peradaban Sungai Batanghari lewat pertunjukan seni, kuliner, pameran komunitas, dan pengenalan situs candi.",
+        "nama": "Festival Candi Muarajambi / Kenduri Swarnabhumi",
+        "waktu": "Tahunan di kawasan Candi Muaro Jambi; tanggal mengikuti Pemkab Muaro Jambi/Pemprov Jambi"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Kawasan percandian Buddha kuno sangat luas peninggalan Kerajaan Melayu/Sriwijaya, Kawasan Cagar Budaya Nasional dan masuk daftar tentatif UNESCO.",
+        "lokasi": "Kabupaten Muaro Jambi (Kecamatan Maro Sebo, tepi Sungai Batanghari)",
+        "nama": "Kompleks Candi Muaro Jambi"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kayu nangka dan kulit hewan; dikaitkan dengan masyarakat Ogan Komering Ulu (OKU).",
+        "cara_main": "Ditabuh dengan telapak tangan pada membran kulit sebagai alat ritmis pengiring acara adat dan pencak silat.",
+        "nama": "Burdah / Gendang Oku"
+      },
+      "catatan": "Contoh Melayu Palembang/OKU; Sumatra Selatan juga rumah Basemah, Komering, Ogan, Rawas, Semendo, dan lainnya.",
+      "lagu_daerah": {
+        "judul": "Dek Sangke",
+        "makna": "Lagu Melayu Palembang mengingatkan kebohongan pasti terbongkar, diibaratkan cempedak berbuah nangka yang tak disangka.",
+        "pencipta": "Samsudin Sholeh"
+      },
+      "province": "Sumatra Selatan",
+      "upacara_publik": {
+        "catatan": "Festival publik, bukan ritual sakral; jadwal dan venue berubah per edisi.",
+        "makna": "Parade/festival publik merayakan warisan Sriwijaya dan budaya Sumatra Selatan lewat pertunjukan seni dan pameran.",
+        "nama": "Festival Sriwijaya",
+        "waktu": "Festival budaya tahunan di Palembang, lazim sekitar Juni (mis. 16-22 Juni 2019); tanggal mengikuti pemda/Kemenpar"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Jembatan ikon Palembang dibangun 1962-1965, dulu terpanjang di Asia Tenggara, menjadi penanda kota dan Bumi Sriwijaya terutama dari pelataran Benteng Kuto Besak.",
+        "lokasi": "Kota Palembang (di atas Sungai Musi, menghubungkan Seberang Ulu-Seberang Ilir)",
+        "nama": "Jembatan Ampera"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kayu (antara lain meranti/cempedak/nangka) dengan dawai nilon; kepala gagang sering berukir rusa/kijang.",
+        "cara_main": "Dipetik seperti gambus/gitar kecil sambil bernyanyi pantun, dalam pertunjukan dambus bersama gendang dan tawak-tawak/gong.",
+        "nama": "Dambus (Melayu Bangka)"
+      },
+      "catatan": "Contoh Melayu Bangka (lagu/dambus/perang ketupat) dan ikon Belitung; dua pulau utama punya tradisi berbeda, juga ada komunitas Tionghoa Hakka dan Sawang/Lom.",
+      "lagu_daerah": {
+        "judul": "Yok Miak (Yo Miak)",
+        "makna": "Lagu Melayu Bangka mengajak bekerja bersama ke kebun/huma, mencerminkan gotong royong semboyan Negeri Sepintu Sedulang dan lazim dinyanyikan saat panen.",
+        "pencipta": "Tidak diketahui pasti / lagu rakyat Melayu Bangka (tidak ditemukan atribusi pencipta tunggal yang kuat dalam sumber yang dibuka)"
+      },
+      "province": "Kepulauan Bangka Belitung",
+      "upacara_publik": {
+        "catatan": "Bagian perang ketupat di pantai terbuka ditonton umum; rangkaian doa/mantra dukun dan pantangan adatnya sakral bagi pemangku — penonton tidak ikut campur dan mengikuti arahan setempat.",
+        "makna": "Tradisi masyarakat Tempilang saling melempar ketupat sebagai simbol syukur, tolak bala, persahabatan, dan kebersamaan menjelang Ramadan.",
+        "nama": "Perang Ketupat Tempilang",
+        "waktu": "Setiap bulan Ruah/Syaban menjelang Ramadan di Tempilang, Kabupaten Bangka Barat (mis. 8 Februari 2026 di Pantai Pasir Kuning)"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Pantai berpasir putih dengan batu granit raksasa dan air jernih, dikenal luas sebagai lokasi film Laskar Pelangi dan disebut Indonesia Travel sebagai destinasi Bangka Belitung.",
+        "lokasi": "Kabupaten Belitung (dekat Tanjungpandan)",
+        "nama": "Pantai Tanjung Tinggi"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bonggol kelapa/batang pohon dilubangi, ditutup kulit sapi atau kambing.",
+        "cara_main": "Gendang besar bermembran satu ditabuh, biasanya berkelompok bersama tasa mengiringi prosesi Tabot dan pertunjukan.",
+        "nama": "Dol (Dhol)"
+      },
+      "catatan": "Tabot berakar komunitas keturunan India Muslim di Kota Bengkulu; provinsi ini juga rumah Rejang, Serawai, Semendo, Pasemah, Kaur, Melayu pesisir, dan lainnya. Tabot/Tabuik lintas Bengkulu-Sumbar dengan bentuk lokal berbeda.",
+      "lagu_daerah": {
+        "judul": "Ikan Pais",
+        "makna": "Lagu Melayu Bengkulu memuji nikmat ikan pais/pendap, kuliner khas Bengkulu, dimakan dengan nasi panas dan ulam.",
+        "pencipta": "Halimi Habib (menurut sumber lagu daerah Bengkulu yang dibuka)"
+      },
+      "province": "Bengkulu",
+      "upacara_publik": {
+        "catatan": "Arak-arakan/festival terbuka ditonton umum, tetapi aspek ritual inti hanya dilakukan Keluarga Keturunan Tabot; penonton tidak menyentuh penja/tabot dan menghormati prosesi.",
+        "makna": "Tradisi keluarga keturunan Tabot mengenang gugurnya Husein bin Ali di Karbala, berkembang menjadi agenda budaya besar dengan arak-arakan dan pertunjukan dol.",
+        "nama": "Festival Tabut / Tabot Bengkulu",
+        "waktu": "1-10 Muharam setiap tahun di Kota Bengkulu, puncak Tabot Tebuang pada 10 Muharam"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Benteng peninggalan British East India Company dibangun 1713-1719, salah satu benteng Inggris terbesar di Asia Tenggara dan ikon wisata sejarah Bengkulu menurut Indonesia Travel.",
+        "lokasi": "Kota Bengkulu",
+        "nama": "Benteng Marlborough"
+      }
+    },
+    {
+      "alat_musik": {
+        "nama": "Gamolan Pekhing (Sekala Brak, Lampung Barat)",
+        "cara_main": "Delapan lempeng bambu dipukul sepasang tongkat kayu oleh dua pemain (begamol dan gelitak), bersama gong tala, gendang, dan simbal.",
+        "bahan": "Lempeng bambu diikat tali rotan di atas wadah/penyangga kayu."
+      },
+      "catatan": "Lampung terbagi adat Pepadun dan Saibatin/Pesisir; satu contoh lagu/gamolan tidak mewakili seluruh marga dan wilayah.",
+      "lagu_daerah": {
+        "judul": "Sang Bumi Ruwa Jurai (Sai Bumi Ruwai Jurai)",
+        "makna": "Lagu/mars daerah Lampung tentang satu bumi dua jurai — persatuan masyarakat Pesisir/Saibatin dan Pepadun dari Danau Ranau sampai pantai Laut Jawa.",
+        "pencipta": "Diperdebatkan dalam sumber yang dibuka: Wikipedia/Orami menyebut Syaiful Anwar, entri Budaya Indonesia menyebut Erwin Gunadi Zein"
+      },
+      "province": "Lampung",
+      "upacara_publik": {
+        "catatan": "Festival publik, bukan upacara adat sakral; upacara adat Pepadun/Saibatin seperti begawi bersifat keluarga/adat dan kehadiran tamu mengikuti undangan pemangku.",
+        "makna": "Festival publik menampilkan keragaman budaya Lampung dan edukasi sejarah letusan Krakatau 1883 lewat parade, seni, dan pameran.",
+        "nama": "Festival Krakatau",
+        "waktu": "Festival tahunan di Bandar Lampung, lazim sekitar Juli (mis. 3-4 Juli 2026); tanggal mengikuti Pemprov Lampung"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Kawasan konservasi hutan tropis dan Pusat Latihan/Konservasi Gajah Sumatra, juga habitat badak dan harimau Sumatra, dipromosikan Indonesia Travel.",
+        "lokasi": "Kabupaten Lampung Timur",
+        "nama": "Taman Nasional Way Kambas"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kayu untuk batang, batok kelapa sebagai ruang resonansi, senar, dan busur bambu.",
+        "cara_main": "Digesek dengan busur bambu sambil penjarian pada dua senar, sebagai pembawa melodi dalam gambang kromong.",
+        "nama": "Tehyan"
+      },
+      "catatan": "Contoh budaya Betawi, kelompok budaya asli Jakarta; Jakarta multietnis sehingga contoh ini tidak mewakili seluruh budaya warganya. Tehyan adalah hasil akulturasi Tionghoa-Betawi dan juga hidup di wilayah Betawi sekitar Jakarta (mis. Tangerang, Banten).",
+      "lagu_daerah": {
+        "judul": "Kicir-Kicir",
+        "makna": "Lagu pantun Betawi yang riang, mengajak bernyanyi untuk menghibur hati yang duka dan rajin bekerja demi hidup yang lebih baik.",
+        "pencipta": "Tidak diketahui pasti (anonim, tradisi lisan Betawi); dipopulerkan Bing Slamet pada 1950-an — atribusi pencipta diperdebatkan"
+      },
+      "province": "DKI Jakarta",
+      "upacara_publik": {
+        "catatan": "Terbuka untuk umum sebagai perayaan kota; rangkaian pengajian/doa di dalamnya adalah kegiatan keagamaan, ikuti dengan hormat dan tidak mengganggu kekhidmatan.",
+        "makna": "Halalbihalal akbar masyarakat Betawi untuk saling memaafkan, mempererat silaturahmi antarkampung dan kepada sesepuh, sekaligus merawat identitas budaya Betawi.",
+        "nama": "Lebaran Betawi",
+        "waktu": "Tahunan pada bulan Syawal, sekitar satu-dua minggu setelah Idulfitri (perhelatan kota digelar sejak 2008)"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Tugu 132 meter berlidah api berlapis emas untuk mengenang perjuangan kemerdekaan, dengan Museum Sejarah Nasional di kakinya dan panorama kota dari pelataran puncak.",
+        "lokasi": "Lapangan Medan Merdeka, Gambir, Kota Jakarta Pusat",
+        "nama": "Monumen Nasional (Monas)"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Dua sampai empat tabung bambu dalam bingkai bambu, diikat tali rotan.",
+        "cara_main": "Digoyangkan/digetarkan (kurulung) atau disentak (cetok) sehingga tabung-tabung bambunya saling beradu dan berbunyi; satu angklung umumnya satu nada sehingga dimainkan berkelompok.",
+        "nama": "Angklung"
+      },
+      "catatan": "Contoh budaya Sunda. Angklung diakui UNESCO (2010) sebagai warisan masyarakat Jawa Barat dan Banten, jadi tidak eksklusif satu provinsi; Ngarot adalah contoh dari Indramayu di pesisir utara yang juga bercampur budaya Jawa.",
+      "lagu_daerah": {
+        "judul": "Manuk Dadali",
+        "makna": "Lagu berbahasa Sunda tentang kegagahan Garuda sebagai lambang Indonesia, berpesan hidup rukun, tidak saling iri, dan berjiwa kesatria.",
+        "pencipta": "Sambas Mangundikarta (1962)"
+      },
+      "province": "Jawa Barat",
+      "upacara_publik": {
+        "catatan": "Arak-arakan dan pesta pertunjukannya dapat ditonton umum; prosesi seserahan simbolisnya adalah bagian adat setempat, saksikan dari luar arena tanpa mengganggu peserta.",
+        "makna": "Ungkapan syukur masyarakat Desa Lelea, Indramayu, atas datangnya musim tanam, sekaligus membina pemuda-pemudi agar gotong royong mengolah sawah dan berperilaku sesuai adat.",
+        "nama": "Upacara Adat Ngarot",
+        "waktu": "Setahun sekali pada hari Rabu minggu ketiga bulan Desember, menyambut musim tanam padi"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Danau kawah Gunung Patuha berair putih kehijauan yang berubah warna karena belerang, dikelilingi pasir putih dan hutan cantigi di ketinggian sekitar 2.400 mdpl.",
+        "lokasi": "Ciwidey/Rancabali, Kabupaten Bandung",
+        "nama": "Kawah Putih"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Tabung kayu atau bambu besar (sekitar 90 cm) yang salah satu ujungnya ditutup kulit kambing dan diikat rotan.",
+        "cara_main": "Dipukul pada membran kulitnya hingga berbunyi 'dog-dog', sering sambil berjalan/menari, sebagai pengatur irama berpadu dengan angklung buhun.",
+        "nama": "Dogdog Lojor"
+      },
+      "catatan": "Banten multietnis (Sunda, Jawa Banten/Serang, Betawi, Peranakan Benteng, Baduy/Kanekes, dan lain-lain). Dayung Sampan lekat dengan budaya Betawi dan Peranakan Benteng dan juga tercantum sebagai lagu Jakarta, jadi asal Banten tidak diklaim eksklusif. Dogdog lojor hidup di Banten selatan/Kasepuhan Banten Kidul dan juga di Jawa Barat.",
+      "lagu_daerah": {
+        "judul": "Dayung Sampan",
+        "makna": "Lagu rakyat tentang kehidupan nelayan mendayung sampan melaut mencari ikan, juga menyinggung mencari jodoh dan mencari makan dengan menjual suara.",
+        "pencipta": "Tidak pasti — atribusi diperdebatkan: dikaitkan dengan pasindhen Dasimah yang memopulerkannya pada 1940-an; Osman Ahmad menggarap versi Teresa Teng, bukan terbukti pencipta aslinya"
+      },
+      "province": "Banten",
+      "upacara_publik": {
+        "catatan": "Arak-arakan di jalan terbuka ditonton umum; bagian pengajian, doa, dan pembagian isi panjang adalah kegiatan keagamaan-sosial warga, hormati dan jangan berebut isi panjang.",
+        "makna": "Arak-arakan 'panjang', yaitu hiasan berisi makanan, pakaian, dan barang bermanfaat yang kemudian dibagikan, sebagai wujud syukur, kegembiraan atas kelahiran Nabi, dan mempererat hubungan sosial.",
+        "nama": "Panjang Mulud",
+        "waktu": "Setiap peringatan Maulid Nabi Muhammad SAW (bulan Rabiulawal/Mulud)"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Situs Warisan Dunia UNESCO (1991) di ujung barat Jawa dengan hutan hujan dataran rendah tersisa terluas di Jawa dan habitat alami terakhir badak Jawa.",
+        "lokasi": "Kecamatan Sumur dan Cimanggu, Kabupaten Pandeglang",
+        "nama": "Taman Nasional Ujung Kulon"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bilah logam perunggu (paduan tembaga dan timah) di atas rancakan kayu berongga.",
+        "cara_main": "Bilah-bilahnya dipukul dengan tabuh kayu (panakol) sambil tangan kiri menahan getaran bilah sebelumnya (memathet).",
+        "nama": "Saron"
+      },
+      "catatan": "Contoh budaya Jawa. Saron adalah instrumen gamelan Jawa yang juga dipakai di DI Yogyakarta dan Jawa Timur. Sekaten juga digelar Keraton Yogyakarta karena keduanya mewarisi tradisi Mataram, jadi tidak eksklusif Jawa Tengah.",
+      "lagu_daerah": {
+        "judul": "Gambang Suling",
+        "makna": "Ungkapan kagum pada bunyi suling yang merdu dan menyentuh hati, yang menjadi harmonis saat berpadu dengan kentrung, ketipung, dan kendhang gamelan.",
+        "pencipta": "Ki Narto Sabdo (Ki Nartosabdho)"
+      },
+      "province": "Jawa Tengah",
+      "upacara_publik": {
+        "catatan": "Tabuhan gamelan di halaman masjid dan arak-arakan gunungan dapat disaksikan umum; gamelan tersebut pusaka keraton dan rangkaian doa di masjid adalah ibadah, jaga ketertiban dan jangan menyentuh pusaka.",
+        "makna": "Peringatan Maulid Nabi oleh Keraton Surakarta: gamelan pusaka Kyai Guntur Madu dan Kyai Guntur Sari ditabuh di halaman Masjid Agung dan gunungan hasil bumi dibagikan sebagai sedekah raja kepada rakyat.",
+        "nama": "Sekaten Surakarta",
+        "waktu": "5-12 Mulud (Rabiulawal) setiap tahun, puncak Garebeg Mulud pada 12 Mulud"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Candi Buddha terbesar di dunia dari abad ke-8-9 masa Syailendra, Situs Warisan Dunia UNESCO (1991) bersama Mendut dan Pawon, dengan relief dan stupa yang menggambarkan kosmologi Buddha.",
+        "lokasi": "Kecamatan Borobudur, Kabupaten Magelang",
+        "nama": "Candi Borobudur"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Seluruhnya bambu, meniru susunan gamelan seperti saron, demung, bonang, gambang, kendang, dan gong.",
+        "cara_main": "Seperangkat gamelan serbabambu yang dimainkan seperti gamelan Jawa (ditabuh/digoyang sesuai instrumennya); gongnya unik karena dibunyikan dengan ditiup dan dipukul.",
+        "nama": "Krumpyung"
+      },
+      "catatan": "Contoh budaya Jawa Yogyakarta. Suwe Ora Jamu juga digolongkan lagu Jawa Tengah oleh sebagian sumber karena penciptanya hidup di lingkungan Jawa Tengah-Yogyakarta. Prambanan berada di perbatasan DI Yogyakarta-Jawa Tengah. Krumpyung adalah contoh khas Kokap, Kulon Progo.",
+      "lagu_daerah": {
+        "judul": "Suwe Ora Jamu",
+        "makna": "Tembang dolanan Jawa tentang dua orang yang lama tidak bertemu, dengan sampiran 'lama tidak minum jamu' dan pesan agar pertemuan kembali tidak mengecewakan.",
+        "pencipta": "R.C. Hardjosubroto (Raden Cajetanus Hardjasoebrata, lahir di Sentolo, Kulon Progo)"
+      },
+      "province": "DI Yogyakarta",
+      "upacara_publik": {
+        "catatan": "Arak-arakan gunungan terbuka disaksikan umum; prosesi keraton dan doa di masjid adalah hajad dalem yang sakral, ikuti pembagian gunungan secara tertib (nyadhong) dan jangan memaksa masuk area terbatas.",
+        "makna": "Peringatan Maulid Nabi dengan arak-arakan gunungan hasil bumi dari keraton ke Masjid Gedhe Kauman sebagai sedekah dan berkah raja kepada rakyat, melambangkan ikatan erat raja dan rakyat.",
+        "nama": "Garebeg Mulud Keraton Yogyakarta",
+        "waktu": "12 Mulud (Rabiulawal) setiap tahun, puncak rangkaian Sekaten"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Kompleks candi Hindu terbesar di Indonesia dari abad ke-9 yang didedikasikan untuk Trimurti, Situs Warisan Dunia UNESCO (1991).",
+        "lokasi": "Bokoharjo, Prambanan, Kabupaten Sleman (pintu masuk di Tlogo, Prambanan, Kabupaten Klaten, Jawa Tengah)",
+        "nama": "Candi Prambanan"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kayu jati berbentuk kerucut sekitar 40 cm, lidah tiup daun siwalan, dan sayap tempurung kelapa di pangkal tiupan.",
+        "cara_main": "Ditiup sambil jari menutup-membuka lubang nada (enam di depan, satu di belakang), menjadi melodi utama ansambel saronen Madura.",
+        "nama": "Saronen"
+      },
+      "catatan": "Jawa Timur multietnis (Jawa, Madura, Tengger, Osing, dan lain-lain): lagu contoh dari Surabaya (Jawa), alat musik contoh dari Madura, wisata contoh di tanah Tengger. Rek Ayo Rek diciptakan orang Tegal dengan diksi khas Surabaya.",
+      "lagu_daerah": {
+        "judul": "Rek Ayo Rek",
+        "makna": "Ajakan riang anak muda Surabaya jalan-jalan malam Minggu ke Tunjungan bersama teman, merayakan kebersamaan sederhana meski tanpa uang saku.",
+        "pencipta": "Is Haryanto (penulis lagu asal Tegal), dipopulerkan Mus Mulyadi"
+      },
+      "province": "Jawa Timur",
+      "upacara_publik": {
+        "catatan": "Festival Reog di alun-alun terbuka untuk umum; rangkaian kirab pusaka dan Larungan Risalah Doa mengandung prosesi sakral, saksikan dengan hormat dan ikuti arahan panitia.",
+        "makna": "Pesta rakyat menyambut Tahun Baru Islam sekaligus melestarikan Reog Ponorogo, seni pertunjukan yang diakui UNESCO sebagai Warisan Budaya Takbenda yang memerlukan pelindungan mendesak (2024).",
+        "nama": "Grebeg Suro dan Festival Nasional Reog Ponorogo",
+        "waktu": "Rangkaian sekitar sebulan menyambut 1 Muharram/1 Suro setiap tahun di Ponorogo"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Kerucut gunung api aktif di dalam Kaldera Tengger yang dikelilingi lautan pasir, terkenal dengan panorama matahari terbit dan latar Gunung Semeru.",
+        "lokasi": "Taman Nasional Bromo Tengger Semeru; akses utama Cemoro Lawang, Sukapura, Kabupaten Probolinggo (kawasan meliputi Probolinggo, Pasuruan, Malang, dan Lumajang)",
+        "nama": "Gunung Bromo"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bambu petung berdiameter besar untuk bilah dan resonatornya.",
+        "cara_main": "Bilah-bilah bambu besarnya dipukul dengan dua panggul; instrumen terbesar (jegogan) dimainkan dua orang.",
+        "nama": "Gamelan Jegog"
+      },
+      "catatan": "Contoh budaya Bali (Hindu Bali). Jegog adalah contoh khas Jembrana, Bali barat, bukan satu-satunya gamelan Bali. Tanah Lot adalah tempat ibadah aktif; bagian dalam pura hanya untuk sembahyang.",
+      "lagu_daerah": {
+        "judul": "Jangi Janger (Mejangeran)",
+        "makna": "Nyanyian pergaulan muda-mudi Bali yang memuji kecantikan gadis Bali laksana bunga dan mengajak menari (mejangeran) agar sedih berganti gembira.",
+        "pencipta": "Dikaitkan dengan I Gede Dharna — atribusi tidak sepenuhnya pasti, lagu ini juga hidup sebagai nyanyian rakyat pengiring tari Janger"
+      },
+      "province": "Bali",
+      "upacara_publik": {
+        "catatan": "Pawai di jalan terbuka ditonton umum, tetapi ini bagian dari rangkaian Tawur Kesanga yang sakral: jangan menyentuh/memanjat ogoh-ogoh, beri jalan pengusung, dan hormati Nyepi keesokan harinya dengan tetap di dalam penginapan/rumah.",
+        "makna": "Arak-arakan patung bhuta kala lambang sifat buruk manusia untuk menetralkan kekuatan negatif dan memulihkan keseimbangan sebelum memasuki keheningan Nyepi.",
+        "nama": "Pawai Ogoh-ogoh (malam Pengerupukan)",
+        "waktu": "Malam sebelum Hari Raya Nyepi (Tilem Kesanga) setiap tahun"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Pura laut Hindu di atas batu karang lepas pantai yang terpisah dari daratan saat pasang, ikon Bali yang terkenal dengan siluet matahari terbenamnya.",
+        "lokasi": "Desa Beraban, Kediri, Kabupaten Tabanan",
+        "nama": "Pura Luhur Tanah Lot"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Badan kayu (mis. meranti) berongga dengan membran kulit kambing, sapi, atau kerbau; panjang sekitar 1,5 meter.",
+        "cara_main": "Dua gendang besar (mama dan nina) dipukul dengan pemukul atau tangan kosong sambil digantung di bahu dan bergerak menari, memimpin dinamika ansambel.",
+        "nama": "Gendang Beleq"
+      },
+      "catatan": "NTB terdiri dari tiga kelompok budaya besar: Sasak (Lombok), Samawa (Sumbawa), dan Mbojo (Bima-Dompu); contoh lagu, alat musik, dan upacara di sini dari Sasak, bukan mewakili ketiganya. Gendang Beleq ditetapkan Warisan Budaya Takbenda Indonesia pada 2013.",
+      "lagu_daerah": {
+        "judul": "Lalo Ngaro",
+        "makna": "Nyanyian kerja masyarakat Sasak Lombok tentang gotong royong menggarap sawah bersama, dari membajak sampai makan bersama.",
+        "pencipta": "Tidak dinyatakan pasti dalam sumber (tradisi lisan Sasak) — atribusi pencipta tidak pasti"
+      },
+      "province": "Nusa Tenggara Barat",
+      "upacara_publik": {
+        "catatan": "Festivalnya terbuka untuk umum dan masuk Karisma Event Nusantara, tetapi nilai sakralnya tinggi bagi masyarakat Sasak: ikuti arahan tetua adat, jangan mengganggu ritual, dan jaga kebersihan pantai.",
+        "makna": "Tradisi Sasak menangkap cacing laut nyale yang dipercaya jelmaan Putri Mandalika, mengenang pengorbanannya demi mencegah pertumpahan darah dan menjaga kedamaian.",
+        "nama": "Bau Nyale",
+        "waktu": "Sekitar Februari-Maret, mengikuti tanggal 20 bulan ke-10 kalender Sasak yang ditetapkan lewat Sangkep Wariga; puncak menjelang fajar di Pantai Seger, Kuta, Lombok Tengah"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Pulau terbesar di gugusan Gili Matra dengan pantai pasir putih, perairan jernih untuk snorkeling dan menyelam, dan mobilitas tanpa kendaraan bermotor (sepeda dan cidomo).",
+        "lokasi": "Desa Gili Indah, Pemenang, Kabupaten Lombok Utara",
+        "nama": "Gili Trawangan"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Tabung bambu sebagai rangka dawai dan haik, wadah resonansi berbentuk kipas dari anyaman daun lontar.",
+        "cara_main": "Dawai-dawainya dipetik dengan jari kedua tangan dari arah berlawanan.",
+        "nama": "Sasando (Sasandu)"
+      },
+      "catatan": "NTT sangat multietnis (antara lain Atoni/Dawan, Manggarai, Sumba, Rote, Flores timur, dan lain-lain): lagu contoh dikenal luas sebagai lagu NTT, alat musik contoh dari Rote, upacara contoh dari Sumba. Anak Kambing Saya juga dikenal di Malaysia dan Singapura sebagai Chan Mali Chan.",
+      "lagu_daerah": {
+        "judul": "Anak Kambing Saya",
+        "makna": "Lagu tanya-jawab riang yang ditafsirkan tentang orang tua mencari anaknya ('jantung hati') dan kegembiraan kebersamaan orang tua dan anak.",
+        "pencipta": "Diperdebatkan: sering dikaitkan dengan Saridjah Niung (Ibu Sud), tetapi tidak terbukti dan tidak ada dalam daftar ciptaannya; sumber lain menyebut penciptanya tidak diketahui"
+      },
+      "province": "Nusa Tenggara Timur",
+      "upacara_publik": {
+        "catatan": "Arena Pasola dapat disaksikan masyarakat dan pengunjung dari luar arena, tetapi ini ritual sakral Marapu, bukan pertunjukan wisata: ritual pendahuluan bersifat tertutup, tanggal tidak bisa digeser demi pengunjung, dan penonton wajib menjaga jarak aman serta menghormati aturan adat.",
+        "makna": "Rangkaian upacara masyarakat Sumba penganut kepercayaan Marapu: adu ketangkasan melempar lembing kayu dari atas kuda sebagai pengabdian kepada leluhur, ungkapan syukur, dan harapan kesuburan serta panen berlimpah.",
+        "nama": "Pasola",
+        "waktu": "Februari-Maret setiap tahun di Sumba Barat dan Sumba Barat Daya, tanggalnya ditetapkan Rato Nyale berdasarkan kemunculan nyale dan posisi bulan"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Situs Warisan Dunia UNESCO (1991) yang melindungi komodo, kadal terbesar di dunia, beserta ekosistem darat dan lautnya di Pulau Komodo, Rinca, Padar, dan pulau-pulau kecil lain.",
+        "lokasi": "Kecamatan Komodo, Kabupaten Manggarai Barat (antara Pulau Sumbawa dan Flores)",
+        "nama": "Taman Nasional Komodo"
+      }
+    },
+    {
+      "province": "Kalimantan Barat",
+      "lagu_daerah": {
+        "judul": "Cik Cik Periuk",
+        "pencipta": "Tidak diketahui (diperdebatkan: sebagian sumber mengaitkan dengan orang Melayu Sambas, buku panduan guru Kemendikdasmen menyebut orang Dayak Kalimantan Barat)",
+        "makna": "Lagu berbahasa Melayu Sambas dari Kabupaten Sambas yang berisi sindiran jenaka masyarakat setempat kepada pendatang dari luar pada masa lalu."
+      },
+      "alat_musik": {
+        "nama": "Sape Kayaan (Dayak Kayaan, Kapuas Hulu)",
+        "cara_main": "Dipetik dengan jari; nama sape dalam bahasa Dayak setempat berarti memetik dengan jari, untuk mengiringi tari dan menyampaikan perasaan.",
+        "bahan": "Kayu pilihan berukir motif Dayak berbentuk menyerupai perahu; dawai dulu serat enau/rotan, kini sering kawat atau senar gitar."
+      },
+      "wisata_ikon": {
+        "nama": "Tugu Khatulistiwa",
+        "lokasi": "Kota Pontianak",
+        "daya_tarik": "Penanda garis lintang 0 derajat dan cagar budaya peringkat provinsi (2024), terkenal dengan fenomena kulminasi matahari dua kali setahun."
+      },
+      "upacara_publik": {
+        "nama": "Pekan Gawai Dayak",
+        "waktu": "Sekitar 20 Mei, kurang lebih sepekan di Pontianak; gawai tradisional pascapanen berlangsung April-Juni di kampung-kampung",
+        "makna": "Ungkapan syukur masyarakat Dayak kepada Jubata (Tuhan) atas panen melimpah sekaligus doa agar panen berikutnya baik.",
+        "catatan": "Versi pekan/festival terbuka untuk umum; rangkaian ritual inti seperti Nyangahatn bersifat sakral, pengunjung mengikuti arahan pemangku adat dan tidak memasuki area ritual tanpa izin."
+      },
+      "catatan": "Provinsi multietnis: lagu contoh Melayu Sambas, alat musik dan gawai contoh Dayak. Sape adalah warisan Dayak lintas provinsi Kalimantan dan Sarawak, bukan eksklusif Kalimantan Barat."
+    },
+    {
+      "province": "Kalimantan Tengah",
+      "lagu_daerah": {
+        "judul": "Mamangun Mahaga Lewu",
+        "pencipta": "Diperdebatkan: daftar lagu daerah Pemprov Kalimantan Tengah mengaitkan Agustin Teras Narang (juga judul varian Mamangun Tuntang Mahaga Lewu), sumber lain menyebut Bobby Tarung dan Kardinal Tarung",
+        "makna": "Lagu Dayak Ngaju yang berarti membangun dan menjaga kampung/tanah air, termasuk menjaga hutan dari kelalaian dan keserakahan."
+      },
+      "alat_musik": {
+        "nama": "Kecapi Kalimantan Tengah (Dayak Ngaju)",
+        "cara_main": "Dipetik (teknik picking, hammer-on, pull-off, slide) sambil duduk, antara lain mengiringi karungut, pantun yang dilagukan.",
+        "bahan": "Kayu ringan seperti perupuk, gerunggang, dan jelutung; bentuk menyerupai besei (pengayuh sampan), sebagian berkepala ukiran naga/burung tingang."
+      },
+      "wisata_ikon": {
+        "nama": "Taman Nasional Tanjung Puting",
+        "lokasi": "Kabupaten Kotawaringin Barat dan Kabupaten Seruyan",
+        "daya_tarik": "Cagar Biosfer UNESCO sejak 1977 dan habitat penting orangutan Kalimantan, dijelajahi dengan klotok menyusuri Sungai Sekonyer menuju Camp Leakey."
+      },
+      "upacara_publik": {
+        "nama": "Festival Budaya Isen Mulang",
+        "waktu": "Setiap Mei di Palangka Raya, menyambut hari jadi provinsi",
+        "makna": "Festival publik karnaval, lomba tradisional, dan seni budaya; isen mulang dalam bahasa Dayak Ngaju berarti pantang mundur.",
+        "catatan": "Festival terbuka untuk umum. Upacara Tiwah Dayak Ngaju yang sakral sengaja tidak dipilih sebagai tontonan."
+      },
+      "catatan": "Contoh yang dipilih terutama Dayak Ngaju; Kalimantan Tengah juga dihuni Dayak Ma'anyan, Dusun, Melayu, dan kelompok lain."
+    },
+    {
+      "province": "Kalimantan Selatan",
+      "lagu_daerah": {
+        "judul": "Ampar-Ampar Pisang",
+        "pencipta": "Diperdebatkan: bahan ajar/muatan lokal Banjar menulis Hamiedan AC, catatan rekaman lama menyebut A. Zaini, dan Wikibuku menyebut Thamrin dengan Hamiedan AC sebagai perilis",
+        "makna": "Lagu berbahasa Banjar tentang pisang yang diampar/dijemur untuk diolah menjadi rimpi, dinyanyikan anak-anak sebagai pengiring permainan."
+      },
+      "alat_musik": {
+        "nama": "Panting (Banjar)",
+        "cara_main": "Senarnya dipetik dengan sentilan jari memimpin ansambel musik panting bersama babun, gong/agung, biola, dan suling.",
+        "bahan": "Badan kayu lokal seperti nangka, laban, rengas, atau kemuning dilapisi kulit hewan sebagai resonator, berbentuk menyerupai gambus kecil."
+      },
+      "wisata_ikon": {
+        "nama": "Pasar Terapung Lok Baintan",
+        "lokasi": "Desa Lok Baintan, Kecamatan Sungai Tabuk, Kabupaten Banjar",
+        "daya_tarik": "Pasar pagi di atas Sungai Martapura tempat pedagang berjualan hasil bumi dan wadai Banjar dari perahu jukung, sebagian masih dengan barter."
+      },
+      "upacara_publik": {
+        "nama": "Baayun Mulud (Banjar)",
+        "waktu": "12 Rabiulawal, bertepatan Maulid Nabi Muhammad SAW, antara lain di masjid-masjid di Tapin dan Banjarmasin",
+        "makna": "Mengayun bayi/anak dalam ayunan berhias janur sambil membaca syair maulid sebagai syukur kelahiran Nabi dan harapan anak meneladani akhlaknya.",
+        "catatan": "Acara keagamaan di masjid yang dapat disaksikan dengan sopan; berpakaian pantas, tidak mengganggu ibadah, dan minta izin sebelum memotret anak/keluarga. Ditetapkan Warisan Budaya Takbenda Indonesia 2015."
+      },
+      "catatan": "Contoh yang dipilih terutama budaya Banjar; provinsi ini juga rumah bagi Dayak Meratus dan kelompok lain, jadi bukan satu-satunya budaya provinsi."
+    },
+    {
+      "province": "Kalimantan Timur",
+      "lagu_daerah": {
+        "judul": "Indung-Indung",
+        "pencipta": "Diperdebatkan ejaan namanya: Ilin Sumantri menurut Budaya Indonesia, Ilin Sumarni menurut sumber populer lain",
+        "makna": "Lagu gambus Melayu berbentuk pantun berisi nasihat ibu (indung) kepada anak tentang ibadah dan sopan santun; versi berbahasa Melayu Berau juga tercatat."
+      },
+      "alat_musik": {
+        "nama": "Sape/Sampe (Dayak Kenyah dan Kayan)",
+        "cara_main": "Dipetik dengan jari-jari kedua tangan, mengiringi tari Dayak seperti Datun Julud; penyeteman mengikuti perasaan dan repertoar pemain.",
+        "bahan": "Dipahat dari satu balok kayu adau atau belian/ulin; dawai dulu serat enau, kini kawat tipis/senar gitar."
+      },
+      "wisata_ikon": {
+        "nama": "Kepulauan Derawan",
+        "lokasi": "Kabupaten Berau",
+        "daya_tarik": "Gugusan sekitar 31 pulau di Segitiga Terumbu Karang, habitat penyu hijau dan sisik serta danau ubur-ubur Kakaban; masuk Daftar Tentatif UNESCO 2005, bukan Situs Warisan Dunia."
+      },
+      "upacara_publik": {
+        "nama": "Erau Adat Kutai",
+        "waktu": "Sekitar September di Tenggarong, Kabupaten Kutai Kartanegara (rangkaian kurang lebih sepekan lebih)",
+        "makna": "Pesta adat Kesultanan Kutai Kartanegara Ing Martadipura yang mempertemukan raja dan rakyat, berpuncak Mengulur Naga dan Belimbur sebagai simbol penyucian diri.",
+        "catatan": "Bagian festival dan prosesi publik dapat ditonton; ritual keraton tertentu bersifat sakral/terbatas, pengunjung mengikuti ketentuan adat kesultanan dan panitia."
+      },
+      "catatan": "Provinsi multietnis: lagu contoh Melayu pesisir, sape contoh Dayak pedalaman, Erau contoh Kutai. Sape adalah warisan bersama Dayak lintas Kalimantan Utara dan Sarawak."
+    },
+    {
+      "province": "Kalimantan Utara",
+      "lagu_daerah": {
+        "judul": "Bebilin (Bebalon)",
+        "pencipta": "Tidak diketahui pasti dan berversi: Bebalon dikaitkan dengan Datu Noerbeck dari Tarakan, versi Inindang dengan Datu Mansyur (Malindau), versi Bebilin dipopulerkan Siti Aisyah",
+        "makna": "Syair/lagu berbahasa Tidung berisi pesan leluhur (bebilin yaki yadu, pesan kakek-nenek) untuk mengutamakan persatuan, menghindari perpecahan, dan menjaga jati diri."
+      },
+      "alat_musik": {
+        "nama": "Jatung Utang (Dayak Kenyah)",
+        "cara_main": "Bilah-bilah kayu dipukul dengan dua batang kayu pemukul terpisah, mirip gambang, mengiringi sampe, lagu, dan tari Dayak Kenyah.",
+        "bahan": "9-13 bilah kayu lempung dan meranti kering di atas kotak resonansi kayu berukir motif Dayak."
+      },
+      "wisata_ikon": {
+        "nama": "Kawasan Konservasi Mangrove dan Bekantan (KKMB)",
+        "lokasi": "Kota Tarakan",
+        "daya_tarik": "Hutan mangrove sekitar 21 hektare di tengah kota sebagai paru-paru kota, pelindung abrasi, dan habitat bekantan yang dapat diamati dari jembatan kayu."
+      },
+      "upacara_publik": {
+        "nama": "Festival Iraw Tengkayu (Tidung)",
+        "waktu": "Umumnya Oktober di Tarakan (edisi 2026 dimajukan ke Juli), masuk Karisma Event Nusantara",
+        "makna": "Perayaan masyarakat Tidung berakar pada peringatan pelantikan raja Tidung, berpuncak penurunan perahu adat Padaw Tuju Dulung ke laut sebagai ungkapan syukur.",
+        "catatan": "Festival dan pawai terbuka untuk umum; prosesi sesaji Padaw Tuju Dulung bersifat sakral, ditonton dari area publik tanpa menyentuh perahu/sesaji dan mengikuti arahan lembaga adat."
+      },
+      "catatan": "Contoh memadukan Tidung pesisir (lagu, festival) dan Dayak Kenyah pedalaman (jatung utang); keduanya bukan satu-satunya kelompok di provinsi ini."
+    },
+    {
+      "province": "Sulawesi Utara",
+      "lagu_daerah": {
+        "judul": "O Ina Ni Keke",
+        "pencipta": "Diperdebatkan: atribusi populer R.C. Hardjosubroto belum didukung catatan primer, kajian lagu rakyat Minahasa memperlakukannya sebagai lagu rakyat anonim",
+        "makna": "Dialog ibu dan anak perempuan Minahasa: ibu pergi ke Wenang (nama lama Manado) membeli baleko/waleko, dan anak yang terlambat meminta mendapati kue sudah habis."
+      },
+      "alat_musik": {
+        "nama": "Kolintang (Minahasa)",
+        "cara_main": "Bilah-bilah kayu dipukul dengan stik pemukul kayu, umumnya tiga stik (dua di tangan kanan, satu di kiri) dalam ansambel.",
+        "bahan": "Bilah kayu lokal ringan dan padat seperti kayu telur, wenuang, cempaka, dan waru di atas kotak resonator kayu."
+      },
+      "wisata_ikon": {
+        "nama": "Taman Nasional Bunaken",
+        "lokasi": "Kota Manado dan kabupaten sekitar Teluk Manado (Minahasa Utara, Minahasa, Minahasa Selatan)",
+        "daya_tarik": "Taman laut di Segitiga Terumbu Karang dengan sekitar 390 spesies karang dan dinding karang vertikal; didaftarkan ke Daftar Tentatif UNESCO 2005, bukan Situs Warisan Dunia."
+      },
+      "upacara_publik": {
+        "nama": "Pengucapan Syukur (Minahasa)",
+        "waktu": "Bergiliran antarwilayah sekitar Juni-September, umumnya hari Minggu",
+        "makna": "Syukur atas panen dan berkat kehidupan yang diawali ibadah di gereja lalu dilanjutkan jamuan terbuka dan kunjungan (pasiar) antarkeluarga.",
+        "catatan": "Bagian ibadah bersifat sakral dan bukan tontonan wisata; tamu luar hadir atas undangan/izin tuan rumah atau jemaat, dan menghormati tata ibadah."
+      },
+      "catatan": "Contoh yang dipilih terutama Minahasa; Sulawesi Utara juga dihuni Sangir, Talaud, Bolaang Mongondow, dan kelompok lain. Kolintang masuk Daftar Representatif Warisan Budaya Takbenda UNESCO 5 Desember 2024 dan WBTb Indonesia 2013."
+    },
+    {
+      "province": "Gorontalo",
+      "lagu_daerah": {
+        "judul": "Hulondalo Lipu'u (Hulonthalo Lipu'u)",
+        "pencipta": "Umar Djafar",
+        "makna": "Berarti Gorontalo negeriku/kampungku: kerinduan perantau pada tanah kelahiran, menyebut Gunung Tilongkabila, Sungai Bone, dan Danau Limboto."
+      },
+      "alat_musik": {
+        "nama": "Polopalo",
+        "cara_main": "Dipukul-pukulkan ke lutut atau pemukul kayu berlapis karet sehingga badan bambu bergetar dan berbunyi (idiofon).",
+        "bahan": "Seruas bambu kering, khusus bambu air/talilo huidu, dibentuk menyerupai garputala raksasa."
+      },
+      "wisata_ikon": {
+        "nama": "Benteng Otanaha",
+        "lokasi": "Kelurahan Dembe I, Kecamatan Kota Barat, Kota Gorontalo",
+        "daya_tarik": "Kompleks tiga benteng batu abad ke-16 (Otanaha, Otahiya, Ulupahu) di perbukitan menghadap Danau Limboto, dicapai menaiki ratusan anak tangga."
+      },
+      "upacara_publik": {
+        "nama": "Tumbilotohe",
+        "waktu": "Tiga malam terakhir Ramadan, dimulai malam 27 Ramadan hingga menjelang Idulfitri, dari magrib sampai subuh",
+        "makna": "Memasang lampu (tumbilo = memasang, tohe = lampu) di halaman, jalan, dan gerbang adat alikusu sebagai simbol penerangan jiwa, tanda zakat fitrah, dan penerang jalan jemaah ke masjid untuk iktikaf.",
+        "catatan": "Tradisi keagamaan akhir Ramadan yang terbuka dilihat di ruang publik/festival pemerintah; hormati warga yang beribadah dan tidak mengganggu lingkungan masjid."
+      },
+      "catatan": "Tahun pembangunan Benteng Otanaha sekitar 1522 adalah perkiraan literatur yang berkembang, bukan tanggal yang terbukti definitif; perekat putih telur maleo adalah cerita tutur yang melekat pada situs."
+    },
+    {
+      "province": "Sulawesi Tengah",
+      "lagu_daerah": {
+        "judul": "Tananggu Kaili",
+        "pencipta": "Hasan M. Bahasyuan",
+        "makna": "Berarti Tanahku Kaili: ungkapan cinta dan keindahan tanah Kaili yang mencakup Palu, Donggala, dan Sigi, tempat penyanyi lahir hingga dewasa."
+      },
+      "alat_musik": {
+        "nama": "Lalove (Kaili)",
+        "cara_main": "Ditiup secara vertikal seperti suling panjang dengan pengaturan napas dan enam lubang jari, kini juga dimainkan dalam pertunjukan seni dan festival.",
+        "bahan": "Bambu atau rotan pilihan dengan ujung dimasukkan ke bambu lebih besar (solonga) untuk memperbesar suara."
+      },
+      "wisata_ikon": {
+        "nama": "Kepulauan Togean",
+        "lokasi": "Kabupaten Tojo Una-Una, tengah Teluk Tomini",
+        "daya_tarik": "Taman nasional kepulauan karang yang kawasan luasnya ditetapkan UNESCO sebagai Cagar Biosfer Togean Tojo Una-Una pada 19 Juni 2019, dengan terumbu tepi, penghalang, atol, dan patch reef dalam satu kawasan."
+      },
+      "upacara_publik": {
+        "nama": "Festival Danau Poso",
+        "waktu": "Tahunan di Tentena, Kabupaten Poso, umumnya kuartal keempat (sekitar Oktober-November)",
+        "makna": "Festival publik seni, budaya, dan pariwisata Danau Poso yang juga menjadi simbol perdamaian dan persatuan Sintuwu Maroso (bersatu kita kuat) pascakonflik.",
+        "catatan": "Festival terbuka untuk umum. Ritual penyembuhan Balia yang sakral dan tertutup sengaja tidak dipilih."
+      },
+      "catatan": "Contoh lagu dan alat musik adalah Kaili, festival adalah Pamona/Poso. Lagu Tondok Kadadingku yang sering salah dilabeli Sulawesi Tengah sebenarnya lagu Toraja, Sulawesi Selatan, sehingga tidak dipakai di sini. Lalove ditetapkan WBTb Indonesia dengan SK 362/M/2019; asal-usulnya terkait ritual Balia sehingga pembuatan dan penggunaan ritualnya terbatas, yang dipilih untuk publik adalah pertunjukan seninya."
+    },
+    {
+      "province": "Sulawesi Barat",
+      "lagu_daerah": {
+        "judul": "Tenggang-Tenggang Lopi",
+        "pencipta": "H.A. Syaiful Sinrang (ditulis A. Syaiful S. dalam Jurnal Walasuji)",
+        "makna": "Lagu Mandar berarti goyang-goyang perahu, menggambarkan keberanian dan ketangguhan pelaut Mandar mengarungi lautan."
+      },
+      "alat_musik": {
+        "nama": "Kacaping Mandar",
+        "cara_main": "Dawai dipetik sambil alat dipangku seperti menggendong bayi, mengiringi syair kelong yang dinyanyikan pemainnya (pakkacaping).",
+        "bahan": "Kayu nangka dibentuk menyerupai perahu dengan dua dawai kawat nirkarat dan lima fret."
+      },
+      "wisata_ikon": {
+        "nama": "Pantai Dato",
+        "lokasi": "Kelurahan Baurung, Kecamatan Banggae Timur, Kabupaten Majene",
+        "daya_tarik": "Ikon wisata Majene berupa pasir putih dan tebing karang dengan perairan relatif tenang, dibuka pemerintah daerah sejak 1998."
+      },
+      "upacara_publik": {
+        "nama": "Sayyang Pattuqduq (Sayyang Pattu'du, Mandar)",
+        "waktu": "Terutama sekitar Maulid Nabi (Rabiulawal dan bulan-bulan sesudahnya), juga pada hajatan keluarga",
+        "makna": "Arak-arakan kuda terlatih yang menari mengikuti rebana untuk menghormati anak yang khatam Al-Qur'an, sekaligus memotivasi anak lain mengaji.",
+        "catatan": "Perayaan religius keluarga yang arak-arakannya dapat disaksikan dari tepi jalan; jaga jarak dari kuda, ikuti arahan pendamping, dan minta izin memotret anak. Ditetapkan Warisan Budaya Takbenda Indonesia 2013."
+      },
+      "catatan": "Contoh yang dipilih terutama Mandar pesisir; Sulawesi Barat juga dihuni Mamasa, Kalumpang, dan kelompok lain."
+    },
+    {
+      "province": "Sulawesi Selatan",
+      "lagu_daerah": {
+        "judul": "Anging Mammiri",
+        "pencipta": "Borra Daeng Ngirate (sekitar 1940-an, bersumber dari teks sastra yang dilagukan Lontara Kelong)",
+        "makna": "Lagu berbahasa Makassar tentang angin semilir yang dititipi pesan rindu untuk disampaikan ke jendela orang tersayang yang jauh."
+      },
+      "alat_musik": {
+        "nama": "Geso'-geso' / Keso-keso (Toraja)",
+        "cara_main": "Dawai digesek dengan busur penggesek dari serabut ijuk (kajo) yang diikatkan pada rotan/kayu.",
+        "bahan": "Resonator tempurung kelapa dan/atau kayu keras ditutup kulit hewan (antara lain biawak); dawai satu sampai dua utas, dulu dari ijuk enau, kini juga tali/gitar."
+      },
+      "wisata_ikon": {
+        "nama": "Kawasan Tana Toraja",
+        "lokasi": "Kabupaten Tana Toraja dan Kabupaten Toraja Utara",
+        "daya_tarik": "Permukiman tradisional tongkonan beratap melengkung berhadapan dengan lumbung alang serta situs pemakaman tebing; Tana Toraja Traditional Settlement masuk Daftar Tentatif UNESCO sejak 6 Oktober 2009, bukan Situs Warisan Dunia."
+      },
+      "upacara_publik": {
+        "nama": "Lovely December (Toraja)",
+        "waktu": "Sepanjang Desember di Makale (Tana Toraja) dan Rantepao (Toraja Utara), memuncak menjelang Natal dan Tahun Baru",
+        "makna": "Perayaan publik menyambut pulang kampung perantau Toraja menjelang Natal dengan karnaval budaya, tari, kuliner, kerajinan, dan prosesi lettoan, mempererat persaudaraan Sang Torayan.",
+        "catatan": "Agenda festival publik pemerintah daerah; bagian ibadah Natal tetap dihormati sebagai ibadah. Rambu Solo' yang merupakan upacara duka sakral keluarga sengaja tidak dipilih sebagai tontonan umum."
+      },
+      "catatan": "Provinsi multietnis: lagu contoh Makassar, alat musik/wisata/festival contoh Toraja; Bugis, Mandar (sebagian), dan kelompok lain juga hidup di provinsi ini. Nama dan jumlah dawai keso-keso bervariasi antarwilayah Bugis, Makassar, dan Toraja."
+    },
+    {
+      "province": "Sulawesi Tenggara",
+      "lagu_daerah": {
+        "judul": "Tana Wolio",
+        "pencipta": "Diperdebatkan: daftar populer mengaitkan La Ode Imaduddin, penelitian lain memperlakukannya sebagai lagu tradisional Buton Wolio",
+        "makna": "Lagu berbahasa Wolio tentang kecintaan pada tanah Wolio di sekitar Baubau, kekayaan alamnya, dan harapan kesejahteraan serta pelestarian oleh generasi muda."
+      },
+      "alat_musik": {
+        "nama": "Gambusu (Buton)",
+        "cara_main": "Dipetik seperti mandolin, menjadi alat utama pengiring tari Balumpa di Wolio untuk memberi irama dan menegaskan ekspresi gerak.",
+        "bahan": "Badan kayu dengan senar dari tali passi (tali pancing nelayan)."
+      },
+      "wisata_ikon": {
+        "nama": "Taman Nasional Wakatobi",
+        "lokasi": "Kabupaten Wakatobi (Wangi-wangi, Kaledupa, Tomia, Binongko)",
+        "daya_tarik": "Kawasan konservasi laut sekitar 1,39 juta hektare di Segitiga Terumbu Karang, ditetapkan Cagar Biosfer UNESCO pada 2012; status Warisan Dunia masih Daftar Tentatif sejak 2005."
+      },
+      "upacara_publik": {
+        "nama": "Pakande-Kandea / Pekande-Kandea (Buton)",
+        "waktu": "Versi festival publik biasanya sekitar sepuluh hari setelah Idulfitri dan/atau dalam Festival Keraton Buton di Baubau",
+        "makna": "Pesta adat makan bersama menyambut tamu, berakar dari penyambutan prajurit Kesultanan Buton yang pulang dari medan perang, kini menjadi ajang silaturahmi dan sajian kuliner tradisional.",
+        "catatan": "Yang dipilih adalah versi festival publik. Versi ritual masyarakat adat tertentu (misalnya Baruta Analalaki) bersifat tertutup dan hanya dihadiri komunitas adat terkait, tidak untuk umum."
+      },
+      "catatan": "Contoh yang dipilih terutama Buton/Wolio; Sulawesi Tenggara juga dihuni Tolaki, Muna, Moronene, Cia-Cia, dan kelompok lain. Gambusu juga dikenal di kalangan Tolaki dan Muna, bukan eksklusif Buton."
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kuningan/perunggu/tembaga (varian lain kayu/logam), rangka kayu; jumlah gong lazim 9, 12, 14, atau 18.",
+        "cara_main": "Dipukul dengan dua tongkat kayu; gong-gong kecil bernada berbeda disusun dua baris di atas rangka kayu dan dimainkan bersama tifa.",
+        "nama": "Totobuang (dalam ensambel tifa totobuang, masyarakat Ambon/Maluku Tengah)"
+      },
+      "catatan": "Contoh dari Ambon–Lease/Banda, bukan mewakili seluruh Maluku (mis. Kei, Tanimbar, Seram punya tradisi sendiri). Tifa adalah warisan bersama Maluku–Papua (WBTb 2013), jadi tidak diklaim eksklusif Maluku.",
+      "lagu_daerah": {
+        "judul": "Rasa Sayange",
+        "makna": "Lagu rakyat Maluku berbentuk pantun berbahasa Melayu Ambon tentang rasa sayang, kebersamaan, dan kekeluargaan, sering dinyanyikan dalam acara adat dan penyambutan.",
+        "pencipta": "Diyakini Paulus Pea (atribusi diperdebatkan; lagu rakyat berbahasa Melayu Ambon, kepemilikan sempat dikonteskan Indonesia–Malaysia 2007)"
+      },
+      "province": "Maluku",
+      "upacara_publik": {
+        "catatan": "Lomba di laut terbuka untuk penonton; rangkaian pembukaan negeri, sesajen di tempat keramat, dan kabata oleh tetua adat adalah bagian sakral — ikuti arahan tuan rumah, jangan masuk/merekam tanpa izin.",
+        "makna": "Perlombaan dayung perahu belang antarnegeri adat Kepulauan Banda untuk mengenang perjuangan rakyat Banda melawan penjajah.",
+        "nama": "Belang Adat / Lomba Belang (Kora-Kora) dalam Festival Banda Neira",
+        "waktu": "Sekali setahun dalam Festival Banda Neira, umumnya sekitar November (edisi 2024: 13–16 November); tanggal cek pengumuman resmi"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Bekas satu-satunya sumber pala dunia dengan Benteng Belgica/Nassau, kebun pala, Gunung Api Banda, rumah pengasingan Hatta–Sjahrir, dan laut jernih; masuk Daftar Tentatif Warisan Dunia UNESCO sejak 2015 (belum Situs Warisan Dunia).",
+        "lokasi": "Kecamatan Banda, Kabupaten Maluku Tengah",
+        "nama": "Kepulauan Banda (Banda Neira)"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bambu dua ruas, panjang maksimal sekitar 1,75 m, dilubangi sesuai nada dan dicat warna-warni.",
+        "cara_main": "Batang bambu dihentakkan tegak lurus ke tanah (di atas ubin dialas karung goni); tiap bambu satu nada, dimainkan berkelompok 5–13 orang bersama cikir, juk, dan biola tradisional.",
+        "nama": "Bambu Hitada / Hitadi (masyarakat Halmahera: Ibu, Sahu, Jailolo, Tobelo)"
+      },
+      "catatan": "Provinsi multietnis (Ternate, Tidore, Halmahera, Bacan, dll.); contoh lagu/festival dari Ternate dan alat musik dari Halmahera, bukan klaim eksklusif satu kelompok untuk seluruh provinsi.",
+      "lagu_daerah": {
+        "judul": "Borero",
+        "makna": "Lagu Ternate dwibahasa Ternate–Tidore, 'borero' berarti pesan; isinya komitmen bersama menjaga nilai dan tradisi leluhur, dinyanyikan antara lain pada pernikahan dan acara seremonial.",
+        "pencipta": "Abdul Karim Syafar (Engku Doel), menurut Jurnal Tekstual Universitas Khairun; di sebagian sumber populer tertulis NN/tidak diketahui"
+      },
+      "province": "Maluku Utara",
+      "upacara_publik": {
+        "catatan": "Pawai, kirab budaya, dan pentas di lapangan terbuka untuk umum; tari Legu kadato yang sakral hanya dipentaskan di dalam kedaton oleh penari keturunan bangsawan dan ritual seperti Fere Kie/Kololi Kie bukan tontonan bebas — hormati batas kesultanan.",
+        "makna": "Pesta rakyat Kesultanan Ternate yang membaurkan keluarga kesultanan dengan masyarakat dan menampilkan keragaman etnik Maluku Utara (Moloku Kie Raha: Ternate, Tidore, Bacan, Jailolo).",
+        "nama": "Festival Legu Gam (Legu Gam Moloku Kie Raha)",
+        "waktu": "Tahunan di Ternate berpusat sekitar 13 April (hari lahir Sultan Mudaffar Sjah), berlangsung beberapa hari; tanggal/durasi cek pengumuman Pemkot Ternate/Kesultanan"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Benteng terbesar di Pulau Ternate, dibangun kembali Belanda sejak 26 Mei 1607 di atas benteng Melayu/Portugis, kini kawasan wisata sejarah dan kantor Dinas Kebudayaan dan Pariwisata Kota Ternate.",
+        "lokasi": "Kelurahan Gamalama, Kecamatan Ternate Tengah, Kota Ternate",
+        "nama": "Benteng Oranje"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kayu putih yang dilubangi.",
+        "cara_main": "Ditiup seperti terompet/seruling untuk mengiringi tarian adat; dahulu juga tanda bahaya dan alat komunikasi saat perang.",
+        "nama": "Amyen (suku Web/Walsa, Kabupaten Keerom)"
+      },
+      "catatan": "Apuse dan Sajojo tidak dipakai di sini karena asal terdokumentasinya Papua Barat dan Papua Barat Daya. Yamko Rambe Yamko populer lintas Papua, asal-usulnya diperdebatkan — jangan diklaim pasti eksklusif satu suku.",
+      "lagu_daerah": {
+        "judul": "Yamko Rambe Yamko",
+        "makna": "Menurut penjelasan Lembah Grime, lagu berbahasa rumpun Nimboran ini membuka permainan Kasep, menyapa roh leluhur, dan memohon berkat; versi populer sekolah menafsirkannya sebagai lagu perjuangan/perang.",
+        "pencipta": "Tidak tercatat (asal dan makna diperdebatkan; penjelasan seniman Lembah Grime menyebut nyanyian pengiring permainan sakral Kasep suku Namblong, Gresi/Klesi, dan Kemtuk di Kabupaten Jayapura, berbeda dari tafsir perang di buku sekolah)"
+      },
+      "province": "Papua",
+      "upacara_publik": {
+        "catatan": "Festival terbuka dan gratis untuk penonton menurut indonesia.travel; tetap hormati kampung adat dan minta izin sebelum memotret warga/ritual di luar panggung festival.",
+        "makna": "Perayaan budaya masyarakat Sentani dengan tari di atas perahu (Isosolo), musik, kerajinan, kuliner, dan pengolahan sagu untuk memperkenalkan budaya dan menggerakkan ekonomi lokal.",
+        "nama": "Festival Danau Sentani",
+        "waktu": "Tahunan sejak 2008 di Pantai Khalkote, Sentani Timur, Kabupaten Jayapura; tanggal berubah (edisi XV 2026 puncak 3–5 September), cek Pemkab Jayapura/Kharisma Event Nusantara"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Danau luas berpulaau-pulau kecil dengan kampung di atas air, lukisan kulit kayu Pulau Asei, dan Festival Danau Sentani; ikon pariwisata Kabupaten Jayapura/Papua menurut indonesia.travel.",
+        "lokasi": "Kabupaten Jayapura (dan tepi Kota Jayapura), di bawah Pegunungan Cycloop/Dafonsoro",
+        "nama": "Danau Sentani"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bilah bambu kering yang disisir pisau hingga membentuk senar, ditegangkan kayu kecil; sumber lain menyebut badan kayu dan kulit lembu.",
+        "cara_main": "Dipetik senarnya seperti kecapi, lazim empat senar berjarak sama, untuk menyambut tamu dan mengiringi tari/upacara adat.",
+        "nama": "Guoto (Manokwari dan Fakfak)"
+      },
+      "catatan": "Setelah pemekaran 2022 Sorong/Raja Ampat masuk Papua Barat Daya, jadi Sajojo dan Raja Ampat tidak diklaim untuk Papua Barat. Apuse berbahasa Biak tetapi asal kampungnya di Teluk Wondama, Papua Barat.",
+      "lagu_daerah": {
+        "judul": "Apuse",
+        "makna": "Lagu berbahasa Biak dari Kampung Kabouw, Wondiboy, Teluk Wondama, tentang cucu yang berpamitan kepada kakek-nenek untuk merantau/sekolah ke Teluk Doreri, Manokwari.",
+        "pencipta": "Tete Korinus Mandosir Sarumi (Tete Mandosir Sarumi), dipopulerkan Corry Rumbino"
+      },
+      "province": "Papua Barat",
+      "upacara_publik": {
+        "catatan": "Pawai budaya terbuka bagi semua latar belakang; ibadah 5 Februari adalah ibadah Kristen — penonton nonjemaat menjaga kekhidmatan dan mengikuti arahan panitia/gereja.",
+        "makna": "Memperingati pendaratan misionaris C.W. Ottow dan J.G. Geissler di Pulau Mansinam 5 Februari 1855, dirayakan dengan parade budaya berbagai suku.",
+        "nama": "Pawai Budaya Peringatan Pekabaran Injil (HUT PI) Manokwari–Pulau Mansinam",
+        "waktu": "Tahunan sekitar 4–6 Februari; ibadah puncak 5 Februari di Pulau Mansinam, pawai budaya di jalan utama Manokwari"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Taman nasional perairan laut terluas di Indonesia dengan terumbu karang, pulau-pulau, dan hiu paus yang berkumpul di sekitar bagan nelayan.",
+        "lokasi": "Teluk Cenderawasih, Kabupaten Teluk Wondama dan Manokwari Selatan (kota terdekat Manokwari)",
+        "nama": "Taman Nasional Teluk Cenderawasih"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bambu hitam (sumber lain: kayu dan bambu), kerap dihias ukiran Asmat.",
+        "cara_main": "Ditiup pada lubang/bagian terbukanya seperti terompet tabung, untuk memanggil penduduk berkumpul, mengiringi tari Asmat, dan dahulu memancing hewan saat berburu.",
+        "nama": "Fuu / Fu (suku Asmat)"
+      },
+      "catatan": "Lintas provinsi: asal Mamberamo (Provinsi Papua) dan versi Asmat (Papua Selatan); jangan diklaim eksklusif Papua Selatan. Provinsi multietnis (Asmat, Marind, Muyu, Awyu, dll.); contoh lagu versi Asmat, alat/festival Asmat, wisata di wilayah Marind/Merauke. Lagu daerah lain yang tercatat untuk provinsi ini antara lain Yapo Mama Cica (Asmat, pencipta NN).",
+      "lagu_daerah": {
+        "judul": "E Mambo Simbo",
+        "makna": "Punya dua versi makna: versi Mamberamo meratapi ibu yang berpisah dengan anaknya Mambo, versi Asmat merayakan sukacita pertemuan kembali ayah/masyarakat dengan Mambo yang hilang di hutan.",
+        "pencipta": "Tidak tercatat (tradisional; didokumentasikan/dipopulerkan grup Mambesak)"
+      },
+      "province": "Papua Selatan",
+      "upacara_publik": {
+        "catatan": "Pameran, parade perahu, dan pentas festival terbuka untuk pengunjung; makna spiritual ukiran dan ritual adat di kampung bukan tontonan bebas — kunjungi hanya lewat izin masyarakat/pemandu lokal.",
+        "makna": "Pesta budaya Asmat ('pokman' = karya tangan) hasil kerja sama Pemkab Asmat dan Keuskupan Agats untuk merawat seni ukir/anyam, tari, lagu, dan ekonomi kreatif Asmat.",
+        "nama": "Festival Asmat Pokman",
+        "waktu": "Tahunan sekitar Oktober di Agats, Kabupaten Asmat (edisi ke-38: 7–10 Oktober 2026); cek Pemkab Asmat/Keuskupan Agats"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Lahan basah sabana-rawa berjuluk 'Serengeti Papua', situs Ramsar sejak 2006 (bukan Situs Warisan Dunia UNESCO), habitat walabi, kasuari, cendrawasih, dan burung migran di Rawa Biru.",
+        "lokasi": "Kabupaten Merauke",
+        "nama": "Taman Nasional Wasur"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Batang kayu berlubang ditutup kulit biawak/soa-soa, direkatkan kapur cangkang kerang dan perekat tradisional (kini getah pohon mangi-mangi/ote), bunyi diatur bulatan getah damar.",
+        "cara_main": "Dipukul dengan tangan untuk mengiringi nyanyian pantun, legenda/mitos, atau petuah; peserta adat menari mengikuti pukulannya.",
+        "nama": "Eme (suku Kamoro, Kabupaten Mimika)"
+      },
+      "catatan": "Karapao (inisiasi anak laki-laki Kamoro) sengaja tidak dipilih karena ritus inisiasi. Contoh lagu/wisata dari Mee-Paniai dan alat dari Kamoro-Mimika; provinsi juga dihuni Moni, Amungme, Dani Puncak Jaya, dll.",
+      "lagu_daerah": {
+        "judul": "Paniai Maki",
+        "makna": "Menyanyikan keindahan gunung dan tiga danau pegunungan Paniai, Tigi, dan Tage bagi orang Paniai.",
+        "pencipta": "Tidak tercatat (lagu tradisional Kabupaten Paniai, tanah suku Mee)"
+      },
+      "province": "Papua Tengah",
+      "upacara_publik": {
+        "catatan": "Tradisi lintas suku pegunungan Papua Tengah–Pegunungan (Barappen tercatat WBTb 2013 sebagai warisan bersama), bukan eksklusif satu provinsi/suku; hadiri hanya bila diundang atau pada peragaan publik, hormati doa adat dan pantangan makanan tamu (mis. daging babi dapat diganti untuk tamu Muslim).",
+        "makna": "Memasak bersama dengan batu membara berlapis umbi, sayur, dan daging dalam lubang tanah lalu makan bersama sebagai ungkapan syukur, solidaritas, dan perdamaian.",
+        "nama": "Bakar Batu (Mogo Gapii bagi orang Mee di Paniai)",
+        "waktu": "Tidak bertanggal tetap: digelar saat syukuran, perkawinan, kelahiran, perdamaian, atau penyambutan tamu penting; versi publiknya dapat disaksikan pada acara/festival yang memang dibuka untuk umum"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Danau tektonik pegunungan seluas sekitar 14.500 hektare, bagian tiga danau Wisselmeren bersama Tigi dan Tage, habitat udang selingkuh endemik dan kampung suku Mee; disebut Kemenparekraf dalam destinasi alam populer Papua.",
+        "lokasi": "Distrik Paniai Timur, Kabupaten Paniai, sekitar 1.700 mdpl",
+        "nama": "Danau Paniai"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Buluh perumpung (hece are), panjang umumnya sekitar 5,2 cm; varian lain hite/bambu, kini ada pikon besi.",
+        "cara_main": "Harpa mulut: lidi penggetar digetarkan dengan menarik tali sambil alat diletakkan di mulut, rongga mulut menjadi resonator untuk variasi bunyi.",
+        "nama": "Pikon (suku Dani, Lembah Baliem; Walak: goknggaik, Lani: longger)"
+      },
+      "catatan": "Etai adalah bentuk nyanyian tradisional, bukan satu lagu berjudul tetap dengan pencipta; jangan disamakan dengan lagu populer lintas Papua. Bakar batu juga dipraktikkan di Papua Tengah dengan nama lokal berbeda.",
+      "lagu_daerah": {
+        "judul": "Etai / Ewetai (nyanyian syukur orang Dani/Hubula, Lembah Baliem)",
+        "makna": "Ungkapan kebanggaan dan sukacita atas kemenangan/keberhasilan, dinyanyikan antara lain pada perkawinan adat, syukuran, dan acara besar; pasangannya Le Wuni adalah ratapan duka.",
+        "pencipta": "Tidak tercatat (tradisi lisan; dipimpin satu-dua penyanyi lalu diikuti kelompok)"
+      },
+      "province": "Papua Pegunungan",
+      "upacara_publik": {
+        "catatan": "Festival terbuka untuk penonton (tiket/jadwal cek Pemkab Jayawijaya); simulasi perang adalah pertunjukan simbolis, sedangkan mumi leluhur dan ritual kampung hanya dilihat atas izin tuan rumah/pemandu lokal.",
+        "makna": "Pesta budaya masyarakat Hubula/Jayawijaya menampilkan tari kolosal, seni tradisional, permainan sikoko/puradan, karapan babi, pikon/etai, dan bakar batu sebagai promosi budaya dan perdamaian antarsuku.",
+        "nama": "Festival Budaya Lembah Baliem",
+        "waktu": "Tahunan setiap Agustus di Kabupaten Jayawijaya, lokasi bergilir antardistrik (edisi ke-34: 7–8 Agustus 2026 di Walesi); masuk Kharisma Event Nusantara Kementerian Pariwisata"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Lembah dataran tinggi dengan kampung honai, kebun ubi jalar, Sungai Baliem, dan budaya Dani/Hubula, Lani, dan Yali; pintu masuknya Wamena.",
+        "lokasi": "Kabupaten Jayawijaya (Wamena), sekitar 1.600–1.700 mdpl",
+        "nama": "Lembah Baliem"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Sebatang bambu; pemukul kayu kecil.",
+        "cara_main": "Bambu diketuk dengan kayu kecil untuk mengiringi tarian pada pesta adat suku Tehit (sebagian sumber populer keliru menyebut dipetik).",
+        "nama": "Krombi (suku Tehit, Kampung Seremuk, Kabupaten Sorong Selatan)"
+      },
+      "catatan": "Sajojo populer lintas Papua, asal terdokumentasi Sorong berbahasa Moi. Provinsi multietnis (Moi, Tehit, Maybrat, Biak diaspora, dll.); contoh alat dari Tehit Sorong Selatan.",
+      "lagu_daerah": {
+        "judul": "Sajojo",
+        "makna": "Lagu berbahasa Moi dari Sorong tentang Jojo yang sopan memohon restu orang tua Keke untuk mengajaknya berjalan sore, memuat nilai cinta dan keterbukaan.",
+        "pencipta": "David Rumagesan (musisi Black Brothers, era 1990-an; sebagian buku sekolah menulis NN/tradisional)"
+      },
+      "province": "Papua Barat Daya",
+      "upacara_publik": {
+        "catatan": "Festival terbuka untuk wisatawan; prosesi adat penyambutan (mis. Mansorandak) dan sasi laut kampung diikuti sesuai arahan tuan rumah, jangan melanggar larangan sasi/kawasan konservasi.",
+        "makna": "Festival bahari-budaya Pemkab Raja Ampat dan Kementerian Pariwisata untuk mempromosikan budaya maritim, tari/musik tradisional, kuliner, dan ekonomi masyarakat pesisir.",
+        "nama": "Festival Pesona Raja Ampat",
+        "waktu": "Tahunan sekitar Oktober di Pantai WTC, Waisai (2026: 15–17 Oktober); pernah masuk Karisma Event Nusantara Kemenparekraf"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Kepulauan karst dan terumbu karang Segitiga Terumbu Karang, ditetapkan UNESCO Global Geopark 2023 dan Cagar Biosfer UNESCO 2025, ikon selam/snorkeling Piaynemo dan Misool.",
+        "lokasi": "Kabupaten Raja Ampat (ibu kota Waisai, Pulau Waigeo; pulau utama Waigeo, Batanta, Salawati, Misool)",
+        "nama": "Kepulauan Raja Ampat"
+      }
+    }
+  ]
+}

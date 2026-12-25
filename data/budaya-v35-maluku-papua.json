@@ -1,0 +1,222 @@
+{
+  "metadata": {
+    "catatan_umum": "Upacara yang dipilih adalah yang publik/festival terbuka; unsur sakral/tertutup di dalamnya dicatat sebagai batasan, bukan untuk ditonton/ditiru. Jadwal festival berubah tiap tahun, cek pengumuman resmi pemda/Kemenparekraf.",
+    "judul": "Budaya Maluku + Papua v35 — lagu daerah, alat musik, wisata ikon, upacara publik",
+    "jumlah_provinsi": 8,
+    "kawasan": "MALUKU + PAPUA",
+    "metode": "Verifikasi browser.search/browser.open ke sumber Kemendikdasmen/WBTb, Kemenparekraf/indonesia.travel, UNESCO, pemda, museum, jurnal, dan ensiklopedia; budaya lintas provinsi ditandai, bukan diklaim eksklusif; provinsi multietnis diberi contoh terdokumentasi dengan kelompok budayanya.",
+    "provinsi": [
+      "Maluku",
+      "Maluku Utara",
+      "Papua",
+      "Papua Barat",
+      "Papua Selatan",
+      "Papua Tengah",
+      "Papua Pegunungan",
+      "Papua Barat Daya"
+    ],
+    "tanggal_riset": "2026-12-25"
+  },
+  "provinces": [
+    {
+      "alat_musik": {
+        "bahan": "Kuningan/perunggu/tembaga (varian lain kayu/logam), rangka kayu; jumlah gong lazim 9, 12, 14, atau 18.",
+        "cara_main": "Dipukul dengan dua tongkat kayu; gong-gong kecil bernada berbeda disusun dua baris di atas rangka kayu dan dimainkan bersama tifa.",
+        "nama": "Totobuang (dalam ensambel tifa totobuang, masyarakat Ambon/Maluku Tengah)"
+      },
+      "catatan": "Contoh dari Ambon–Lease/Banda, bukan mewakili seluruh Maluku (mis. Kei, Tanimbar, Seram punya tradisi sendiri). Tifa adalah warisan bersama Maluku–Papua (WBTb 2013), jadi tidak diklaim eksklusif Maluku.",
+      "lagu_daerah": {
+        "judul": "Rasa Sayange",
+        "makna": "Lagu rakyat Maluku berbentuk pantun berbahasa Melayu Ambon tentang rasa sayang, kebersamaan, dan kekeluargaan, sering dinyanyikan dalam acara adat dan penyambutan.",
+        "pencipta": "Diyakini Paulus Pea (atribusi diperdebatkan; lagu rakyat berbahasa Melayu Ambon, kepemilikan sempat dikonteskan Indonesia–Malaysia 2007)"
+      },
+      "province": "Maluku",
+      "upacara_publik": {
+        "catatan": "Lomba di laut terbuka untuk penonton; rangkaian pembukaan negeri, sesajen di tempat keramat, dan kabata oleh tetua adat adalah bagian sakral — ikuti arahan tuan rumah, jangan masuk/merekam tanpa izin.",
+        "makna": "Perlombaan dayung perahu belang antarnegeri adat Kepulauan Banda untuk mengenang perjuangan rakyat Banda melawan penjajah.",
+        "nama": "Belang Adat / Lomba Belang (Kora-Kora) dalam Festival Banda Neira",
+        "waktu": "Sekali setahun dalam Festival Banda Neira, umumnya sekitar November (edisi 2024: 13–16 November); tanggal cek pengumuman resmi"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Bekas satu-satunya sumber pala dunia dengan Benteng Belgica/Nassau, kebun pala, Gunung Api Banda, rumah pengasingan Hatta–Sjahrir, dan laut jernih; masuk Daftar Tentatif Warisan Dunia UNESCO sejak 2015 (belum Situs Warisan Dunia).",
+        "lokasi": "Kecamatan Banda, Kabupaten Maluku Tengah",
+        "nama": "Kepulauan Banda (Banda Neira)"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bambu dua ruas, panjang maksimal sekitar 1,75 m, dilubangi sesuai nada dan dicat warna-warni.",
+        "cara_main": "Batang bambu dihentakkan tegak lurus ke tanah (di atas ubin dialas karung goni); tiap bambu satu nada, dimainkan berkelompok 5–13 orang bersama cikir, juk, dan biola tradisional.",
+        "nama": "Bambu Hitada / Hitadi (masyarakat Halmahera: Ibu, Sahu, Jailolo, Tobelo)"
+      },
+      "catatan": "Provinsi multietnis (Ternate, Tidore, Halmahera, Bacan, dll.); contoh lagu/festival dari Ternate dan alat musik dari Halmahera, bukan klaim eksklusif satu kelompok untuk seluruh provinsi.",
+      "lagu_daerah": {
+        "judul": "Borero",
+        "makna": "Lagu Ternate dwibahasa Ternate–Tidore, 'borero' berarti pesan; isinya komitmen bersama menjaga nilai dan tradisi leluhur, dinyanyikan antara lain pada pernikahan dan acara seremonial.",
+        "pencipta": "Abdul Karim Syafar (Engku Doel), menurut Jurnal Tekstual Universitas Khairun; di sebagian sumber populer tertulis NN/tidak diketahui"
+      },
+      "province": "Maluku Utara",
+      "upacara_publik": {
+        "catatan": "Pawai, kirab budaya, dan pentas di lapangan terbuka untuk umum; tari Legu kadato yang sakral hanya dipentaskan di dalam kedaton oleh penari keturunan bangsawan dan ritual seperti Fere Kie/Kololi Kie bukan tontonan bebas — hormati batas kesultanan.",
+        "makna": "Pesta rakyat Kesultanan Ternate yang membaurkan keluarga kesultanan dengan masyarakat dan menampilkan keragaman etnik Maluku Utara (Moloku Kie Raha: Ternate, Tidore, Bacan, Jailolo).",
+        "nama": "Festival Legu Gam (Legu Gam Moloku Kie Raha)",
+        "waktu": "Tahunan di Ternate berpusat sekitar 13 April (hari lahir Sultan Mudaffar Sjah), berlangsung beberapa hari; tanggal/durasi cek pengumuman Pemkot Ternate/Kesultanan"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Benteng terbesar di Pulau Ternate, dibangun kembali Belanda sejak 26 Mei 1607 di atas benteng Melayu/Portugis, kini kawasan wisata sejarah dan kantor Dinas Kebudayaan dan Pariwisata Kota Ternate.",
+        "lokasi": "Kelurahan Gamalama, Kecamatan Ternate Tengah, Kota Ternate",
+        "nama": "Benteng Oranje"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Kayu putih yang dilubangi.",
+        "cara_main": "Ditiup seperti terompet/seruling untuk mengiringi tarian adat; dahulu juga tanda bahaya dan alat komunikasi saat perang.",
+        "nama": "Amyen (suku Web/Walsa, Kabupaten Keerom)"
+      },
+      "catatan": "Apuse dan Sajojo tidak dipakai di sini karena asal terdokumentasinya Papua Barat dan Papua Barat Daya. Yamko Rambe Yamko populer lintas Papua, asal-usulnya diperdebatkan — jangan diklaim pasti eksklusif satu suku.",
+      "lagu_daerah": {
+        "judul": "Yamko Rambe Yamko",
+        "makna": "Menurut penjelasan Lembah Grime, lagu berbahasa rumpun Nimboran ini membuka permainan Kasep, menyapa roh leluhur, dan memohon berkat; versi populer sekolah menafsirkannya sebagai lagu perjuangan/perang.",
+        "pencipta": "Tidak tercatat (asal dan makna diperdebatkan; penjelasan seniman Lembah Grime menyebut nyanyian pengiring permainan sakral Kasep suku Namblong, Gresi/Klesi, dan Kemtuk di Kabupaten Jayapura, berbeda dari tafsir perang di buku sekolah)"
+      },
+      "province": "Papua",
+      "upacara_publik": {
+        "catatan": "Festival terbuka dan gratis untuk penonton menurut indonesia.travel; tetap hormati kampung adat dan minta izin sebelum memotret warga/ritual di luar panggung festival.",
+        "makna": "Perayaan budaya masyarakat Sentani dengan tari di atas perahu (Isosolo), musik, kerajinan, kuliner, dan pengolahan sagu untuk memperkenalkan budaya dan menggerakkan ekonomi lokal.",
+        "nama": "Festival Danau Sentani",
+        "waktu": "Tahunan sejak 2008 di Pantai Khalkote, Sentani Timur, Kabupaten Jayapura; tanggal berubah (edisi XV 2026 puncak 3–5 September), cek Pemkab Jayapura/Kharisma Event Nusantara"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Danau luas berpulaau-pulau kecil dengan kampung di atas air, lukisan kulit kayu Pulau Asei, dan Festival Danau Sentani; ikon pariwisata Kabupaten Jayapura/Papua menurut indonesia.travel.",
+        "lokasi": "Kabupaten Jayapura (dan tepi Kota Jayapura), di bawah Pegunungan Cycloop/Dafonsoro",
+        "nama": "Danau Sentani"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bilah bambu kering yang disisir pisau hingga membentuk senar, ditegangkan kayu kecil; sumber lain menyebut badan kayu dan kulit lembu.",
+        "cara_main": "Dipetik senarnya seperti kecapi, lazim empat senar berjarak sama, untuk menyambut tamu dan mengiringi tari/upacara adat.",
+        "nama": "Guoto (Manokwari dan Fakfak)"
+      },
+      "catatan": "Setelah pemekaran 2022 Sorong/Raja Ampat masuk Papua Barat Daya, jadi Sajojo dan Raja Ampat tidak diklaim untuk Papua Barat. Apuse berbahasa Biak tetapi asal kampungnya di Teluk Wondama, Papua Barat.",
+      "lagu_daerah": {
+        "judul": "Apuse",
+        "makna": "Lagu berbahasa Biak dari Kampung Kabouw, Wondiboy, Teluk Wondama, tentang cucu yang berpamitan kepada kakek-nenek untuk merantau/sekolah ke Teluk Doreri, Manokwari.",
+        "pencipta": "Tete Korinus Mandosir Sarumi (Tete Mandosir Sarumi), dipopulerkan Corry Rumbino"
+      },
+      "province": "Papua Barat",
+      "upacara_publik": {
+        "catatan": "Pawai budaya terbuka bagi semua latar belakang; ibadah 5 Februari adalah ibadah Kristen — penonton nonjemaat menjaga kekhidmatan dan mengikuti arahan panitia/gereja.",
+        "makna": "Memperingati pendaratan misionaris C.W. Ottow dan J.G. Geissler di Pulau Mansinam 5 Februari 1855, dirayakan dengan parade budaya berbagai suku.",
+        "nama": "Pawai Budaya Peringatan Pekabaran Injil (HUT PI) Manokwari–Pulau Mansinam",
+        "waktu": "Tahunan sekitar 4–6 Februari; ibadah puncak 5 Februari di Pulau Mansinam, pawai budaya di jalan utama Manokwari"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Taman nasional perairan laut terluas di Indonesia dengan terumbu karang, pulau-pulau, dan hiu paus yang berkumpul di sekitar bagan nelayan.",
+        "lokasi": "Teluk Cenderawasih, Kabupaten Teluk Wondama dan Manokwari Selatan (kota terdekat Manokwari)",
+        "nama": "Taman Nasional Teluk Cenderawasih"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Bambu hitam (sumber lain: kayu dan bambu), kerap dihias ukiran Asmat.",
+        "cara_main": "Ditiup pada lubang/bagian terbukanya seperti terompet tabung, untuk memanggil penduduk berkumpul, mengiringi tari Asmat, dan dahulu memancing hewan saat berburu.",
+        "nama": "Fuu / Fu (suku Asmat)"
+      },
+      "catatan": "Lintas provinsi: asal Mamberamo (Provinsi Papua) dan versi Asmat (Papua Selatan); jangan diklaim eksklusif Papua Selatan. Provinsi multietnis (Asmat, Marind, Muyu, Awyu, dll.); contoh lagu versi Asmat, alat/festival Asmat, wisata di wilayah Marind/Merauke. Lagu daerah lain yang tercatat untuk provinsi ini antara lain Yapo Mama Cica (Asmat, pencipta NN).",
+      "lagu_daerah": {
+        "judul": "E Mambo Simbo",
+        "makna": "Punya dua versi makna: versi Mamberamo meratapi ibu yang berpisah dengan anaknya Mambo, versi Asmat merayakan sukacita pertemuan kembali ayah/masyarakat dengan Mambo yang hilang di hutan.",
+        "pencipta": "Tidak tercatat (tradisional; didokumentasikan/dipopulerkan grup Mambesak)"
+      },
+      "province": "Papua Selatan",
+      "upacara_publik": {
+        "catatan": "Pameran, parade perahu, dan pentas festival terbuka untuk pengunjung; makna spiritual ukiran dan ritual adat di kampung bukan tontonan bebas — kunjungi hanya lewat izin masyarakat/pemandu lokal.",
+        "makna": "Pesta budaya Asmat ('pokman' = karya tangan) hasil kerja sama Pemkab Asmat dan Keuskupan Agats untuk merawat seni ukir/anyam, tari, lagu, dan ekonomi kreatif Asmat.",
+        "nama": "Festival Asmat Pokman",
+        "waktu": "Tahunan sekitar Oktober di Agats, Kabupaten Asmat (edisi ke-38: 7–10 Oktober 2026); cek Pemkab Asmat/Keuskupan Agats"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Lahan basah sabana-rawa berjuluk 'Serengeti Papua', situs Ramsar sejak 2006 (bukan Situs Warisan Dunia UNESCO), habitat walabi, kasuari, cendrawasih, dan burung migran di Rawa Biru.",
+        "lokasi": "Kabupaten Merauke",
+        "nama": "Taman Nasional Wasur"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Batang kayu berlubang ditutup kulit biawak/soa-soa, direkatkan kapur cangkang kerang dan perekat tradisional (kini getah pohon mangi-mangi/ote), bunyi diatur bulatan getah damar.",
+        "cara_main": "Dipukul dengan tangan untuk mengiringi nyanyian pantun, legenda/mitos, atau petuah; peserta adat menari mengikuti pukulannya.",
+        "nama": "Eme (suku Kamoro, Kabupaten Mimika)"
+      },
+      "catatan": "Karapao (inisiasi anak laki-laki Kamoro) sengaja tidak dipilih karena ritus inisiasi. Contoh lagu/wisata dari Mee-Paniai dan alat dari Kamoro-Mimika; provinsi juga dihuni Moni, Amungme, Dani Puncak Jaya, dll.",
+      "lagu_daerah": {
+        "judul": "Paniai Maki",
+        "makna": "Menyanyikan keindahan gunung dan tiga danau pegunungan Paniai, Tigi, dan Tage bagi orang Paniai.",
+        "pencipta": "Tidak tercatat (lagu tradisional Kabupaten Paniai, tanah suku Mee)"
+      },
+      "province": "Papua Tengah",
+      "upacara_publik": {
+        "catatan": "Tradisi lintas suku pegunungan Papua Tengah–Pegunungan (Barappen tercatat WBTb 2013 sebagai warisan bersama), bukan eksklusif satu provinsi/suku; hadiri hanya bila diundang atau pada peragaan publik, hormati doa adat dan pantangan makanan tamu (mis. daging babi dapat diganti untuk tamu Muslim).",
+        "makna": "Memasak bersama dengan batu membara berlapis umbi, sayur, dan daging dalam lubang tanah lalu makan bersama sebagai ungkapan syukur, solidaritas, dan perdamaian.",
+        "nama": "Bakar Batu (Mogo Gapii bagi orang Mee di Paniai)",
+        "waktu": "Tidak bertanggal tetap: digelar saat syukuran, perkawinan, kelahiran, perdamaian, atau penyambutan tamu penting; versi publiknya dapat disaksikan pada acara/festival yang memang dibuka untuk umum"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Danau tektonik pegunungan seluas sekitar 14.500 hektare, bagian tiga danau Wisselmeren bersama Tigi dan Tage, habitat udang selingkuh endemik dan kampung suku Mee; disebut Kemenparekraf dalam destinasi alam populer Papua.",
+        "lokasi": "Distrik Paniai Timur, Kabupaten Paniai, sekitar 1.700 mdpl",
+        "nama": "Danau Paniai"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Buluh perumpung (hece are), panjang umumnya sekitar 5,2 cm; varian lain hite/bambu, kini ada pikon besi.",
+        "cara_main": "Harpa mulut: lidi penggetar digetarkan dengan menarik tali sambil alat diletakkan di mulut, rongga mulut menjadi resonator untuk variasi bunyi.",
+        "nama": "Pikon (suku Dani, Lembah Baliem; Walak: goknggaik, Lani: longger)"
+      },
+      "catatan": "Etai adalah bentuk nyanyian tradisional, bukan satu lagu berjudul tetap dengan pencipta; jangan disamakan dengan lagu populer lintas Papua. Bakar batu juga dipraktikkan di Papua Tengah dengan nama lokal berbeda.",
+      "lagu_daerah": {
+        "judul": "Etai / Ewetai (nyanyian syukur orang Dani/Hubula, Lembah Baliem)",
+        "makna": "Ungkapan kebanggaan dan sukacita atas kemenangan/keberhasilan, dinyanyikan antara lain pada perkawinan adat, syukuran, dan acara besar; pasangannya Le Wuni adalah ratapan duka.",
+        "pencipta": "Tidak tercatat (tradisi lisan; dipimpin satu-dua penyanyi lalu diikuti kelompok)"
+      },
+      "province": "Papua Pegunungan",
+      "upacara_publik": {
+        "catatan": "Festival terbuka untuk penonton (tiket/jadwal cek Pemkab Jayawijaya); simulasi perang adalah pertunjukan simbolis, sedangkan mumi leluhur dan ritual kampung hanya dilihat atas izin tuan rumah/pemandu lokal.",
+        "makna": "Pesta budaya masyarakat Hubula/Jayawijaya menampilkan tari kolosal, seni tradisional, permainan sikoko/puradan, karapan babi, pikon/etai, dan bakar batu sebagai promosi budaya dan perdamaian antarsuku.",
+        "nama": "Festival Budaya Lembah Baliem",
+        "waktu": "Tahunan setiap Agustus di Kabupaten Jayawijaya, lokasi bergilir antardistrik (edisi ke-34: 7–8 Agustus 2026 di Walesi); masuk Kharisma Event Nusantara Kementerian Pariwisata"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Lembah dataran tinggi dengan kampung honai, kebun ubi jalar, Sungai Baliem, dan budaya Dani/Hubula, Lani, dan Yali; pintu masuknya Wamena.",
+        "lokasi": "Kabupaten Jayawijaya (Wamena), sekitar 1.600–1.700 mdpl",
+        "nama": "Lembah Baliem"
+      }
+    },
+    {
+      "alat_musik": {
+        "bahan": "Sebatang bambu; pemukul kayu kecil.",
+        "cara_main": "Bambu diketuk dengan kayu kecil untuk mengiringi tarian pada pesta adat suku Tehit (sebagian sumber populer keliru menyebut dipetik).",
+        "nama": "Krombi (suku Tehit, Kampung Seremuk, Kabupaten Sorong Selatan)"
+      },
+      "catatan": "Sajojo populer lintas Papua, asal terdokumentasi Sorong berbahasa Moi. Provinsi multietnis (Moi, Tehit, Maybrat, Biak diaspora, dll.); contoh alat dari Tehit Sorong Selatan.",
+      "lagu_daerah": {
+        "judul": "Sajojo",
+        "makna": "Lagu berbahasa Moi dari Sorong tentang Jojo yang sopan memohon restu orang tua Keke untuk mengajaknya berjalan sore, memuat nilai cinta dan keterbukaan.",
+        "pencipta": "David Rumagesan (musisi Black Brothers, era 1990-an; sebagian buku sekolah menulis NN/tradisional)"
+      },
+      "province": "Papua Barat Daya",
+      "upacara_publik": {
+        "catatan": "Festival terbuka untuk wisatawan; prosesi adat penyambutan (mis. Mansorandak) dan sasi laut kampung diikuti sesuai arahan tuan rumah, jangan melanggar larangan sasi/kawasan konservasi.",
+        "makna": "Festival bahari-budaya Pemkab Raja Ampat dan Kementerian Pariwisata untuk mempromosikan budaya maritim, tari/musik tradisional, kuliner, dan ekonomi masyarakat pesisir.",
+        "nama": "Festival Pesona Raja Ampat",
+        "waktu": "Tahunan sekitar Oktober di Pantai WTC, Waisai (2026: 15–17 Oktober); pernah masuk Karisma Event Nusantara Kemenparekraf"
+      },
+      "wisata_ikon": {
+        "daya_tarik": "Kepulauan karst dan terumbu karang Segitiga Terumbu Karang, ditetapkan UNESCO Global Geopark 2023 dan Cagar Biosfer UNESCO 2025, ikon selam/snorkeling Piaynemo dan Misool.",
+        "lokasi": "Kabupaten Raja Ampat (ibu kota Waisai, Pulau Waigeo; pulau utama Waigeo, Batanta, Salawati, Misool)",
+        "nama": "Kepulauan Raja Ampat"
+      }
+    }
+  ]
+}

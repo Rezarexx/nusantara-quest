@@ -1,0 +1,400 @@
+{
+ "metadata": {
+  "title": "Data sosial provinsi Nusantara Quest v2.0",
+  "accessed": "2026-12-25",
+  "fields": {
+   "hdi": {
+    "label": "Indeks Pembangunan Manusia (IPM) metode baru",
+    "unit": "poin",
+    "year": 2026,
+    "national": 76.59,
+    "source": "BPS, Berita Resmi Statistik IPM 2026 (rilis 5 November 2026); tabel IPM menurut provinsi (UHH hasil Long Form SP2020)",
+    "url": "https://www.bps.go.id/id/statistics-table/2/MjIwNyMy/metode-baru-indeks-pembangunan-manusia-ipm-menurut-provinsi-umur-harapan-hidup-hasil-long-form-sp2020.html"
+   },
+   "poverty_rate_percent": {
+    "label": "Persentase penduduk miskin (P0)",
+    "unit": "persen",
+    "period": "Maret 2026",
+    "national": 8.07,
+    "source": "BPS, Profil Kemiskinan di Indonesia Maret 2026 (Susenas Maret 2026, rilis 5 Agustus 2026); tabel persentase penduduk miskin menurut provinsi dan daerah",
+    "url": "https://www.bps.go.id/id/statistics-table/2/MTkyIzI=/persentase-penduduk-miskin--p0--menurut-provinsi-dan-daerah.html"
+   },
+   "open_unemployment_percent": {
+    "label": "Tingkat Pengangguran Terbuka (TPT)",
+    "unit": "persen angkatan kerja",
+    "period": "Agustus 2026",
+    "national": 4.75,
+    "source": "BPS, Keadaan Ketenagakerjaan Indonesia Agustus 2026 (Sakernas Agustus 2026, BRS No. 113/11/Th. XXIX, 5 November 2026), Lampiran TPT menurut provinsi",
+    "url": "https://www.bps.go.id/id/statistics-table/2/NTQzIzI=/tingkat-pengangguran-terbuka--februari-2024.html"
+   },
+   "mean_years_schooling": {
+    "label": "Rata-rata lama sekolah penduduk usia 25 tahun ke atas (komponen IPM metode baru)",
+    "unit": "tahun",
+    "year": 2026,
+    "national": 9.16,
+    "source": "BPS, komponen IPM 2026 (Susenas Maret); tabel metode baru rata-rata lama sekolah",
+    "url": "https://www.bps.go.id/id/statistics-table/2/NDE1IzI=/metode-baru-rata-rata-lama-sekolah.html?year=2026"
+   },
+   "life_expectancy": {
+    "label": "Umur harapan hidup saat lahir (komponen IPM, hasil Long Form SP2020)",
+    "unit": "tahun",
+    "year": 2026,
+    "national": 74.68,
+    "source": "BPS, komponen IPM 2026; tabel metode baru umur harapan hidup saat lahir hasil Long Form SP2020",
+    "url": "https://www.bps.go.id/id/statistics-table/2/MjIwNiMy/-metode-baru--umur-harapan-hidup-saat-lahir--uhh--hasil-long-form-sp2020.html"
+   }
+  },
+  "method": "Nilai per provinsi dibaca dari salinan tabel BPS yang sama (Dataloka/Garuda Citizen) karena halaman tabel BPS tidak merender isi lewat pengambilan teks, lalu diverifikasi silang dengan rilis resmi BPS dan pemberitaan angka nasional/teratas-terbawah. Kode mengikuti Kemendagri proyek (91 Papua Barat, 92 Papua); pencocokan berdasarkan nama provinsi.",
+  "caveats": [
+   "Kemiskinan memakai Maret 2026, periode lengkap 38 provinsi terbaru saat akses; September 2026 belum dirilis (BRS kemiskinan semester II terbit Februari tahun berikutnya). Maret dan September tidak dicampur karena garis kemiskinan dan musim berbeda.",
+   "TPT adalah potret Sakernas Agustus 2026, bukan rata-rata setahun; bandingkan Agustus ke Agustus. TPT rendah di daerah subsisten/informal (Bali, Papua Pegunungan) tidak otomatis berarti pekerjaan formal layak melimpah; bekerja 1 jam seminggu terakhir dihitung bekerja.",
+   "IPM provinsi pemekaran Papua (Papua Selatan, Papua Tengah, Papua Pegunungan, Papua Barat Daya) sudah tercakup penuh sebagai provinsi tersendiri pada seri 2026; angka Papua Barat dan Papua sebelum pemekaran tidak sebanding.",
+   "Umur harapan hidup komponen IPM memakai hasil Long Form SP2020 yang diproyeksikan BPS; rata-rata lama sekolah adalah penduduk 25 tahun ke atas (bukan seri 15 tahun ke atas).",
+   "Harapan lama sekolah per provinsi tidak dimasukkan karena tabel lengkap 38 provinsi dari satu seri yang sama tidak terbaca utuh saat riset; angka nasionalnya 13,34 tahun (2026)."
+  ]
+ },
+ "provinces": [
+  {
+   "code": "11",
+   "name": "Aceh",
+   "hdi": 76.87,
+   "poverty_rate_percent": 12.34,
+   "open_unemployment_percent": 5.7,
+   "mean_years_schooling": 10.26,
+   "life_expectancy": 73.63
+  },
+  {
+   "code": "12",
+   "name": "Sumatera Utara",
+   "hdi": 77.05,
+   "poverty_rate_percent": 7.1,
+   "open_unemployment_percent": 5.22,
+   "mean_years_schooling": 10.13,
+   "life_expectancy": 74.4
+  },
+  {
+   "code": "13",
+   "name": "Sumatera Barat",
+   "hdi": 77.97,
+   "poverty_rate_percent": 5.27,
+   "open_unemployment_percent": 5.57,
+   "mean_years_schooling": 10.03,
+   "life_expectancy": 74.93
+  },
+  {
+   "code": "14",
+   "name": "Riau",
+   "hdi": 76.91,
+   "poverty_rate_percent": 6.19,
+   "open_unemployment_percent": 4.12,
+   "mean_years_schooling": 9.56,
+   "life_expectancy": 74.97
+  },
+  {
+   "code": "15",
+   "name": "Jambi",
+   "hdi": 75.87,
+   "poverty_rate_percent": 6.67,
+   "open_unemployment_percent": 4.26,
+   "mean_years_schooling": 9.18,
+   "life_expectancy": 74.62
+  },
+  {
+   "code": "16",
+   "name": "Sumatera Selatan",
+   "hdi": 75.28,
+   "poverty_rate_percent": 9.5,
+   "open_unemployment_percent": 3.45,
+   "mean_years_schooling": 8.92,
+   "life_expectancy": 74.77
+  },
+  {
+   "code": "17",
+   "name": "Bengkulu",
+   "hdi": 76.41,
+   "poverty_rate_percent": 11.83,
+   "open_unemployment_percent": 3.4,
+   "mean_years_schooling": 9.39,
+   "life_expectancy": 73.78
+  },
+  {
+   "code": "18",
+   "name": "Lampung",
+   "hdi": 74.74,
+   "poverty_rate_percent": 9.31,
+   "open_unemployment_percent": 4.01,
+   "mean_years_schooling": 8.7,
+   "life_expectancy": 74.93
+  },
+  {
+   "code": "19",
+   "name": "Kepulauan Bangka Belitung",
+   "hdi": 76.0,
+   "poverty_rate_percent": 4.75,
+   "open_unemployment_percent": 4.4,
+   "mean_years_schooling": 8.82,
+   "life_expectancy": 74.71
+  },
+  {
+   "code": "21",
+   "name": "Kepulauan Riau",
+   "hdi": 81.12,
+   "poverty_rate_percent": 4.09,
+   "open_unemployment_percent": 6.37,
+   "mean_years_schooling": 10.84,
+   "life_expectancy": 75.69
+  },
+  {
+   "code": "31",
+   "name": "DKI Jakarta",
+   "hdi": 85.88,
+   "poverty_rate_percent": 3.96,
+   "open_unemployment_percent": 5.75,
+   "mean_years_schooling": 11.76,
+   "life_expectancy": 76.44
+  },
+  {
+   "code": "32",
+   "name": "Jawa Barat",
+   "hdi": 76.62,
+   "poverty_rate_percent": 6.54,
+   "open_unemployment_percent": 6.67,
+   "mean_years_schooling": 9.25,
+   "life_expectancy": 75.8
+  },
+  {
+   "code": "33",
+   "name": "Jawa Tengah",
+   "hdi": 75.31,
+   "poverty_rate_percent": 9.21,
+   "open_unemployment_percent": 4.65,
+   "mean_years_schooling": 8.16,
+   "life_expectancy": 75.5
+  },
+  {
+   "code": "34",
+   "name": "DI Yogyakarta",
+   "hdi": 83.43,
+   "poverty_rate_percent": 9.7,
+   "open_unemployment_percent": 3.33,
+   "mean_years_schooling": 10.46,
+   "life_expectancy": 75.83
+  },
+  {
+   "code": "35",
+   "name": "Jawa Timur",
+   "hdi": 76.84,
+   "poverty_rate_percent": 9.06,
+   "open_unemployment_percent": 3.6,
+   "mean_years_schooling": 8.43,
+   "life_expectancy": 75.57
+  },
+  {
+   "code": "36",
+   "name": "Banten",
+   "hdi": 77.95,
+   "poverty_rate_percent": 5.38,
+   "open_unemployment_percent": 6.61,
+   "mean_years_schooling": 9.67,
+   "life_expectancy": 75.58
+  },
+  {
+   "code": "51",
+   "name": "Bali",
+   "hdi": 80.03,
+   "poverty_rate_percent": 3.44,
+   "open_unemployment_percent": 1.42,
+   "mean_years_schooling": 9.95,
+   "life_expectancy": 75.68
+  },
+  {
+   "code": "52",
+   "name": "Nusa Tenggara Barat",
+   "hdi": 74.73,
+   "poverty_rate_percent": 11.17,
+   "open_unemployment_percent": 3.03,
+   "mean_years_schooling": 8.51,
+   "life_expectancy": 72.81
+  },
+  {
+   "code": "53",
+   "name": "Nusa Tenggara Timur",
+   "hdi": 70.54,
+   "poverty_rate_percent": 17.52,
+   "open_unemployment_percent": 3.42,
+   "mean_years_schooling": 8.35,
+   "life_expectancy": 72.41
+  },
+  {
+   "code": "61",
+   "name": "Kalimantan Barat",
+   "hdi": 72.95,
+   "poverty_rate_percent": 5.78,
+   "open_unemployment_percent": 4.87,
+   "mean_years_schooling": 8.16,
+   "life_expectancy": 74.5
+  },
+  {
+   "code": "62",
+   "name": "Kalimantan Tengah",
+   "hdi": 75.45,
+   "poverty_rate_percent": 5.09,
+   "open_unemployment_percent": 4.01,
+   "mean_years_schooling": 9.13,
+   "life_expectancy": 74.2
+  },
+  {
+   "code": "63",
+   "name": "Kalimantan Selatan",
+   "hdi": 76.79,
+   "poverty_rate_percent": 3.63,
+   "open_unemployment_percent": 4.04,
+   "mean_years_schooling": 8.91,
+   "life_expectancy": 74.72
+  },
+  {
+   "code": "64",
+   "name": "Kalimantan Timur",
+   "hdi": 80.09,
+   "poverty_rate_percent": 5.14,
+   "open_unemployment_percent": 5.23,
+   "mean_years_schooling": 10.31,
+   "life_expectancy": 75.51
+  },
+  {
+   "code": "65",
+   "name": "Kalimantan Utara",
+   "hdi": 74.81,
+   "poverty_rate_percent": 5.18,
+   "open_unemployment_percent": 3.79,
+   "mean_years_schooling": 9.53,
+   "life_expectancy": 73.79
+  },
+  {
+   "code": "71",
+   "name": "Sulawesi Utara",
+   "hdi": 76.99,
+   "poverty_rate_percent": 6.32,
+   "open_unemployment_percent": 5.9,
+   "mean_years_schooling": 10.0,
+   "life_expectancy": 74.66
+  },
+  {
+   "code": "72",
+   "name": "Sulawesi Tengah",
+   "hdi": 73.69,
+   "poverty_rate_percent": 10.46,
+   "open_unemployment_percent": 2.94,
+   "mean_years_schooling": 9.39,
+   "life_expectancy": 71.29
+  },
+  {
+   "code": "73",
+   "name": "Sulawesi Selatan",
+   "hdi": 76.66,
+   "poverty_rate_percent": 7.24,
+   "open_unemployment_percent": 4.23,
+   "mean_years_schooling": 9.19,
+   "life_expectancy": 74.37
+  },
+  {
+   "code": "74",
+   "name": "Sulawesi Tenggara",
+   "hdi": 75.19,
+   "poverty_rate_percent": 10.02,
+   "open_unemployment_percent": 3.52,
+   "mean_years_schooling": 9.91,
+   "life_expectancy": 72.23
+  },
+  {
+   "code": "75",
+   "name": "Gorontalo",
+   "hdi": 73.47,
+   "poverty_rate_percent": 12.16,
+   "open_unemployment_percent": 3.61,
+   "mean_years_schooling": 8.51,
+   "life_expectancy": 71.28
+  },
+  {
+   "code": "76",
+   "name": "Sulawesi Barat",
+   "hdi": 71.96,
+   "poverty_rate_percent": 10.0,
+   "open_unemployment_percent": 2.93,
+   "mean_years_schooling": 8.61,
+   "life_expectancy": 71.68
+  },
+  {
+   "code": "81",
+   "name": "Maluku",
+   "hdi": 74.91,
+   "poverty_rate_percent": 14.91,
+   "open_unemployment_percent": 6.23,
+   "mean_years_schooling": 10.6,
+   "life_expectancy": 71.26
+  },
+  {
+   "code": "82",
+   "name": "Maluku Utara",
+   "hdi": 73.21,
+   "poverty_rate_percent": 5.79,
+   "open_unemployment_percent": 4.57,
+   "mean_years_schooling": 9.68,
+   "life_expectancy": 71.71
+  },
+  {
+   "code": "91",
+   "name": "Papua Barat",
+   "hdi": 69.3,
+   "poverty_rate_percent": 18.68,
+   "open_unemployment_percent": 4.29,
+   "mean_years_schooling": 8.38,
+   "life_expectancy": 68.94
+  },
+  {
+   "code": "92",
+   "name": "Papua",
+   "hdi": 75.27,
+   "poverty_rate_percent": 18.39,
+   "open_unemployment_percent": 7.12,
+   "mean_years_schooling": 10.27,
+   "life_expectancy": 70.93
+  },
+  {
+   "code": "93",
+   "name": "Papua Selatan",
+   "hdi": 70.11,
+   "poverty_rate_percent": 18.54,
+   "open_unemployment_percent": 5.17,
+   "mean_years_schooling": 8.65,
+   "life_expectancy": 68.93
+  },
+  {
+   "code": "94",
+   "name": "Papua Tengah",
+   "hdi": 60.95,
+   "poverty_rate_percent": 30.41,
+   "open_unemployment_percent": 3.87,
+   "mean_years_schooling": 6.14,
+   "life_expectancy": 68.56
+  },
+  {
+   "code": "95",
+   "name": "Papua Pegunungan",
+   "hdi": 55.25,
+   "poverty_rate_percent": 26.34,
+   "open_unemployment_percent": 1.83,
+   "mean_years_schooling": 4.31,
+   "life_expectancy": 67.72
+  },
+  {
+   "code": "96",
+   "name": "Papua Barat Daya",
+   "hdi": 71.28,
+   "poverty_rate_percent": 16.49,
+   "open_unemployment_percent": 6.56,
+   "mean_years_schooling": 9.03,
+   "life_expectancy": 70.48
+  }
+ ]
+}

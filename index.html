@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nusantara Quest — Ensiklopedia Interaktif 38 Provinsi Indonesia</title>
+  <meta name="description" content="Ensiklopedia interaktif 38 provinsi Indonesia: peta retro, kodeks budaya, perbandingan provinsi, fakta Nusantara, dan statistik wilayah." />
+  <meta name="theme-color" content="#172c36" />
+  <meta property="og:title" content="Nusantara Quest — Ensiklopedia Interaktif 38 Provinsi" />
+  <meta property="og:description" content="Jelajahi peta, budaya, kuliner, dan data 38 provinsi Indonesia dalam gaya RPG retro 2D." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23f5b82e%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            ui: ['"Silkscreen"', 'monospace'],
+            vt: ['"VT323"', 'monospace'],
+            sans: ['"VT323"', '"Silkscreen"', 'monospace'],
+          },
+          colors: {
+            ink: '#1d1916',
+            parchment: '#fff7e0',
+            cream: '#f3e7c3',
+            gold: '#f5b82e',
+            sea: '#1b5f7a',
+            seadark: '#103c4e',
+            ruby: '#e04f5f',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ink: #1d1916;
+      --parchment: #fff7e0;
+      --cream: #f3e7c3;
+      --gold: #f5b82e;
+      --gold-dark: #c98a0c;
+      --teal: #22a699;
+      --ruby: #e04f5f;
+      --ocean-a: #1e6b87;
+      --ocean-b: #144d63;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      background-color: #21404a;
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: none;
+    }
+
+    /* Pixel-styled background grid for non-map views */
+    .retro-bg {
+      background-color: #234754;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px);
+      background-size: 28px 28px;
+    }
+
+    /* Ocean stage with animated subtle 2D retro water tiles */
+    .ocean-canvas {
+      background-color: var(--ocean-a);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(125, 211, 252, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 76%, rgba(45, 212, 191, 0.16) 0%, transparent 50%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,0.045) 0px,
+          rgba(255,255,255,0.045) 4px,
+          transparent 4px,
+          transparent 24px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(16,60,78,0.18) 0px,
+          rgba(16,60,78,0.18) 4px,
+          transparent 4px,
+          transparent 40px
+        );
+    }
+
+    /* Optional CRT scanlines overlay */
+    .crt-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 3px,
+        rgba(0, 0, 0, 0.08) 4px
+      );
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    body.crt-on .crt-overlay {
+      opacity: 1;
+    }
+
+    /* Chunky pixel panels & boxes */
+    .px-box {
+      background: var(--parchment);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+    .px-box-sm {
+      background: var(--parchment);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+    .px-box-dark {
+      background: #172830;
+      color: #fff7e0;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.45);
+    }
+    .px-inset {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      box-shadow: inset 2px 2px 0px rgba(29,25,22,0.12);
+    }
+
+    /* Interactive tactile pixel buttons */
+    .px-btn {
+      font-family: 'Silkscreen', monospace;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.07s ease, box-shadow 0.07s ease, background-color 0.12s ease;
+      cursor: pointer;
+    }
+    .px-btn:hover {
+      filter: brightness(1.04);
+    }
+    .px-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+    .px-btn-gold {
+      background: #f5b82e;
+      color: #1d1916;
+    }
+    .px-btn-teal {
+      background: #2ab7a9;
+      color: #1d1916;
+    }
+    .px-btn-cream {
+      background: var(--parchment);
+      color: #1d1916;
+    }
+    .px-btn-ruby {
+      background: #e85d6c;
+      color: #fff7e0;
+    }
+    .px-btn-dark {
+      background: #243b47;
+      color: #fff7e0;
+    }
+
+    /* Inputs & selects */
+    .px-input {
+      font-family: 'VT323', monospace;
+      font-size: 19px;
+      background: #fffdf5;
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+    .px-input:focus {
+      outline: none;
+      background: #ffffff;
+      box-shadow: 3px 3px 0px var(--ink), 0 0 0 3px rgba(245,184,46,0.55);
+    }
+
+    /* SVG Province styling */
+    .province-path {
+      cursor: pointer;
+      transition: fill 0.18s ease, opacity 0.18s ease, filter 0.15s ease;
+      shape-rendering: geometricPrecision;
+    }
+    .province-path:hover {
+      filter: brightness(1.16) saturate(1.15);
+      stroke: #fff7e0 !important;
+      stroke-width: 1.8px !important;
+    }
+    .province-path.is-selected {
+      stroke: #f5b82e !important;
+      stroke-width: 2.6px !important;
+      filter: drop-shadow(0 0 6px rgba(245, 184, 46, 0.85));
+    }
+    .province-path.is-discovered {
+      stroke: #1d1916 !important;
+      stroke-width: 1.25px !important;
+    }
+    .province-path.is-dimmed {
+      opacity: 0.22;
+    }
+
+    .graticule-line {
+      fill: none;
+      stroke: rgba(255, 247, 224, 0.16);
+      stroke-width: 1px;
+      stroke-dasharray: 6 6;
+      pointer-events: none;
+    }
+
+    .drawer-transition {
+      transition: transform 0.25s steps(8, end), opacity 0.2s ease;
+    }
+
+    /* Retro HP / EXP bars */
+    .px-bar-track {
+      background: #2b2623;
+      border: 2px solid #1d1916;
+      padding: 2px;
+      position: relative;
+    }
+    .px-bar-fill {
+      height: 100%;
+      transition: width 0.35s ease;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.22) 0px,
+        rgba(255,255,255,0.22) 6px,
+        transparent 6px,
+        transparent 10px
+      );
+    }
+
+    /* Custom pixel scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #e8dab2; border-left: 2px solid #1d1916; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #d4961a; border: 2px solid #1d1916; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes floatPixel {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatPixel 2.4s steps(4, end) infinite;
+    }
+
+    @keyframes blinkText {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.35; }
+    }
+    .animate-blink {
+      animation: blinkText 1.2s step-end infinite;
+    }
+
+    /* =====================================================================
+       VISUAL THEME PRESETS (data-theme on <body>)
+       1) rpg  : Classic 16-bit Adventure Parchment (default)
+       2) neon : Cyberpunk Arcade / Synthwave
+       3) gb   : Game Boy 4-Shade Classic LCD
+       4) cozy : Modern Indie Pastel (Stardew / Animal Crossing vibe)
+       ===================================================================== */
+
+    /* --- THEME: NEON (Cyberpunk Arcade) --- */
+    body[data-theme="neon"] {
+      --ink: #22d3ee;
+      --parchment: #0f172a;
+      --cream: #172036;
+      --gold: #facc15;
+      background-color: #090d1a;
+      color: #e2f5ff;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 114, 182, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    body[data-theme="neon"] header,
+    body[data-theme="neon"] .bg-\[\#172c36\] {
+      background-color: #070b17 !important;
+      border-color: #22d3ee !important;
+      box-shadow: 0 4px 18px rgba(34, 211, 238, 0.22);
+    }
+    body[data-theme="neon"] .ocean-canvas {
+      background-color: #0b1024;
+      background-image:
+        radial-gradient(circle at 25% 30%, rgba(244, 114, 182, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(34, 211, 238, 0.20) 0%, transparent 48%),
+        linear-gradient(rgba(34, 211, 238, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.10) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+    }
+    body[data-theme="neon"] .px-box,
+    body[data-theme="neon"] .px-box-sm {
+      background: #0f172a;
+      color: #e6f7ff;
+      border: 2px solid #22d3ee;
+      box-shadow: 4px 4px 0px #f472b6, 0 0 14px rgba(34, 211, 238, 0.18);
+    }
+    body[data-theme="neon"] .px-box-dark {
+      background: #090e1c;
+      color: #e6f7ff;
+      border: 2px solid #f472b6;
+      box-shadow: 3px 3px 0px #22d3ee;
+    }
+    body[data-theme="neon"] .px-inset {
+      background: #16213a;
+      border-color: #38bdf8;
+      color: #e6f7ff;
+    }
+    body[data-theme="neon"] .px-input {
+      background: #0b1224;
+      color: #e6f7ff;
+      border: 2px solid #22d3ee;
+      box-shadow: 3px 3px 0px #f472b6;
+    }
+    body[data-theme="neon"] .px-input::placeholder {
+      color: #64748b;
+    }
+    body[data-theme="neon"] .px-btn {
+      border-width: 2px;
+      border-color: #22d3ee;
+      box-shadow: 3px 3px 0px #f472b6;
+    }
+    body[data-theme="neon"] .px-btn-cream {
+      background: #14203b;
+      color: #e0f2fe;
+    }
+    body[data-theme="neon"] .px-btn-gold {
+      background: #facc15;
+      color: #090d1a;
+      border-color: #fef08a;
+      box-shadow: 3px 3px 0px #f472b6;
+    }
+    body[data-theme="neon"] .px-btn-teal {
+      background: #22d3ee;
+      color: #090d1a;
+      border-color: #cffafe;
+    }
+    body[data-theme="neon"] .px-btn-dark {
+      background: #131c33;
+      color: #7dd3fc;
+      border-color: #38bdf8;
+    }
+    body[data-theme="neon"] #provinceDrawer {
+      background: #0f172a;
+      border-left: 3px solid #22d3ee;
+    }
+    body[data-theme="neon"] #drBody,
+    body[data-theme="neon"] #provinceDrawer .bg-parchment {
+      background: #0f172a;
+    }
+    body[data-theme="neon"] #provinceDrawer .bg-cream {
+      background: #090e1c;
+    }
+    body[data-theme="neon"] .text-ink {
+      color: #e6f7ff !important;
+    }
+    body[data-theme="neon"] .bg-white {
+      background-color: #16213a !important;
+    }
+    body[data-theme="neon"] .text-\[\#4a4132\],
+    body[data-theme="neon"] .text-\[\#5c5340\],
+    body[data-theme="neon"] .text-\[\#6d604a\],
+    body[data-theme="neon"] .text-\[\#332c24\] {
+      color: #94a3b8 !important;
+    }
+    body[data-theme="neon"] .bg-\[\#fff1c2\],
+    body[data-theme="neon"] .bg-\[\#fff2c6\] {
+      background-color: #1e293b !important;
+      border-color: #facc15 !important;
+    }
+    body[data-theme="neon"] .province-path:hover {
+      stroke: #facc15 !important;
+      filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.9)) brightness(1.2);
+    }
+
+    /* --- THEME: GAME BOY KLASIK (4-Shade Olive LCD) --- */
+    body[data-theme="gb"] {
+      --ink: #0f380f;
+      --parchment: #9bbc0f;
+      --cream: #8bac0f;
+      --gold: #8bac0f;
+      background-color: #306230;
+      color: #0f380f;
+      background-image:
+        linear-gradient(rgba(15, 56, 15, 0.14) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(15, 56, 15, 0.14) 2px, transparent 2px);
+      background-size: 16px 16px;
+    }
+    body[data-theme="gb"] header,
+    body[data-theme="gb"] .bg-\[\#172c36\] {
+      background-color: #0f380f !important;
+      border-color: #0f380f !important;
+      color: #9bbc0f !important;
+    }
+    body[data-theme="gb"] .ocean-canvas {
+      background-color: #8bac0f;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(15,56,15,0.08) 0px, rgba(15,56,15,0.08) 2px, transparent 2px, transparent 8px),
+        repeating-linear-gradient(90deg, rgba(15,56,15,0.08) 0px, rgba(15,56,15,0.08) 2px, transparent 2px, transparent 8px);
+    }
+    body[data-theme="gb"] .px-box,
+    body[data-theme="gb"] .px-box-sm {
+      background: #9bbc0f;
+      color: #0f380f;
+      border: 3px solid #0f380f;
+      box-shadow: 4px 4px 0px #0f380f;
+    }
+    body[data-theme="gb"] .px-box-dark {
+      background: #0f380f;
+      color: #9bbc0f;
+      border: 3px solid #306230;
+      box-shadow: 3px 3px 0px #0f380f;
+    }
+    body[data-theme="gb"] .px-inset {
+      background: #8bac0f;
+      border-color: #0f380f;
+    }
+    body[data-theme="gb"] .px-input {
+      background: #9bbc0f;
+      color: #0f380f;
+      border: 3px solid #0f380f;
+      box-shadow: 3px 3px 0px #0f380f;
+    }
+    body[data-theme="gb"] .px-input::placeholder { color: #306230; }
+    body[data-theme="gb"] .px-btn {
+      border-color: #0f380f;
+      box-shadow: 3px 3px 0px #0f380f;
+    }
+    body[data-theme="gb"] .px-btn-gold { background: #9bbc0f; color: #0f380f; }
+    body[data-theme="gb"] .px-btn-teal { background: #306230; color: #9bbc0f; }
+    body[data-theme="gb"] .px-btn-cream { background: #8bac0f; color: #0f380f; }
+    body[data-theme="gb"] .px-btn-ruby { background: #0f380f; color: #9bbc0f; }
+    body[data-theme="gb"] .px-btn-dark { background: #306230; color: #9bbc0f; border-color: #9bbc0f; }
+    body[data-theme="gb"] #provinceDrawer {
+      background: #9bbc0f;
+      border-left: 4px solid #0f380f;
+    }
+    body[data-theme="gb"] #drBody,
+    body[data-theme="gb"] #provinceDrawer .bg-parchment { background: #9bbc0f; }
+    body[data-theme="gb"] #provinceDrawer .bg-cream { background: #8bac0f; }
+    body[data-theme="gb"] #drawerHero { background: #0f380f !important; color: #9bbc0f !important; }
+    body[data-theme="gb"] .bg-white { background-color: #8bac0f !important; }
+    body[data-theme="gb"] .bg-\[\#fff1c2\],
+    body[data-theme="gb"] .bg-\[\#fff2c6\] { background-color: #8bac0f !important; }
+    body[data-theme="gb"] .text-gold { color: #9bbc0f !important; }
+
+    /* --- THEME: COZY PIXEL (Modern Indie Pastel) --- */
+    body[data-theme="cozy"] {
+      --ink: #473325;
+      --parchment: #fffdf7;
+      --cream: #f8eed8;
+      --gold: #f6bd60;
+      font-family: 'Fredoka', 'Silkscreen', sans-serif;
+      font-size: 15px;
+      background-color: #e6f4f1;
+      color: #473325;
+      background-image:
+        radial-gradient(#bde3dd 1.6px, transparent 1.6px);
+      background-size: 20px 20px;
+    }
+    body[data-theme="cozy"] header,
+    body[data-theme="cozy"] .bg-\[\#172c36\] {
+      background-color: #355c57 !important;
+      border-color: #27433f !important;
+    }
+    body[data-theme="cozy"] .ocean-canvas {
+      background-color: #8fd3d8;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.45) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(254, 240, 138, 0.25) 0%, transparent 48%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,0.12) 0px,
+          rgba(255,255,255,0.12) 3px,
+          transparent 3px,
+          transparent 26px
+        );
+    }
+    body[data-theme="cozy"] .px-box,
+    body[data-theme="cozy"] .px-box-sm {
+      background: #fffdf7;
+      border: 3px solid #473325;
+      border-radius: 14px;
+      box-shadow: 0px 4px 0px #473325;
+    }
+    body[data-theme="cozy"] .px-box-dark {
+      background: #355c57;
+      color: #fffdf7;
+      border: 3px solid #27433f;
+      border-radius: 12px;
+      box-shadow: 0px 3px 0px #27433f;
+    }
+    body[data-theme="cozy"] .px-inset {
+      background: #f8eed8;
+      border: 2px solid #473325;
+      border-radius: 12px;
+    }
+    body[data-theme="cozy"] .px-input {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      background: #fffdf7;
+      border: 3px solid #473325;
+      border-radius: 12px;
+      box-shadow: 0px 3px 0px #473325;
+    }
+    body[data-theme="cozy"] .px-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      border: 3px solid #473325;
+      border-radius: 12px;
+      box-shadow: 0px 3px 0px #473325;
+    }
+    body[data-theme="cozy"] .px-btn-gold { background: #f6bd60; color: #473325; }
+    body[data-theme="cozy"] .px-btn-teal { background: #84a59d; color: #fffdf7; }
+    body[data-theme="cozy"] .px-btn-cream { background: #fffdf7; color: #473325; }
+    body[data-theme="cozy"] .px-btn-ruby { background: #f28482; color: #fffdf7; }
+    body[data-theme="cozy"] .px-btn-dark { background: #477872; color: #fffdf7; border-color: #27433f; box-shadow: 0px 3px 0px #27433f; }
+    body[data-theme="cozy"] .font-pixel {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    body[data-theme="cozy"] .font-ui {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+    body[data-theme="cozy"] #provinceDrawer {
+      border-left: 4px solid #473325;
+      background: #fffdf7;
+    }
+    body[data-theme="cozy"] .province-path {
+      stroke: #473325 !important;
+      stroke-width: 1.05px !important;
+    }
+    body[data-theme="cozy"] .province-path:hover {
+      stroke: #fffdf7 !important;
+      stroke-width: 2px !important;
+    }
+  </style>
+</head>
+<body data-theme="rpg" class="min-h-screen flex flex-col retro-bg text-ink">
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- ==================== TOP RETRO GAME HUD ==================== -->
+  <header class="sticky top-0 z-40 bg-[#172c36] border-b-4 border-ink shadow-[0_4px_0_rgba(0,0,0,0.28)]">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2.5">
+
+      <!-- Brand / Cartridge Logo -->
+      <button id="brandBtn" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none group">
+        <div class="w-10 h-10 bg-gold border-[3px] border-ink shadow-[3px_3px_0_#000] flex items-center justify-center text-ink group-active:translate-x-[2px] group-active:translate-y-[2px]">
+          <i data-lucide="compass" class="w-5 h-5 stroke-[2.5]"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-pixel text-[11px] sm:text-[13px] text-gold tracking-wide drop-shadow-[2px_2px_0_#000]">NUSANTARA QUEST</div>
+          <div class="font-ui text-[10px] text-[#bfe3ec] hidden sm:block tracking-wider">ENSIKLOPEDIA INTERAKTIF • 38 PROVINSI • v1.2</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden lg:flex items-center gap-1.5" aria-label="Navigasi utama">
+        <button data-view="map" class="nav-tab px-3 py-1.5 text-[11px] font-ui flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="map" class="w-3.5 h-3.5"></i> PETA
+        </button>
+        <button data-view="index" class="nav-tab px-3 py-1.5 text-[11px] font-ui flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i> KODEKS
+        </button>
+        <button data-view="explore" class="nav-tab px-3 py-1.5 text-[11px] font-ui flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i> JELAJAH
+        </button>
+        <button data-view="stats" class="nav-tab px-3 py-1.5 text-[11px] font-ui flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> DATA
+        </button>
+        <button data-view="saved" class="nav-tab px-3 py-1.5 text-[11px] font-ui flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> TAS
+          <span id="savedCountBadge" class="ml-0.5 px-1.5 py-0.2 bg-ruby text-white text-[10px] border border-ink hidden">0</span>
+        </button>
+      </nav>
+
+      <!-- Player HUD Status & Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Player XP Mini Bar -->
+        <div class="hidden xl:flex items-center gap-2.5 bg-[#0f1f26] border-2 border-[#396070] px-2.5 py-1">
+          <div class="text-right leading-none">
+            <div class="font-pixel text-[9px] text-gold" id="hudLevel">LV.1</div>
+            <div class="font-ui text-[9px] text-emerald-300 mt-0.5" id="hudDiscovered">0/38</div>
+          </div>
+          <div class="w-20 h-3.5 px-bar-track">
+            <div id="hudXpBar" class="px-bar-fill bg-emerald-400" style="width: 4%"></div>
+          </div>
+        </div>
+
+        <!-- Live Clocks (wide desktop) -->
+        <div class="hidden 2xl:flex items-center gap-2 bg-[#0f1f26] border-2 border-[#396070] px-2.5 py-1.5 font-ui text-[10px] text-[#cfeaf2]">
+          <span>WIB <strong id="clockWIB" class="text-gold tabular-nums">--:--</strong></span>
+          <span class="text-[#396070]">|</span>
+          <span>WITA <strong id="clockWITA" class="text-amber-300 tabular-nums">--:--</strong></span>
+          <span class="text-[#396070]">|</span>
+          <span>WIT <strong id="clockWIT" class="text-emerald-300 tabular-nums">--:--</strong></span>
+        </div>
+
+        <!-- Theme Switcher Button -->
+        <div class="relative">
+          <button id="themePickerBtn" class="px-btn px-btn-teal px-2.5 py-1.5 text-[10px] inline-flex items-center gap-1 whitespace-nowrap" title="Pilih opsi tampilan visual">
+            <i data-lucide="palette" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">TEMA</span>
+          </button>
+          <div id="themeDropdown" class="hidden absolute right-0 mt-2 w-72 px-box p-3 z-50">
+            <div class="flex items-center justify-between mb-2.5 pb-1.5 border-b-2 border-dashed border-[#bfa97a]">
+              <span class="font-pixel text-[9px] text-ink">PILIH GAYA VISUAL</span>
+              <button id="closeThemeDropdown" class="text-xs font-bold hover:opacity-70" aria-label="Tutup pilihan tema">✕</button>
+            </div>
+            <div class="space-y-2" id="themeOptionList"></div>
+          </div>
+        </div>
+
+        <!-- SFX & CRT Toggles -->
+        <button id="sfxToggleBtn" class="px-btn px-btn-dark px-2 py-1.5 text-[10px] hidden sm:inline-flex items-center gap-1" title="Aktifkan/Matikan Efek Suara 8-Bit">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> <span id="sfxLabel">SFX</span>
+        </button>
+        <button id="crtToggleBtn" class="px-btn px-btn-dark px-2 py-1.5 text-[10px] hidden sm:inline-flex items-center gap-1" title="Efek Layar CRT Retro">
+          <i data-lucide="tv" class="w-3.5 h-3.5"></i> <span id="crtLabel">CRT</span>
+        </button>
+
+        <!-- Random Quest Button -->
+        <button id="randomProvinceBtn" class="px-btn px-btn-gold px-2.5 py-1.5 text-[10px] sm:text-[11px] inline-flex items-center gap-1 whitespace-nowrap" title="Acak Provinsi">
+          <i data-lucide="dices" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">ACAK</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="lg:hidden px-btn px-btn-cream p-1.5" aria-label="Buka menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="hidden lg:hidden border-t-[3px] border-ink bg-[#1b3540] px-3 py-3 space-y-2">
+      <div class="flex items-center justify-between bg-[#0f1f26] border-2 border-[#396070] px-3 py-2">
+        <div>
+          <span class="font-pixel text-[10px] text-gold" id="hudLevelMobile">LV.1</span>
+          <span class="font-ui text-[10px] text-emerald-300 ml-2" id="hudRankMobile">Pelayar Pemula</span>
+        </div>
+        <span class="font-ui text-[11px] text-white" id="hudDiscoveredMobile">0/38 Peta</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button data-view="map" class="nav-tab-mobile px-btn px-btn-cream py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center">
+          <i data-lucide="map" class="w-3.5 h-3.5"></i> PETA
+        </button>
+        <button data-view="index" class="nav-tab-mobile px-btn px-btn-cream py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i> KODEKS
+        </button>
+        <button data-view="explore" class="nav-tab-mobile px-btn px-btn-cream py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i> JELAJAH
+        </button>
+        <button data-view="stats" class="nav-tab-mobile px-btn px-btn-cream py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> DATA
+        </button>
+        <button data-view="saved" class="nav-tab-mobile px-btn px-btn-cream py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> TAS
+          <span id="savedCountBadgeMobile" class="px-1.5 bg-ruby text-white text-[10px] border border-ink hidden">0</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="sfxToggleBtnMobile" class="px-btn px-btn-dark py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> <span id="sfxLabelMobile">SFX</span>
+        </button>
+        <button id="crtToggleBtnMobile" class="px-btn px-btn-dark py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center">
+          <i data-lucide="tv" class="w-3.5 h-3.5"></i> <span id="crtLabelMobile">CRT</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEWPORT ==================== -->
+  <main class="flex-1 flex flex-col relative">
+
+    <!-- ==================== VIEW 1: PETA DUNIA (OVERWORLD) ==================== -->
+    <section id="view-map" class="view-section flex-1 flex flex-col">
+      <!-- Retro Map Stage -->
+      <div class="relative flex-1 min-h-[540px] lg:min-h-[640px] ocean-canvas overflow-hidden border-b-4 border-ink">
+
+        <!-- Top Floating Game Controls -->
+        <div class="absolute top-3 left-3 right-3 z-20 flex flex-col lg:flex-row lg:items-start justify-between gap-2.5 pointer-events-none">
+          <!-- Search + Mode Switcher -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pointer-events-auto max-w-2xl w-full lg:w-auto">
+            <div class="relative flex-1 sm:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-ink absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="mapSearchInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Cari provinsi, ibu kota, budaya, ikon... ( / )"
+                class="px-input w-full pl-9 pr-8 py-1.5 text-lg placeholder:text-[#786b52]"
+              />
+              <button id="clearMapSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-ink hover:text-ruby" aria-label="Hapus pencarian">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+              <div id="mapSearchResults" class="hidden absolute left-0 right-0 mt-1.5 px-box max-h-72 overflow-y-auto custom-scroll z-50"></div>
+            </div>
+
+            <div class="relative shrink-0">
+              <i data-lucide="layers" class="w-4 h-4 text-ink absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <select
+                id="mapModeSelect"
+                aria-label="Pilih mode lapisan peta"
+                class="px-input w-full sm:w-auto pl-9 pr-8 py-1.5 text-lg font-ui text-[12px] cursor-pointer appearance-none"
+              >
+                <option value="region">MODE: PULAU</option>
+                <option value="timezone">MODE: ZONA WAKTU</option>
+                <option value="kabkota">MODE: KAB. &amp; KOTA</option>
+                <option value="desa">MODE: DESA/KEL.</option>
+              </select>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-ink absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+          </div>
+
+          <!-- Active Quest Banner (Top Right) -->
+          <div class="pointer-events-auto flex flex-col items-stretch lg:items-end gap-2">
+            <!-- Quest Box -->
+            <div id="questBanner" class="px-box-sm px-3 py-2 flex items-center gap-2.5 max-w-md">
+              <div class="w-8 h-8 bg-gold border-2 border-ink flex items-center justify-center shrink-0 animate-float">
+                <i data-lucide="scroll-text" class="w-4 h-4 text-ink"></i>
+              </div>
+              <div class="leading-tight flex-1 min-w-0">
+                <div class="font-pixel text-[8px] text-[#9a5f00] uppercase">MISI AKTIF (+250 XP)</div>
+                <div id="questText" class="text-[17px] leading-tight text-ink">Temukan provinsi dengan Candi Borobudur!</div>
+              </div>
+              <button id="questHintBtn" class="px-btn px-btn-cream px-1.5 py-1 text-[9px] shrink-0" title="Petunjuk misi">?</button>
+            </div>
+
+            <!-- Compact Stats Bar (Wide Desktop) -->
+            <div class="hidden xl:flex items-center gap-3 px-3 py-1.5 px-box-dark text-[11px] font-ui">
+              <span>PROV <strong class="text-gold" id="kpiProv">38</strong></span>
+              <span class="text-[#3e6473]">•</span>
+              <span>KAB/KOTA <strong class="text-emerald-300" id="kpiKabKota">-</strong></span>
+              <span class="text-[#3e6473]">•</span>
+              <span>KEC <strong class="text-sky-300" id="kpiKec">-</strong></span>
+              <span class="text-[#3e6473]">•</span>
+              <span>DESA <strong class="text-amber-300" id="kpiDesa">-</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="mapLoading" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#144d63]/92">
+          <div class="px-box p-6 text-center max-w-xs">
+            <div class="w-10 h-10 mx-auto mb-3 bg-gold border-[3px] border-ink flex items-center justify-center animate-bounce">
+              <i data-lucide="compass" class="w-6 h-6 text-ink"></i>
+            </div>
+            <p class="font-pixel text-[10px] text-ink leading-relaxed">MEMUAT PETA DUNIA...</p>
+            <p class="text-[17px] text-[#5c5340] mt-1">38 wilayah Kepulauan Nusantara</p>
+          </div>
+        </div>
+
+        <!-- Error Overlay -->
+        <div id="mapError" class="hidden absolute inset-0 z-30 flex items-center justify-center p-4 bg-[#144d63]/90">
+          <div class="px-box max-w-md w-full p-6 text-center">
+            <div class="w-12 h-12 bg-ruby border-[3px] border-ink text-white flex items-center justify-center mx-auto mb-3 shadow-[3px_3px_0_#1d1916]">
+              <i data-lucide="wifi-off" class="w-6 h-6"></i>
+            </div>
+            <h2 class="font-pixel text-xs text-ink leading-relaxed">PETA TERPUTUS!</h2>
+            <p class="text-[19px] text-[#4a4132] mt-2 leading-snug">Batas wilayah TopoJSON 38 provinsi belum dapat dimuat dari server. Cek koneksi atau jelajahi lewat Kodeks Provinsi.</p>
+            <div class="flex items-center justify-center gap-2.5 mt-5 flex-wrap">
+              <button id="retryMapBtn" class="px-btn px-btn-teal px-4 py-2 text-[11px]">COBA LAGI</button>
+              <button data-goto="index" class="px-btn px-btn-gold px-4 py-2 text-[11px]">BUKA KODEKS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Map Container -->
+        <div id="mapContainer" class="w-full h-full absolute inset-0">
+          <svg id="indonesiaMap" class="w-full h-full block select-none" role="img" aria-label="Peta interaktif 38 provinsi Indonesia gaya retro 2D"></svg>
+        </div>
+
+        <!-- Hover Tooltip (Retro RPG Box) -->
+        <div id="mapTooltip" class="hidden fixed z-50 pointer-events-none px-box-dark px-3 py-2 max-w-[260px]">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span id="ttName" class="font-ui text-[12px] font-bold text-gold leading-tight"></span>
+            <span id="ttCode" class="px-1.5 py-0.5 bg-[#274754] border border-black text-[10px] font-ui text-white"></span>
+          </div>
+          <div id="ttCapital" class="text-[16px] text-[#d9eff5] leading-tight mb-1"></div>
+          <div class="flex items-center gap-2 text-[14px] border-t border-[#325766] pt-1 font-ui">
+            <span id="ttRegion" class="text-emerald-300 text-[10px]"></span>
+            <span class="text-[#5a8394]">•</span>
+            <span id="ttTz" class="text-amber-300 text-[10px]"></span>
+          </div>
+          <div id="ttMetric" class="text-[#e8e0c5] mt-1 text-[16px] leading-tight"></div>
+        </div>
+
+        <!-- Bottom Left: Legend + Region Filter Pills -->
+        <div class="absolute bottom-3 left-3 right-16 sm:right-auto z-20 flex flex-col gap-2 pointer-events-none max-w-2xl">
+          <div id="mapLegend" class="pointer-events-auto inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-2.5 py-1.5 px-box-sm text-[11px] font-ui w-fit"></div>
+          <div class="pointer-events-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button data-region="ALL" class="region-chip shrink-0 px-2.5 py-1 text-[10px] font-ui">SEMUA</button>
+            <button data-region="Sumatra" class="region-chip shrink-0 px-2.5 py-1 text-[10px] font-ui">SUMATRA</button>
+            <button data-region="Jawa" class="region-chip shrink-0 px-2.5 py-1 text-[10px] font-ui">JAWA</button>
+            <button data-region="Kalimantan" class="region-chip shrink-0 px-2.5 py-1 text-[10px] font-ui">KALIMANTAN</button>
+            <button data-region="Sulawesi" class="region-chip shrink-0 px-2.5 py-1 text-[10px] font-ui">SULAWESI</button>
+            <button data-region="Bali & Nusa Tenggara" class="region-chip shrink-0 px-2.5 py-1 text-[10px] font-ui">BALI &amp; NT</button>
+            <button data-region="Maluku" class="region-chip shrink-0 px-2.5 py-1 text-[10px] font-ui">MALUKU</button>
+            <button data-region="Papua" class="region-chip shrink-0 px-2.5 py-1 text-[10px] font-ui">PAPUA</button>
+          </div>
+        </div>
+
+        <!-- Bottom Right: Arcade Zoom Controls -->
+        <div class="absolute bottom-3 right-3 z-20 flex flex-col gap-1.5">
+          <button id="zoomInBtn" class="px-btn px-btn-cream w-9 h-9 flex items-center justify-center" title="Perbesar" aria-label="Perbesar peta">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+          </button>
+          <button id="zoomOutBtn" class="px-btn px-btn-cream w-9 h-9 flex items-center justify-center" title="Perkecil" aria-label="Perkecil peta">
+            <i data-lucide="minus" class="w-4 h-4"></i>
+          </button>
+          <button id="zoomResetBtn" class="px-btn px-btn-gold w-9 h-9 flex items-center justify-center" title="Reset peta" aria-label="Reset peta">
+            <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Floating Blinking Press-Start Hint -->
+        <div id="mapHint" class="hidden sm:flex items-center gap-2 absolute top-[72px] left-3 z-10 px-2.5 py-1 bg-[#0f1f26]/90 border-2 border-gold text-gold font-ui text-[10px] pointer-events-none">
+          <span class="animate-blink">▶</span> KLIK PROVINSI UNTUK MEMBUKA KODEKS (+100 XP)
+        </div>
+      </div>
+
+      <!-- Retro Ticker Status Strip -->
+      <div class="bg-[#172c36] text-[#d9eef3] px-4 py-2 border-b-4 border-ink">
+        <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[16px]">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            <span class="font-pixel text-[9px] text-gold">RINGKASAN:</span>
+            <span id="stripSummary" class="text-[17px]">38 Provinsi • 3 Zona Waktu (WIB, WITA, WIT)</span>
+          </div>
+          <div class="font-ui text-[10px] text-[#8ab8c7]">
+            DATA: KEMENDAGRI &amp; TOPOJSON 38 PROVINSI (CC BY 4.0)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: KODEKS / INDEKS PROVINSI ==================== -->
+    <section id="view-index" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div class="px-box px-4 py-3">
+          <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">KODEKS 38 PROVINSI</h1>
+          <p class="text-[19px] text-[#4a4132] mt-1">Koleksi kartu ensiklopedia dari Sabang sampai Merauke. Buka untuk menambah XP!</p>
+        </div>
+        <div class="px-box-dark px-3.5 py-2 font-ui text-[11px] text-gold w-fit" id="indexResultCount">
+          38 / 38 PROVINSI
+        </div>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="px-box p-3.5 sm:p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-ink absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="indexSearchInput" type="text" placeholder="Cari nama, ibu kota, budaya, kuliner, ikon..." class="px-input w-full pl-9 pr-3 py-1.5 text-lg" />
+        </div>
+        <select id="indexRegionFilter" class="px-input px-3 py-1.5 font-ui text-[12px] cursor-pointer">
+          <option value="ALL">SEMUA PULAU</option>
+          <option value="Sumatra">SUMATRA</option>
+          <option value="Jawa">JAWA</option>
+          <option value="Kalimantan">KALIMANTAN</option>
+          <option value="Sulawesi">SULAWESI</option>
+          <option value="Bali & Nusa Tenggara">BALI &amp; NT</option>
+          <option value="Maluku">MALUKU</option>
+          <option value="Papua">PAPUA</option>
+        </select>
+        <select id="indexTzFilter" class="px-input px-3 py-1.5 font-ui text-[12px] cursor-pointer">
+          <option value="ALL">SEMUA ZONA WAKTU</option>
+          <option value="WIB">WIB (UTC+7)</option>
+          <option value="WITA">WITA (UTC+8)</option>
+          <option value="WIT">WIT (UTC+9)</option>
+        </select>
+        <select id="indexSortSelect" class="px-input px-3 py-1.5 font-ui text-[12px] cursor-pointer">
+          <option value="code">URUT: KODE (11–96)</option>
+          <option value="name">URUT: NAMA (A–Z)</option>
+          <option value="desa-desc">URUT: DESA TERBANYAK</option>
+          <option value="kabkota-desc">URUT: KAB/KOTA TERBANYAK</option>
+          <option value="kec-desc">URUT: KEC. TERBANYAK</option>
+        </select>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="indexGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+
+    <!-- ==================== VIEW 3: JELAJAH ENSIKLOPEDIA ==================== -->
+    <section id="view-explore" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="px-box px-4 py-3 mb-6 inline-block">
+        <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">JELAJAH ENSIKLOPEDIA</h1>
+        <p class="text-[19px] text-[#4a4132] mt-1">Provinsi hari ini, fakta Nusantara, perbandingan antarprovinsi, dan penjelajah budaya.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+        <div class="px-box p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="calendar-days" class="w-5 h-5 text-[#9a5f00]"></i>
+            <h2 class="font-ui text-[13px] font-bold text-ink">PROVINSI HARI INI</h2>
+            <span id="dailyDate" class="font-ui text-[10px] text-[#6d604a] ml-auto"></span>
+          </div>
+          <div id="dailyCard"></div>
+        </div>
+
+        <div class="px-box p-4 sm:p-5 flex flex-col">
+          <div class="flex items-center gap-2 mb-3">
+            <i data-lucide="lightbulb" class="w-5 h-5 text-[#9a5f00]"></i>
+            <h2 class="font-ui text-[13px] font-bold text-ink">FAKTA NUSANTARA</h2>
+          </div>
+          <p id="factText" class="text-[21px] leading-snug text-ink flex-1"></p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <button id="factShuffleBtn" class="px-btn px-btn-gold px-3.5 py-2 text-[11px] inline-flex items-center gap-1.5">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> FAKTA LAIN
+            </button>
+            <button id="factOpenBtn" class="px-btn px-btn-teal px-3.5 py-2 text-[11px] hidden">BUKA PROVINSINYA</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-box p-4 sm:p-5 mb-5">
+        <div class="flex items-center gap-2 mb-1">
+          <i data-lucide="scale" class="w-5 h-5 text-[#9a5f00]"></i>
+          <h2 class="font-ui text-[13px] font-bold text-ink">BANDINGKAN DUA PROVINSI</h2>
+        </div>
+        <p class="text-[17px] text-[#5c5340] mb-4">Angka yang lebih besar ditandai bintang emas.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <select id="compareA" class="px-input px-3 py-2 font-ui text-[12px] cursor-pointer w-full" aria-label="Provinsi pertama"></select>
+          <select id="compareB" class="px-input px-3 py-2 font-ui text-[12px] cursor-pointer w-full" aria-label="Provinsi kedua"></select>
+        </div>
+        <div id="compareResult" class="overflow-x-auto custom-scroll"></div>
+      </div>
+
+      <div class="px-box p-4 sm:p-5">
+        <div class="flex items-center gap-2 mb-1">
+          <i data-lucide="landmark" class="w-5 h-5 text-[#9a5f00]"></i>
+          <h2 class="font-ui text-[13px] font-bold text-ink">PENJELAJAH BUDAYA</h2>
+        </div>
+        <p class="text-[17px] text-[#5c5340] mb-4">Lihat rumah adat, tari, kuliner, ikon, bahasa, alam khas, pahlawan/tokoh, dan sejarah dari seluruh 38 provinsi. Klik untuk membuka kodeksnya.</p>
+        <div class="flex flex-wrap gap-2 mb-4" id="cultureCatBar">
+          <button data-culture-cat="house" class="culture-cat-btn px-btn px-btn-cream px-3 py-1.5 text-[11px]">RUMAH ADAT</button>
+          <button data-culture-cat="dance" class="culture-cat-btn px-btn px-btn-cream px-3 py-1.5 text-[11px]">TARI</button>
+          <button data-culture-cat="food" class="culture-cat-btn px-btn px-btn-cream px-3 py-1.5 text-[11px]">KULINER</button>
+          <button data-culture-cat="landmark" class="culture-cat-btn px-btn px-btn-cream px-3 py-1.5 text-[11px]">IKON &amp; DESTINASI</button>
+          <button data-culture-cat="language" class="culture-cat-btn px-btn px-btn-cream px-3 py-1.5 text-[11px]">BAHASA</button>
+          <button data-culture-cat="nature" class="culture-cat-btn px-btn px-btn-cream px-3 py-1.5 text-[11px]">ALAM KHAS</button>
+          <button data-culture-cat="hero" class="culture-cat-btn px-btn px-btn-cream px-3 py-1.5 text-[11px]">PAHLAWAN/TOKOH</button>
+          <button data-culture-cat="history" class="culture-cat-btn px-btn px-btn-cream px-3 py-1.5 text-[11px]">SEJARAH</button>
+        </div>
+        <div id="cultureGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: DATA & STATISTIK ==================== -->
+    <section id="view-stats" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="px-box px-4 py-3 mb-6 inline-block">
+        <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">PAPARAN DATA NUSANTARA</h1>
+        <p class="text-[19px] text-[#4a4132] mt-1">Statistik resmi 38 provinsi berdasarkan kode wilayah Kemendagri.</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
+        <div class="px-box p-3.5">
+          <div class="font-ui text-[10px] text-[#6d604a]">PROVINSI</div>
+          <div class="font-pixel text-xl text-ink mt-1.5 tabular-nums" id="statProv">38</div>
+          <div class="text-[15px] text-[#0f766e] mt-1">+4 DOB Papua</div>
+        </div>
+        <div class="px-box p-3.5">
+          <div class="font-ui text-[10px] text-[#6d604a]">KABUPATEN</div>
+          <div class="font-pixel text-xl text-ink mt-1.5 tabular-nums" id="statKab">-</div>
+          <div class="text-[15px] text-[#6d604a] mt-1">Wilayah Tk. II</div>
+        </div>
+        <div class="px-box p-3.5">
+          <div class="font-ui text-[10px] text-[#6d604a]">KOTA</div>
+          <div class="font-pixel text-xl text-ink mt-1.5 tabular-nums" id="statKota">-</div>
+          <div class="text-[15px] text-[#6d604a] mt-1">Otonom/Adm.</div>
+        </div>
+        <div class="px-box p-3.5">
+          <div class="font-ui text-[10px] text-[#6d604a]">KECAMATAN</div>
+          <div class="font-pixel text-xl text-ink mt-1.5 tabular-nums" id="statKec">-</div>
+          <div class="text-[15px] text-[#6d604a] mt-1">Nusantara</div>
+        </div>
+        <div class="px-box p-3.5 col-span-2 lg:col-span-1 bg-[#fff2c6]">
+          <div class="font-ui text-[10px] text-[#7a4b00]">DESA &amp; KEL.</div>
+          <div class="font-pixel text-xl text-ink mt-1.5 tabular-nums" id="statDesa">-</div>
+          <div class="text-[15px] text-[#7a4b00] mt-1">Unit terdepan</div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 px-box p-4 sm:p-5">
+          <h2 class="font-ui text-[13px] font-bold text-ink">TOP 10 PROVINSI: DESA/KELURAHAN TERBANYAK</h2>
+          <p class="text-[17px] text-[#5c5340] mb-3">Perbandingan unit pemerintahan tingkat desa &amp; kelurahan</p>
+          <div class="relative h-80">
+            <canvas id="chartTopDesa"></canvas>
+          </div>
+        </div>
+
+        <div class="px-box p-4 sm:p-5">
+          <h2 class="font-ui text-[13px] font-bold text-ink">DISTRIBUSI ZONA WAKTU</h2>
+          <p class="text-[17px] text-[#5c5340] mb-3">Sebaran provinsi WIB, WITA, WIT</p>
+          <div class="relative h-72 flex items-center justify-center">
+            <canvas id="chartTimezone"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 px-box p-4 sm:p-5">
+          <h2 class="font-ui text-[13px] font-bold text-ink">KOMPOSISI KABUPATEN &amp; KOTA PER KEPULAUAN</h2>
+          <p class="text-[17px] text-[#5c5340] mb-3">Total kabupaten &amp; kota di tujuh kawasan kepulauan utama</p>
+          <div class="relative h-72">
+            <canvas id="chartRegionStack"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: TAS / TERSIMPAN ==================== -->
+    <section id="view-saved" class="view-section hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div class="px-box px-4 py-3">
+          <h1 class="font-pixel text-sm sm:text-base text-ink leading-relaxed">TAS MARKA BUKU</h1>
+          <p class="text-[19px] text-[#4a4132] mt-1">Koleksi provinsi favorit yang kamu simpan selama petualangan.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="resetProgressBtn" class="px-btn px-btn-cream px-3.5 py-2 text-[11px] inline-flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> RESET PROGRES
+          </button>
+          <button id="clearSavedBtn" class="hidden px-btn px-btn-ruby px-3.5 py-2 text-[11px]">
+            HAPUS SEMUA MARKA
+          </button>
+        </div>
+      </div>
+      <div id="savedContainer"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#172c36] border-t-4 border-ink text-[#cfeaf2]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-2 text-[16px] leading-snug">
+      <div><span class="font-pixel text-[9px] text-gold">NUSANTARA QUEST v1.2</span> — Ensiklopedia interaktif 38 provinsi Indonesia.</div>
+      <div class="text-[#8ab8c7]">
+        Sumber: kode wilayah &amp; jumlah wilayah Kemendagri (via apiindonesia.id), ibu kota &amp; zona waktu Indonesiabaik.id/Wikipedia,
+        peta <a class="underline decoration-gold underline-offset-2 hover:text-gold" href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" target="_blank" rel="noopener noreferrer">TopoJSON 38 provinsi</a> (CC BY 4.0).
+        Konten bahasa/alam/tokoh/sejarah diringkas dari sumber Kemendikbudristek, pemerintah daerah, dan Wikipedia Bahasa Indonesia; label pahlawan nasional hanya untuk yang bergelar resmi, selebihnya tokoh terkait daerah. Data wilayah dapat berubah mengikuti pemekaran resmi.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== RETRO RPG DIALOGUE / CODEX DRAWER ==================== -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside
+    id="provinceDrawer"
+    class="fixed top-0 right-0 bottom-0 w-full sm:w-[450px] md:w-[490px] bg-parchment z-50 border-l-4 border-ink shadow-[-6px_0_0_rgba(0,0,0,0.35)] flex flex-col translate-x-full drawer-transition"
+    aria-hidden="true"
+    aria-label="Detail ensiklopedia provinsi"
+  >
+    <!-- Drawer Hero Banner -->
+    <div id="drawerHero" class="relative p-5 text-white shrink-0 border-b-4 border-ink overflow-hidden bg-teal-700">
+      <div class="relative z-10 flex items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5 mb-2">
+            <span id="drCode" class="px-2 py-0.5 bg-black/35 border-2 border-white/70 text-[10px] font-ui"></span>
+            <span id="drRegion" class="px-2 py-0.5 bg-black/35 border-2 border-white/70 text-[10px] font-ui"></span>
+            <span id="drTz" class="px-2 py-0.5 bg-gold border-2 border-ink text-ink text-[10px] font-ui font-bold"></span>
+            <span id="drDiscBadge" class="px-2 py-0.5 bg-emerald-400 border-2 border-ink text-ink text-[10px] font-ui font-bold hidden">★ TERJELAJAH</span>
+          </div>
+          <h2 id="drName" class="font-pixel text-[15px] sm:text-[17px] leading-snug drop-shadow-[2px_2px_0_#000]"></h2>
+          <p class="text-[19px] text-amber-100 mt-1.5 flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            Ibu kota: <strong id="drCapital" class="text-white"></strong>
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="drShareBtn" class="px-btn px-btn-cream p-2" title="Salin tautan provinsi ini" aria-label="Salin tautan provinsi">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+          </button>
+          <button id="drBookmarkBtn" class="px-btn px-btn-cream p-2" title="Simpan ke tas" aria-label="Simpan provinsi">
+            <i data-lucide="bookmark" class="w-4 h-4"></i>
+          </button>
+          <button id="drCloseBtn" class="px-btn px-btn-ruby p-2" title="Tutup panel" aria-label="Tutup panel">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inventory-style Tabs -->
+    <div class="flex border-b-4 border-ink bg-cream px-3 pt-2 gap-1.5 shrink-0">
+      <button data-dtab="ringkasan" class="drawer-tab flex-1 py-2 px-2 text-[10px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px]">RINGKASAN</button>
+      <button data-dtab="budaya" class="drawer-tab flex-1 py-2 px-2 text-[10px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px]">BUDAYA</button>
+      <button data-dtab="banding" class="drawer-tab flex-1 py-2 px-2 text-[10px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px]">STATISTIK</button>
+    </div>
+
+    <!-- Scroll Body -->
+    <div id="drBody" class="flex-1 overflow-y-auto custom-scroll p-5 bg-parchment"></div>
+
+    <!-- Drawer Footer Controls -->
+    <div class="p-3.5 border-t-4 border-ink bg-cream flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-1.5">
+        <button id="drPrevBtn" class="px-btn px-btn-cream px-2.5 py-1.5 text-[10px] inline-flex items-center gap-1">
+          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> PREV
+        </button>
+        <button id="drNextBtn" class="px-btn px-btn-cream px-2.5 py-1.5 text-[10px] inline-flex items-center gap-1">
+          NEXT <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <button id="drFocusMapBtn" class="px-btn px-btn-teal px-3 py-1.5 text-[10px] inline-flex items-center gap-1.5">
+        <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> KE PETA
+      </button>
+    </div>
+  </aside>
+
+  <!-- RETRO TOAST BANNER -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] px-box-dark px-4 py-2.5 font-ui text-[11px] text-gold opacity-0 pointer-events-none transition-all duration-200 translate-y-2 flex items-center gap-2 max-w-[92vw]">
+    <i data-lucide="sparkles" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 8-BIT WEB AUDIO SYNTHESIZER (No external audio files needed)
+    // =========================================================================
+    let audioCtx = null;
+    let sfxEnabled = true;
+
+    function getAudioCtx() {
+      if (!sfxEnabled) return null;
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.08, type = 'square', vol = 0.05, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.01);
+      } catch (e) { /* ignore audio errors */ }
+    }
+
+    const SFX = {
+      click: () => playTone(440, 0.05, 'square', 0.035),
+      hover: () => playTone(620, 0.025, 'triangle', 0.015),
+      select: () => { playTone(523, 0.07, 'square', 0.04, 0); playTone(784, 0.09, 'square', 0.04, 0.06); },
+      coin: () => { playTone(988, 0.07, 'square', 0.04, 0); playTone(1319, 0.14, 'square', 0.04, 0.06); },
+      levelUp: () => {
+        [523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.11, 'square', 0.045, i * 0.08));
+      },
+      questClear: () => {
+        [659, 784, 988, 1319].forEach((f, i) => playTone(f, 0.13, 'square', 0.05, i * 0.09));
+      }
+    };
+
+    // =========================================================================
+    // 2. VERIFIED DATASET — 38 PROVINSI INDONESIA
+    //    Kode Wilayah, Kab., Kota, Kec., Desa/Kel.: Kemendagri (apiindonesia.id)
+    //    Ibu Kota & Zona Waktu: Indonesiabaik.id / Wikipedia Bahasa Indonesia
+    // =========================================================================
+    // =========================================================================
+    // 2A. VISUAL THEME PRESETS (Live Switchable!)
+    // =========================================================================
+    const THEMES = [
+      {
+        id: 'rpg',
+        name: 'RPG Perkamen',
+        desc: '16-bit SNES petualangan klasik',
+        swatches: ['#1e6b87', '#fff7e0', '#f5b82e', '#2ecc71'],
+        regionColors: {
+          'Sumatra': '#2ecc71',
+          'Jawa': '#3b82f6',
+          'Kalimantan': '#10b981',
+          'Sulawesi': '#a855f7',
+          'Bali & Nusa Tenggara': '#f59e0b',
+          'Maluku': '#ef4444',
+          'Papua': '#06b6d4'
+        },
+        tzColors: { 'WIB': '#38bdf8', 'WITA': '#f5b82e', 'WIT': '#34d399' },
+        chartText: '#1d1916',
+        chartGrid: '#e2d5b3',
+        chartBorder: '#1d1916'
+      },
+      {
+        id: 'neon',
+        name: 'Cyberpunk Arcade',
+        desc: 'Synthwave 80-an & neon glowing',
+        swatches: ['#0b1024', '#22d3ee', '#f472b6', '#facc15'],
+        regionColors: {
+          'Sumatra': '#00f5d4',
+          'Jawa': '#38bdf8',
+          'Kalimantan': '#4ade80',
+          'Sulawesi': '#c084fc',
+          'Bali & Nusa Tenggara': '#facc15',
+          'Maluku': '#fb7185',
+          'Papua': '#22d3ee'
+        },
+        tzColors: { 'WIB': '#38bdf8', 'WITA': '#f472b6', 'WIT': '#00f5d4' },
+        chartText: '#e2f5ff',
+        chartGrid: 'rgba(34,211,238,0.18)',
+        chartBorder: '#090d1a'
+      },
+      {
+        id: 'gb',
+        name: 'Game Boy Klasik',
+        desc: 'LCD 4-warna hijau zaitun retro',
+        swatches: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'],
+        regionColors: {
+          'Sumatra': '#9bbc0f',
+          'Jawa': '#306230',
+          'Kalimantan': '#9bbc0f',
+          'Sulawesi': '#306230',
+          'Bali & Nusa Tenggara': '#0f380f',
+          'Maluku': '#9bbc0f',
+          'Papua': '#306230'
+        },
+        tzColors: { 'WIB': '#9bbc0f', 'WITA': '#306230', 'WIT': '#0f380f' },
+        chartText: '#0f380f',
+        chartGrid: 'rgba(15,56,15,0.2)',
+        chartBorder: '#0f380f'
+      },
+      {
+        id: 'cozy',
+        name: 'Cozy Pastel',
+        desc: 'Indie game lembut & modern',
+        swatches: ['#8fd3d8', '#fffdf7', '#f6bd60', '#f28482'],
+        regionColors: {
+          'Sumatra': '#81b29a',
+          'Jawa': '#72a8d4',
+          'Kalimantan': '#90be6d',
+          'Sulawesi': '#b592d6',
+          'Bali & Nusa Tenggara': '#f6bd60',
+          'Maluku': '#f28482',
+          'Papua': '#56cfe1'
+        },
+        tzColors: { 'WIB': '#72a8d4', 'WITA': '#f6bd60', 'WIT': '#81b29a' },
+        chartText: '#473325',
+        chartGrid: '#eadfc8',
+        chartBorder: '#473325'
+      }
+    ];
+
+    let REGION_COLORS = { ...THEMES[0].regionColors };
+    let TZ_COLORS = { ...THEMES[0].tzColors };
+
+
+
+    const REGION_BANNER_BG = {
+      'Sumatra': 'bg-[#1f7a53]',
+      'Jawa': 'bg-[#2555a8]',
+      'Kalimantan': 'bg-[#1b6b50]',
+      'Sulawesi': 'bg-[#6b369c]',
+      'Bali & Nusa Tenggara': 'bg-[#b56812]',
+      'Maluku': 'bg-[#a62c3c]',
+      'Papua': 'bg-[#14748a]'
+    };
+
+
+
+    const PROVINCES = [
+      { code: '11', name: 'Aceh', capital: 'Banda Aceh', region: 'Sumatra', tz: 'WIB', kab: 18, kota: 5, kec: 290, desa: 6500, house: 'Rumoh Aceh', dance: 'Tari Saman', food: 'Mie Aceh & Kuah Pliek U', landmark: 'Masjid Raya Baiturrahman', summary: 'Provinsi paling barat Indonesia yang dikenal dengan julukan Serambi Mekkah dan otonomi khusus.', language: "Aceh, Gayo, Alas, Melayu Tamiang", nature: "Bunga jeumpa dan hutan Taman Nasional Gunung Leuser", hero: "Cut Nyak Dhien — pahlawan nasional pejuang Perang Aceh melawan Belanda", history: "Kesultanan Aceh mencapai puncak pada masa Sultan Iskandar Muda abad ke-17." },
+      { code: '12', name: 'Sumatera Utara', capital: 'Medan', region: 'Sumatra', tz: 'WIB', kab: 25, kota: 8, kec: 455, desa: 6110, house: 'Rumah Bolon', dance: 'Tari Tor-Tor', food: 'Bika Ambon & Soto Medan', landmark: 'Danau Toba', summary: 'Rumah bagi danau vulkanik terbesar di dunia, Danau Toba, serta keberagaman etnis Batak, Melayu, dan Nias.', language: "Batak Toba, Batak Karo, Melayu Deli, Nias", nature: "Danau Toba dan beo nias di Kepulauan Nias", hero: "Sisingamangaraja XII — pahlawan nasional, raja Toba pejuang melawan Belanda", history: "Provinsi Sumatera Utara dibentuk 15 April 1948 dari pembagian Provinsi Sumatera." },
+      { code: '13', name: 'Sumatera Barat', capital: 'Padang', region: 'Sumatra', tz: 'WIB', kab: 12, kota: 7, kec: 179, desa: 1265, house: 'Rumah Gadang', dance: 'Tari Piring', food: 'Rendang', landmark: 'Jam Gadang & Lembah Harau', summary: 'Pusat kebudayaan Minangkabau yang terkenal dengan sistem kekerabatan matrilineal dan kuliner rendang.', language: "Minangkabau, Mentawai, Melayu", nature: "Pohon andalas dan kuau raja", hero: "Tuanku Imam Bonjol — pahlawan nasional pemimpin Perang Padri melawan Belanda", history: "Kerajaan Pagaruyung menjadi pusat kekuasaan Minangkabau sejak abad ke-14." },
+      { code: '14', name: 'Riau', capital: 'Pekanbaru', region: 'Sumatra', tz: 'WIB', kab: 10, kota: 2, kec: 172, desa: 1862, house: 'Rumah Selaso Jatuh Kembar', dance: 'Tari Zapin', food: 'Gulai Ikan Patin', landmark: 'Istana Siak Sri Indrapura', summary: 'Kawasan strategis di pesisir timur Sumatra dengan warisan Kesultanan Melayu dan kekayaan hutan gambut.', language: "Melayu Riau, Akit, Sakai, Talang Mamak", nature: "Taman Nasional Tesso Nilo, habitat gajah sumatra", hero: "Sultan Syarif Kasim II — pahlawan nasional, sultan terakhir Siak", history: "Kesultanan Siak Sri Indrapura didirikan Raja Kecik pada 1723 di pesisir timur Sumatra." },
+      { code: '15', name: 'Jambi', capital: 'Jambi', region: 'Sumatra', tz: 'WIB', kab: 9, kota: 2, kec: 144, desa: 1585, house: 'Rumah Panggung Kajang Leko', dance: 'Tari Sekapur Sirih', food: 'Tempoyak Ikan Patin', landmark: 'Candi Muaro Jambi & Gunung Kerinci', summary: 'Memiliki kompleks percandian Buddha terluas di Asia Tenggara dan puncak tertinggi di Sumatra, Gunung Kerinci.', language: "Melayu Jambi, Kerinci", nature: "Gunung Kerinci dan harimau sumatra di Kerinci Seblat", hero: "Sultan Thaha Syaifuddin — pahlawan nasional, sultan Jambi pejuang melawan Belanda", history: "Kesultanan Jambi makmur dari perdagangan lada; perlawanan Sultan Thaha berakhir 1904." },
+      { code: '16', name: 'Sumatera Selatan', capital: 'Palembang', region: 'Sumatra', tz: 'WIB', kab: 13, kota: 4, kec: 241, desa: 3259, house: 'Rumah Limas', dance: 'Tari Gending Sriwijaya', food: 'Pempek', landmark: 'Jembatan Ampera', summary: 'Pewaris kejayaan kemaharajaan maritim Sriwijaya yang membentang di sepanjang aliran Sungai Musi.', language: "Melayu Palembang, Komering, Besemah, Ogan", nature: "Duku dan ikan belida Sungai Musi", hero: "Sultan Mahmud Badaruddin II — pahlawan nasional, sultan Palembang pejuang melawan kolonial", history: "Palembang menjadi pusat Kedatuan Sriwijaya dari abad ke-7 hingga ke-14." },
+      { code: '17', name: 'Bengkulu', capital: 'Bengkulu', region: 'Sumatra', tz: 'WIB', kab: 9, kota: 1, kec: 129, desa: 1513, house: 'Rumah Bubungan Lima', dance: 'Tari Andun', food: 'Pendap', landmark: 'Benteng Marlborough', summary: 'Provinsi pesisir barat Sumatra yang dikenal sebagai habitat bunga raksasa Rafflesia arnoldii.', language: "Rejang, Serawai, Melayu Bengkulu", nature: "Rafflesia arnoldii, bunga terbesar di hutan Bengkulu", hero: "Fatmawati — pahlawan nasional kelahiran Bengkulu, penjahit Bendera Pusaka", history: "Inggris membangun Benteng Marlborough, lalu menyerahkan Bengkulu kepada Belanda pada 1824." },
+      { code: '18', name: 'Lampung', capital: 'Bandar Lampung', region: 'Sumatra', tz: 'WIB', kab: 13, kota: 2, kec: 229, desa: 2651, house: 'Nuwou Sesat', dance: 'Tari Sigeh Pengunten', food: 'Seruit', landmark: 'Taman Nasional Way Kambas', summary: 'Gerbang selatan Pulau Sumatra yang terkenal dengan konservasi gajah Sumatra dan kain tradisional Tapis.', language: "Lampung, Komering, Jawa, Sunda", nature: "Gajah sumatra di Taman Nasional Way Kambas", hero: "Radin Inten II — pahlawan nasional pemimpin perlawanan rakyat Lampung melawan Belanda", history: "Lampung menjadi provinsi sendiri pada 18 Maret 1964, terpisah dari Sumatera Selatan." },
+      { code: '19', name: 'Kepulauan Bangka Belitung', capital: 'Pangkalpinang', region: 'Sumatra', tz: 'WIB', kab: 6, kota: 1, kec: 47, desa: 393, house: 'Rumah Rakit', dance: 'Tari Campak', food: 'Mie Bangka & Lempah Kuning', landmark: 'Pantai Tanjung Tinggi', summary: 'Provinsi kepulauan penghasil timah bersejarah yang memesona lewat hamparan pantai berbatu granit raksasa.', language: "Melayu Bangka, Melayu Belitung, Hakka", nature: "Mentilin dan pantai granit Pulau Belitung", hero: "Depati Amir — pahlawan nasional pemimpin perlawanan Bangka melawan Belanda", history: "Bangka Belitung menjadi provinsi pada 2000 setelah dimekarkan dari Sumatera Selatan." },
+      { code: '21', name: 'Kepulauan Riau', capital: 'Tanjungpinang', region: 'Sumatra', tz: 'WIB', kab: 5, kota: 2, kec: 80, desa: 419, house: 'Rumah Belah Bubung', dance: 'Tari Melemang', food: 'Otak-Otak & Gonggong', landmark: 'Pulau Penyengat & Jembatan Barelang', summary: 'Wilayah bahari yang sebagian besar berupa perairan dan menjadi titik persimpangan jalur pelayaran dunia.', language: "Melayu Riau, Jawa, Batak, Minangkabau", nature: "Sirih dan kakap merah, identitas Kepulauan Riau", hero: "Raja Ali Haji — pahlawan nasional, pujangga Melayu penulis Gurindam Dua Belas", history: "Kesultanan Riau-Lingga berpusat di Pulau Penyengat, pusat sastra Melayu abad ke-19." },
+      { code: '31', name: 'DKI Jakarta', capital: 'Jakarta', region: 'Jawa', tz: 'WIB', kab: 1, kota: 5, kec: 44, desa: 267, house: 'Rumah Kebaya', dance: 'Tari Topeng Betawi', food: 'Kerak Telor & Soto Betawi', landmark: 'Monumen Nasional (Monas)', summary: 'Pusat metropolitan, ekonomi, dan budaya dengan perpaduan sejarah Betawi serta arsitektur modern.', language: "Betawi, Jawa, Sunda", nature: "Salak Condet dan elang bondol Kepulauan Seribu", hero: "Mohammad Hoesni Thamrin — pahlawan nasional Betawi, tokoh pergerakan kebangsaan", history: "Sunda Kelapa menjadi Jayakarta pada 1527, kemudian Batavia, lalu ibu kota Indonesia." },
+      { code: '32', name: 'Jawa Barat', capital: 'Bandung', region: 'Jawa', tz: 'WIB', kab: 18, kota: 9, kec: 627, desa: 5957, house: 'Rumah Kasepuhan / Jolopong', dance: 'Tari Jaipong', food: 'Surabi & Batagor', landmark: 'Gedung Sate & Kawah Putih', summary: 'Tanah Pasundan yang kaya tradisi Sunda, instrumen angklung, serta lanskap pegunungan vulkanik yang subur.', language: "Sunda, Jawa Cirebon, Betawi", nature: "Gandaria dan macan tutul jawa", hero: "Raden Dewi Sartika — pahlawan nasional, pelopor pendidikan perempuan Sunda", history: "Wilayah Tarumanagara pada abad ke-5, kemudian Kerajaan Sunda beribu kota Pakuan Pajajaran." },
+      { code: '33', name: 'Jawa Tengah', capital: 'Semarang', region: 'Jawa', tz: 'WIB', kab: 29, kota: 6, kec: 576, desa: 8563, house: 'Rumah Joglo', dance: 'Tari Gambyong', food: 'Lumpia Semarang', landmark: 'Candi Borobudur', summary: 'Memiliki jumlah desa/kelurahan terbanyak di Indonesia dan menjadi rumah bagi Candi Borobudur serta warisan batik.', language: "Jawa, Sunda", nature: "Bunga kantil dan kepudang kuduk-hitam", hero: "R.A. Kartini — pahlawan nasional, pelopor emansipasi perempuan dari Jepara", history: "Candi Borobudur dibangun pada masa Syailendra, sekitar abad ke-8 sampai ke-9." },
+      { code: '34', name: 'DI Yogyakarta', capital: 'Yogyakarta', region: 'Jawa', tz: 'WIB', kab: 4, kota: 1, kec: 78, desa: 438, house: 'Bangsal Kencono / Joglo', dance: 'Tari Bedhaya', food: 'Gudeg', landmark: 'Candi Prambanan & Keraton Yogyakarta', summary: 'Daerah istimewa berbentuk kesultanan yang dikenal sebagai kota budaya, seni, dan pendidikan.', language: "Jawa dialek Yogya-Solo, Sunda, Melayu", nature: "Pohon kepel dan burung perkutut jawa", hero: "Pangeran Diponegoro — pahlawan nasional, pemimpin Perang Jawa 1825–1830", history: "Kesultanan Yogyakarta berdiri tahun 1755 setelah Perjanjian Giyanti membagi Mataram." },
+      { code: '35', name: 'Jawa Timur', capital: 'Surabaya', region: 'Jawa', tz: 'WIB', kab: 29, kota: 9, kec: 666, desa: 8494, house: 'Joglo Situbondo', dance: 'Reog Ponorogo', food: 'Rawon & Rujak Cingur', landmark: 'Gunung Bromo', summary: 'Provinsi dengan jumlah kabupaten/kota terbanyak di Indonesia serta lanskap ikonik seperti Bromo dan Kawah Ijen.', language: "Jawa, Madura, Osing", nature: "Sabana Baluran, banteng, dan ayam bekisar", hero: "Sutomo (Bung Tomo) — pahlawan nasional, orator Pertempuran Surabaya 1945", history: "Majapahit berpusat di Trowulan dan mencapai puncak pada masa Hayam Wuruk." },
+      { code: '36', name: 'Banten', capital: 'Serang', region: 'Jawa', tz: 'WIB', kab: 4, kota: 4, kec: 155, desa: 1552, house: 'Rumah Sulah Nyanda (Baduy)', dance: 'Tari Rampak Bedug', food: 'Sate Bandeng', landmark: 'Taman Nasional Ujung Kulon', summary: 'Ujung barat Pulau Jawa yang menyimpan situs Kesultanan Banten, budaya Baduy, dan habitat badak Jawa.', language: "Sunda Banten, Jawa Serang, Betawi", nature: "Badak jawa di Taman Nasional Ujung Kulon", hero: "Sultan Ageng Tirtayasa — pahlawan nasional, Sultan Banten penentang VOC", history: "Kesultanan Banten berkembang sejak abad ke-16 sebagai pusat perdagangan lada." },
+      { code: '51', name: 'Bali', capital: 'Denpasar', region: 'Bali & Nusa Tenggara', tz: 'WITA', kab: 8, kota: 1, kec: 57, desa: 716, house: 'Gapura Candi Bentar', dance: 'Tari Kecak & Pendet', food: 'Ayam Betutu', landmark: 'Pura Tanah Lot & Ubud', summary: 'Pulau Dewata yang mendunia berkat tradisi Hindu-Bali, sistem irigasi subak, dan seni tari serta ukir.', language: "Bali, Melayu Bali", nature: "Jalak bali endemik dan pohon majegau", hero: "I Gusti Ngurah Rai — pahlawan nasional, pemimpin Puputan Margarana 1946", history: "Pengaruh Majapahit masuk tahun 1343, kemudian kerajaan-kerajaan Bali berkembang mandiri." },
+      { code: '52', name: 'Nusa Tenggara Barat', capital: 'Mataram', region: 'Bali & Nusa Tenggara', tz: 'WITA', kab: 8, kota: 2, kec: 117, desa: 1166, house: 'Bale Lumbung (Sasak)', dance: 'Tari Gandrung', food: 'Ayam Taliwang', landmark: 'Gunung Rinjani & Sirkuit Mandalika', summary: 'Mencakup Pulau Lombok dan Sumbawa dengan panorama Gunung Rinjani, pantai eksotis, dan tenun Sasak.', language: "Sasak, Samawa, Mbojo", nature: "Rusa timor, Gunung Rinjani, dan Tambora", hero: "Sultan Muhammad Salahuddin — pahlawan nasional, Sultan Bima pejuang pendidikan", history: "Letusan Tambora tahun 1815 di Sumbawa berdampak pada iklim global." },
+      { code: '53', name: 'Nusa Tenggara Timur', capital: 'Kupang', region: 'Bali & Nusa Tenggara', tz: 'WITA', kab: 21, kota: 1, kec: 315, desa: 3442, house: 'Mbaru Niang (Wae Rebo)', dance: 'Tari Caci', food: 'Se’i Sapi', landmark: 'Taman Nasional Komodo', summary: 'Gugusan kepulauan termasuk Flores, Sumba, dan Timor yang menjadi satu-satunya habitat alami komodo.', language: "Manggarai, Uab Meto, Tetun, Melayu Kupang", nature: "Komodo dan kayu cendana", hero: "Herman Johannes — pahlawan nasional, ilmuwan kelahiran Rote", history: "Undang-Undang Nomor 64 Tahun 1958 membentuk NTT dari Provinsi Sunda Kecil." },
+      { code: '61', name: 'Kalimantan Barat', capital: 'Pontianak', region: 'Kalimantan', tz: 'WIB', kab: 12, kota: 2, kec: 174, desa: 2145, house: 'Rumah Panjang / Radakng', dance: 'Tari Monong', food: 'Bubur Pedas', landmark: 'Tugu Khatulistiwa', summary: 'Dilintasi tepat oleh garis khatulistiwa di Kota Pontianak serta dikenal sebagai Negeri Seribu Sungai.', language: "Melayu Sambas, Dayak Iban, Dayak Kendayan, Hakka", nature: "Enggang gading, tengkawang tungkul, Danau Sentarum", hero: "Sultan Syarif Abdurrahman Alkadrie — pendiri Kesultanan Pontianak", history: "Kesultanan Pontianak berdiri pada 1771; Kalimantan Barat menjadi provinsi pada 1957." },
+      { code: '62', name: 'Kalimantan Tengah', capital: 'Palangka Raya', region: 'Kalimantan', tz: 'WIB', kab: 13, kota: 1, kec: 136, desa: 1571, house: 'Rumah Betang', dance: 'Tari Tambun dan Bungai', food: 'Juhu Singkah', landmark: 'Taman Nasional Tanjung Puting', summary: 'Kaya dengan hutan hujan tropis dan menjadi pusat penting konservasi orangutan Kalimantan.', language: "Dayak Ngaju, Dayak Ma'anyan, Dayak Bakumpai, Banjar", nature: "Orangutan Kalimantan di Taman Nasional Tanjung Puting", hero: "Tjilik Riwut — pahlawan nasional dari Kalimantan Tengah", history: "Rapat Damai Tumbang Anoi 1894 mengakhiri pengayauan antarsuku Dayak." },
+      { code: '63', name: 'Kalimantan Selatan', capital: 'Banjarbaru', region: 'Kalimantan', tz: 'WITA', kab: 11, kota: 2, kec: 156, desa: 2016, house: 'Rumah Bubungan Tinggi', dance: 'Tari Baksa Kembang', food: 'Soto Banjar', landmark: 'Pasar Terapung Lok Baintan', summary: 'Dikenal dengan budaya sungai masyarakat Banjar, pasar terapung tradisional, dan tambang intan Martapura.', language: "Banjar, Dayak Meratus, Dayak Maanyan, Dayak Bakumpai", nature: "Bekantan dan buah kasturi khas Kalimantan Selatan", hero: "Pangeran Antasari — pahlawan nasional pemimpin Perang Banjar", history: "Sultan Suriansyah dinobatkan sebagai sultan pertama Kesultanan Banjar pada 1526." },
+      { code: '64', name: 'Kalimantan Timur', capital: 'Samarinda', region: 'Kalimantan', tz: 'WITA', kab: 7, kota: 3, kec: 105, desa: 1038, house: 'Rumah Lamin', dance: 'Tari Gong', food: 'Ayam Cincane', landmark: 'Kepulauan Derawan & IKN Nusantara', summary: 'Lokasi pengembangan Ibu Kota Nusantara (IKN) serta rumah bagi keindahan laut Kepulauan Derawan.', language: "Kutai, Paser, Dayak Benuaq, Banjar", nature: "Pesut Mahakam dan anggrek hitam", hero: "Sultan Aji Muhammad Idris — pahlawan nasional, sultan Kutai Kartanegara", history: "Kerajaan Kutai Martapura abad ke-4 meninggalkan prasasti Yupa di Muara Kaman." },
+      { code: '65', name: 'Kalimantan Utara', capital: 'Tanjung Selor', region: 'Kalimantan', tz: 'WITA', kab: 4, kota: 1, kec: 55, desa: 482, house: 'Rumah Baloy', dance: 'Tari Jugit', food: 'Kepiting Soka', landmark: 'Taman Nasional Kayan Mentarang', summary: 'Provinsi termuda di Pulau Kalimantan yang berbatasan langsung dengan Malaysia dan kaya ekosistem mangrove.', language: "Tidung, Bulungan, Kenyah, Lundayeh", nature: "Hutan hujan Taman Nasional Kayan Mentarang", hero: "Sultan Amiril Mukminin — sultan pertama Kesultanan Bulungan", history: "Kesultanan Bulungan berdiri pada 1731; Kalimantan Utara dimekarkan dari Kalimantan Timur pada 2012." },
+      { code: '71', name: 'Sulawesi Utara', capital: 'Manado', region: 'Sulawesi', tz: 'WITA', kab: 11, kota: 4, kec: 171, desa: 1839, house: 'Rumah Walewangko', dance: 'Tari Maengket', food: 'Tinutuan (Bubur Manado)', landmark: 'Taman Laut Bunaken', summary: 'Terkenal dengan taman laut kelas dunia Bunaken, keramahan masyarakat Minahasa, dan kuliner rempah pedas.', language: "Melayu Manado, Tombulu, Mongondow, Sangir", nature: "Tarsius Tangkoko dan terumbu karang Bunaken", hero: "Sam Ratulangi — pahlawan nasional dan gubernur pertama Sulawesi", history: "Sulawesi Utara dibentuk sebagai provinsi berdasarkan Undang-Undang Nomor 13 Tahun 1964." },
+      { code: '72', name: 'Sulawesi Tengah', capital: 'Palu', region: 'Sulawesi', tz: 'WITA', kab: 12, kota: 1, kec: 177, desa: 2017, house: 'Rumah Tambi', dance: 'Tari Dero', food: 'Kaledo', landmark: 'Lembah Bada & Danau Poso', summary: 'Menyimpan peninggalan megalitikum misterius di Lembah Bada dan keanekaragaman satwa endemik di Lore Lindu.', language: "Kaili, Pamona, Mori, Banggai", nature: "Anoa dan babi rusa di Lore Lindu", hero: "Idrus bin Salim Al-Jufri — pendiri lembaga pendidikan Alkhairaat di Palu", history: "Sulawesi Tengah menjadi provinsi sendiri pada 1964 melalui Undang-Undang Nomor 13 Tahun 1964." },
+      { code: '73', name: 'Sulawesi Selatan', capital: 'Makassar', region: 'Sulawesi', tz: 'WITA', kab: 21, kota: 3, kec: 313, desa: 3059, house: 'Tongkonan & Rumah Bugis', dance: 'Tari Pakarena', food: 'Coto Makassar', landmark: 'Benteng Rotterdam & Tana Toraja', summary: 'Pusat maritim tradisional pembuat kapal Phinisi dan rumah bagi warisan budaya unik Tana Toraja.', language: "Bugis, Makassar, Toraja, Tae'", nature: "Julang Sulawesi dan karst Maros-Pangkep", hero: "Sultan Hasanuddin — pahlawan nasional, raja Kerajaan Gowa", history: "Sultan Hasanuddin menandatangani Perjanjian Bongaya dengan VOC pada 1667." },
+      { code: '74', name: 'Sulawesi Tenggara', capital: 'Kendari', region: 'Sulawesi', tz: 'WITA', kab: 15, kota: 2, kec: 221, desa: 2285, house: 'Rumah Banua Tada', dance: 'Tari Lulo', food: 'Sinonggi', landmark: 'Taman Nasional Wakatobi', summary: 'Dikenal dengan kekayaan terumbu karang di Wakatobi dan Benteng Keraton Buton yang bersejarah.', language: "Tolaki, Muna, Wolio, Cia-Cia", nature: "Terumbu karang Taman Nasional Wakatobi dan anoa", hero: "Sultan Murhum — sultan pertama Kesultanan Buton", history: "Kesultanan Buton berpusat di Wolio; Sulawesi Tenggara menjadi provinsi pada 1964." },
+      { code: '75', name: 'Gorontalo', capital: 'Gorontalo', region: 'Sulawesi', tz: 'WITA', kab: 5, kota: 1, kec: 77, desa: 729, house: 'Rumah Dulohupa', dance: 'Tari Saronde', food: 'Binte Biluhuta', landmark: 'Benteng Otanaha', summary: 'Dijuluki Serambi Madinah di Sulawesi dengan perpaduan erat antara adat istiadat dan nilai religius.', language: "Gorontalo, Suwawa, Atinggola", nature: "Hiu paus Botubarani dan burung maleo", hero: "Nani Wartabone — pahlawan nasional pemimpin Hari Patriotik Gorontalo", history: "Nani Wartabone memproklamasikan kemerdekaan Gorontalo pada 23 Januari 1942." },
+      { code: '76', name: 'Sulawesi Barat', capital: 'Mamuju', region: 'Sulawesi', tz: 'WITA', kab: 6, kota: 0, kec: 69, desa: 648, house: 'Rumah Boyang', dance: 'Tari Pattuddu', food: 'Jepa', landmark: 'Pulau Karampuang', summary: 'Tanah Mandar yang terkenal dengan tradisi pelaut perahu Sandeq dan kerajinan tenun sutera Mandar.', language: "Mandar, Mamasa, Kalumpang, Mamuju", nature: "Mandar dengkur dan Taman Nasional Gandang Dewata", hero: "Andi Depu — pahlawan nasional, pejuang perempuan Mandar", history: "Tujuh kerajaan pesisir Mandar bersekutu dalam Pitu Baqbana Binanga." },
+      { code: '81', name: 'Maluku', capital: 'Ambon', region: 'Maluku', tz: 'WIT', kab: 9, kota: 2, kec: 119, desa: 1235, house: 'Rumah Baileo', dance: 'Tari Cakalele', food: 'Papeda & Ikan Kuah Kuning', landmark: 'Pantai Ora & Kepulauan Banda', summary: 'Bersejarah sebagai Kepulauan Rempah yang dulu menjadi magnet perdagangan dunia sejak abad ke-16.', language: "Melayu Ambon, Kei, Yamdena, Buru", nature: "Pala Banda dan kakatua Seram di Manusela", hero: "Kapitan Pattimura — pahlawan nasional, pemimpin perlawanan Saparua 1817", history: "Kepulauan rempah yang diperebutkan Eropa; Pattimura memimpin perlawanan melawan Belanda di Saparua pada 1817." },
+      { code: '82', name: 'Maluku Utara', capital: 'Sofifi', region: 'Maluku', tz: 'WIT', kab: 8, kota: 2, kec: 118, desa: 1185, house: 'Rumah Sasadu', dance: 'Tari Soya-Soya', food: 'Gohu Ikan', landmark: 'Pulau Ternate & Tidore', summary: 'Pusat kesultanan cengkih dan pala legendaris dengan latar gunung api kembar Ternate dan Tidore.', language: "Ternate, Tidore, Galela, Tobelo", nature: "Burung bidadari Halmahera dan cengkeh Ternate", hero: "Sultan Nuku — pahlawan nasional, Sultan Tidore melawan VOC", history: "Empat kesultanan Moloku Kie Raha—Ternate, Tidore, Bacan, Jailolo—menguasai perdagangan cengkeh sebelum kolonialisme Eropa." },
+      { code: '91', name: 'Papua', capital: 'Jayapura', region: 'Papua', tz: 'WIT', kab: 8, kota: 1, kec: 105, desa: 999, house: 'Rumah Kariwari', dance: 'Tari Yospan', food: 'Papeda', landmark: 'Danau Sentani & Jembatan Youtefa', summary: 'Terletak di pesisir utara Tanah Papua dengan pusat kota modern Jayapura dan tradisi Danau Sentani.', language: "Biak, Sentani, Tobati, Waropen", nature: "Danau Sentani dan Pegunungan Cycloop Jayapura", hero: "Frans Kaisiepo — pahlawan nasional asal Biak, pengusul nama Irian", history: "Wilayah ini beralih dari Belanda melalui UNTEA kepada Indonesia pada 1963 setelah Perjanjian New York." },
+      { code: '92', name: 'Papua Barat', capital: 'Manokwari', region: 'Papua', tz: 'WIT', kab: 7, kota: 0, kec: 91, desa: 824, house: 'Rumah Mod Aki Aksa', dance: 'Tari Suanggi', food: 'Ikan Bakar Manokwari', landmark: 'Taman Nasional Teluk Cenderawasih', summary: 'Kaya dengan konservasi laut hiu paus di Teluk Cenderawasih dan tradisi masyarakat Pegunungan Arfak.', language: "Hatam, Meyah, Sougb, Wamesa", nature: "Cenderawasih Arfak di Pegunungan Arfak", hero: "Machmud Singgirei Rumagesan — pahlawan nasional, Raja Sekar Fakfak", history: "Pesisir Onin berhubungan dengan Tidore; misionaris Ottow dan Geissler mendarat di Mansinam pada 1855." },
+      { code: '93', name: 'Papua Selatan', capital: 'Merauke', region: 'Papua', tz: 'WIT', kab: 4, kota: 0, kec: 82, desa: 690, house: 'Rumah Jew (Asmat)', dance: 'Tari Tobe', food: 'Sagu Sep', landmark: 'Taman Nasional Wasur', summary: 'Ujung timur Indonesia (Merauke) yang terkenal dengan sabana luas dan seni ukir kayu suku Asmat.', language: "Asmat, Marind, Muyu, Korowai", nature: "Taman Nasional Wasur, walabi dan musamus", hero: "John Gluba Gebze — tokoh Marind-Anim, penggagas pemekaran Papua Selatan", history: "Wilayah adat Anim Ha; Papua Selatan resmi dibentuk dari Provinsi Papua pada 25 Juli 2022." },
+      { code: '94', name: 'Papua Tengah', capital: 'Nabire', region: 'Papua', tz: 'WIT', kab: 8, kota: 0, kec: 131, desa: 1208, house: 'Rumah Honai / Karapao', dance: 'Tari Seka', food: 'Udang Selingkuh / Sagu', landmark: 'Puncak Jaya (Carstensz)', summary: 'Rumah bagi puncak gunung tertinggi di Indonesia, Puncak Jaya, yang berselimut gletser tropis langka.', language: "Mee, Moni, Kamoro, Wolani", nature: "Puncak Jaya bersalju dan Danau Paniai", hero: "Thom Beanal — tokoh adat Amungme Mimika, pendiri LEMASA", history: "Wilayah adat Mee Pago dan Saireri; Papua Tengah resmi dibentuk dari Provinsi Papua pada 2022." },
+      { code: '95', name: 'Papua Pegunungan', capital: 'Jayawijaya', region: 'Papua', tz: 'WIT', kab: 8, kota: 0, kec: 252, desa: 2627, house: 'Rumah Honai', dance: 'Tari Perang', food: 'Bakar Batu', landmark: 'Lembah Baliem', summary: 'Satu-satunya provinsi tanpa garis pantai di Indonesia dengan tradisi Festival Lembah Baliem yang ikonik.', language: "Dani, Lani, Yali, Nduga", nature: "Lembah Baliem di Pegunungan Jayawijaya", hero: "Wim Motok Mabel — panglima Dani Lembah Baliem yang dihormati di Jiwika", history: "Lembah Baliem lama dihuni masyarakat adat; Papua Pegunungan resmi dibentuk dari Provinsi Papua pada 2022." },
+      { code: '96', name: 'Papua Barat Daya', capital: 'Sorong', region: 'Papua', tz: 'WIT', kab: 5, kota: 1, kec: 132, desa: 1013, house: 'Rumah Kaki Seribu / Emawa', dance: 'Tari Aluyen', food: 'Ikan Kuah Kuning', landmark: 'Kepulauan Raja Ampat', summary: 'Provinsi ke-38 Indonesia yang menjadi gerbang menuju surga keanekaragaman hayati laut Raja Ampat.', language: "Moi, Tehit, Ma'ya, Abun", nature: "Terumbu karang Kepulauan Raja Ampat", hero: "Balthasar Kambuaya — akademisi asal Ayamaru, Menteri Lingkungan Hidup 2011–2014", history: "Raja Ampat dipengaruhi Kesultanan Tidore; Papua Barat Daya menjadi provinsi ke-38 pada Desember 2022." }
+    ];
+
+    const QUESTS = [
+      { id: 'q1', text: 'Temukan provinsi dengan Candi Borobudur!', target: '33', hint: 'Terletak di tengah Pulau Jawa, ibu kotanya Semarang.' },
+      { id: 'q2', text: 'Cari habitat asli komodo di Nusantara!', target: '53', hint: 'Provinsi di gugusan Bali & Nusa Tenggara, beribu kota Kupang.' },
+      { id: 'q3', text: 'Kunjungi provinsi ke-38, gerbang Raja Ampat!', target: '96', hint: 'Berada di ujung barat laut Tanah Papua, ibu kotanya Sorong.' },
+      { id: 'q4', text: 'Temukan Negeri Seribu Sungai & Tugu Khatulistiwa!', target: '61', hint: 'Ada di Pulau Kalimantan bagian barat, zona waktu WIB.' },
+      { id: 'q5', text: 'Cari tanah asal kuliner Rendang & Rumah Gadang!', target: '13', hint: 'Terletak di pesisir barat Pulau Sumatra, ibu kotanya Padang.' },
+      { id: 'q6', text: 'Kunjungi Kepulauan Rempah legendaris!', target: '81', hint: 'Wilayah kepulauan di zona waktu WIT, ibu kotanya Ambon.' }
+    ];
+
+    const RANKS = [
+      'Pelayar Pemula',
+      'Penjelajah Pulau',
+      'Kartografer Muda',
+      'Nakhoda Nusantara',
+      'Master Atlas'
+    ];
+
+    const provinceByCode = new Map(PROVINCES.map(p => [p.code, p]));
+    const NATIONAL_TOTALS = {
+      prov: PROVINCES.length,
+      kab: PROVINCES.reduce((s, p) => s + p.kab, 0),
+      kota: PROVINCES.reduce((s, p) => s + p.kota, 0),
+      kec: PROVINCES.reduce((s, p) => s + p.kec, 0),
+      desa: PROVINCES.reduce((s, p) => s + p.desa, 0),
+    };
+    const NATIONAL_AVG = {
+      kabkota: (NATIONAL_TOTALS.kab + NATIONAL_TOTALS.kota) / PROVINCES.length,
+      kec: NATIONAL_TOTALS.kec / PROVINCES.length,
+      desa: NATIONAL_TOTALS.desa / PROVINCES.length,
+    };
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE
+    // =========================================================================
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    const state = {
+      view: 'map',
+      mapMode: 'region',
+      regionFilter: 'ALL',
+      selectedCode: null,
+      drawerTab: 'ringkasan',
+      saved: safeGet('nusantara_atlas_saved', []),
+      recent: safeGet('nusantara_quest_recent', []),
+      cultureCat: 'house',
+      factIdx: -1,
+      discovered: safeGet('nusantara_quest_discovered', []),
+      xp: safeGet('nusantara_quest_xp', 0),
+      questIdx: safeGet('nusantara_quest_idx', 0),
+      crt: false,
+      theme: safeGet('nusantara_quest_theme', 'rpg'),
+      geoFeatures: null,
+      chartsInitialized: false,
+      charts: {}
+    };
+
+    function getLevel(xp) {
+      return Math.max(1, Math.min(10, Math.floor(xp / 400) + 1));
+    }
+    function getRank(lvl) {
+      if (lvl <= 2) return RANKS[0];
+      if (lvl <= 4) return RANKS[1];
+      if (lvl <= 6) return RANKS[2];
+      if (lvl <= 8) return RANKS[3];
+      return RANKS[4];
+    }
+
+    function applyTheme(themeId, notify = false) {
+      const t = THEMES.find(x => x.id === themeId) || THEMES[0];
+      state.theme = t.id;
+      document.body.setAttribute('data-theme', t.id);
+      REGION_COLORS = { ...t.regionColors };
+      TZ_COLORS = { ...t.tzColors };
+      safeSet('nusantara_quest_theme', t.id);
+
+      renderThemeOptions();
+      updateMapStyles();
+      if (state.view === 'index') renderIndex();
+      if (state.view === 'explore') renderExplore();
+      if (state.view === 'saved') renderSaved();
+      if (state.chartsInitialized) {
+        Object.values(state.charts).forEach(c => c && c.destroy());
+        state.charts = {};
+        state.chartsInitialized = false;
+        if (state.view === 'stats') renderCharts();
+      }
+      if (notify) {
+        SFX.coin();
+        showToast(`Tema aktif: ${t.name}`);
+      }
+    }
+
+    function renderThemeOptions() {
+      const list = document.getElementById('themeOptionList');
+      if (!list) return;
+      list.innerHTML = THEMES.map(t => {
+        const active = t.id === state.theme;
+        return `
+          <button data-set-theme="${t.id}" class="w-full text-left p-2.5 border-2 transition flex items-center justify-between gap-2 ${active ? 'border-[#f5b82e] ring-2 ring-[#f5b82e]/50 bg-[#fff3cc]' : 'border-[#1d1916]/30 hover:border-[#1d1916] bg-white/60'}">
+            <div class="min-w-0">
+              <div class="font-ui text-[11px] font-bold text-[#1d1916] flex items-center gap-1.5">
+                ${t.name} ${active ? '<span class="px-1 bg-[#1d1916] text-[#f5b82e] text-[8px]">AKTIF</span>' : ''}
+              </div>
+              <div class="text-[14px] text-[#5c5340] leading-tight mt-0.5">${t.desc}</div>
+            </div>
+            <div class="flex -space-x-1 shrink-0">
+              ${t.swatches.map(c => `<span class="w-4 h-4 border border-[#1d1916]" style="background:${c}"></span>`).join('')}
+            </div>
+          </button>
+        `;
+      }).join('');
+      list.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.setTheme, true);
+          document.getElementById('themeDropdown').classList.add('hidden');
+        });
+      });
+    }
+
+    function updatePlayerHUD() {
+      const lvl = getLevel(state.xp);
+      const xpInLevel = state.xp % 400;
+      const pct = Math.max(4, Math.min(100, (xpInLevel / 400) * 100));
+      const disc = state.discovered.length;
+      const rank = getRank(lvl);
+
+      document.getElementById('hudLevel').textContent = `LV.${lvl}`;
+      document.getElementById('hudDiscovered').textContent = `${disc}/38`;
+      document.getElementById('hudXpBar').style.width = `${pct}%`;
+
+      document.getElementById('hudLevelMobile').textContent = `LV.${lvl}`;
+      document.getElementById('hudRankMobile').textContent = rank;
+      document.getElementById('hudDiscoveredMobile').textContent = `${disc}/38 Peta`;
+    }
+
+    function updateQuestUI() {
+      const qEl = document.getElementById('questText');
+      if (state.questIdx >= QUESTS.length) {
+        qEl.textContent = 'SEMUA MISI SELESAI! Jelajahi sisa provinsi!';
+        document.getElementById('questHintBtn').classList.add('hidden');
+      } else {
+        qEl.textContent = QUESTS[state.questIdx].text;
+        document.getElementById('questHintBtn').classList.remove('hidden');
+      }
+    }
+
+    function discoverProvince(code) {
+      const prov = provinceByCode.get(code);
+      if (!prov) return;
+      const oldLvl = getLevel(state.xp);
+
+      let gained = false;
+      if (!state.discovered.includes(code)) {
+        state.discovered.push(code);
+        state.xp += 100;
+        gained = true;
+        safeSet('nusantara_quest_discovered', state.discovered);
+      }
+
+      // Check active quest
+      let questDone = false;
+      if (state.questIdx < QUESTS.length && QUESTS[state.questIdx].target === code) {
+        state.xp += 250;
+        state.questIdx += 1;
+        questDone = true;
+        safeSet('nusantara_quest_idx', state.questIdx);
+        updateQuestUI();
+      }
+
+      if (gained || questDone) {
+        safeSet('nusantara_quest_xp', state.xp);
+        updatePlayerHUD();
+        const newLvl = getLevel(state.xp);
+        if (questDone) {
+          SFX.questClear();
+          showToast(`MISI SELESAI! +250 XP (${prov.name})`);
+        } else if (newLvl > oldLvl) {
+          SFX.levelUp();
+          showToast(`LEVEL UP! Sekarang LV.${newLvl} — ${getRank(newLvl)}`);
+        } else {
+          SFX.coin();
+          showToast(`BARU TERJELAJAH: ${prov.name} (+100 XP)`);
+        }
+      } else {
+        SFX.select();
+      }
+    }
+
+    function persistSaved() {
+      safeSet('nusantara_atlas_saved', state.saved);
+      updateSavedBadges();
+    }
+
+    function updateSavedBadges() {
+      const n = state.saved.length;
+      [document.getElementById('savedCountBadge'), document.getElementById('savedCountBadgeMobile')].forEach(el => {
+        if (!el) return;
+        if (n > 0) {
+          el.textContent = n;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+
+    // =========================================================================
+    // 3B. RIWAYAT, TAUTAN LANGSUNG & RESET (v1.1 website)
+    // =========================================================================
+    function addRecent(code) {
+      state.recent = [code, ...state.recent.filter(c => c !== code)].slice(0, 8);
+      safeSet('nusantara_quest_recent', state.recent);
+    }
+
+    function syncUrl(view, code) {
+      try {
+        const params = new URLSearchParams();
+        if (view && view !== 'map') params.set('view', view);
+        if (code) params.set('prov', code);
+        const qs = params.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      } catch (e) { /* file:// di sebagian browser menolak replaceState */ }
+    }
+
+    async function copyProvinceLink(code) {
+      const prov = provinceByCode.get(code);
+      const url = location.href.split('?')[0].split('#')[0] + '?prov=' + code;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast(`Tautan ${prov ? prov.name : 'provinsi'} tersalin!`);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Tautan provinsi tersalin!'); }
+        catch (err) { showToast(url); }
+        ta.remove();
+      }
+    }
+
+    function resetProgress() {
+      if (!window.confirm('Reset progres penjelajahan? XP, level, misi, provinsi terjelajah, dan riwayat akan dihapus. Marka buku dan tema tetap disimpan.')) return;
+      state.discovered = [];
+      state.xp = 0;
+      state.questIdx = 0;
+      state.recent = [];
+      safeSet('nusantara_quest_discovered', state.discovered);
+      safeSet('nusantara_quest_xp', state.xp);
+      safeSet('nusantara_quest_idx', state.questIdx);
+      safeSet('nusantara_quest_recent', state.recent);
+      updatePlayerHUD();
+      updateQuestUI();
+      updateMapStyles();
+      if (state.view === 'index') renderIndex();
+      if (state.view === 'saved') renderSaved();
+      if (state.selectedCode) {
+        document.getElementById('drDiscBadge').classList.add('hidden');
+      }
+      SFX.questClear();
+      showToast('Progres direset. Selamat menjelajah dari awal!');
+      lucide.createIcons();
+    }
+
+    function formatNum(num) {
+      return Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 4. LIVE CLOCKS & TOTALS
+    // =========================================================================
+    function updateClocks() {
+      const now = new Date();
+      const fmt = (tz) => new Intl.DateTimeFormat('id-ID', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(now).replace('.', ':');
+      const wib = document.getElementById('clockWIB');
+      const wita = document.getElementById('clockWITA');
+      const wit = document.getElementById('clockWIT');
+      if (wib) wib.textContent = fmt('Asia/Jakarta');
+      if (wita) wita.textContent = fmt('Asia/Makassar');
+      if (wit) wit.textContent = fmt('Asia/Jayapura');
+    }
+    updateClocks();
+    setInterval(updateClocks, 15000);
+
+    function populateTotals() {
+      document.getElementById('kpiProv').textContent = formatNum(NATIONAL_TOTALS.prov);
+      document.getElementById('kpiKabKota').textContent = formatNum(NATIONAL_TOTALS.kab + NATIONAL_TOTALS.kota);
+      document.getElementById('kpiKec').textContent = formatNum(NATIONAL_TOTALS.kec);
+      document.getElementById('kpiDesa').textContent = formatNum(NATIONAL_TOTALS.desa);
+      document.getElementById('stripSummary').textContent =
+        `${NATIONAL_TOTALS.prov} Provinsi • ${formatNum(NATIONAL_TOTALS.kab)} Kabupaten & ${formatNum(NATIONAL_TOTALS.kota)} Kota • ${formatNum(NATIONAL_TOTALS.kec)} Kecamatan • ${formatNum(NATIONAL_TOTALS.desa)} Desa/Kelurahan`;
+
+      document.getElementById('statProv').textContent = formatNum(NATIONAL_TOTALS.prov);
+      document.getElementById('statKab').textContent = formatNum(NATIONAL_TOTALS.kab);
+      document.getElementById('statKota').textContent = formatNum(NATIONAL_TOTALS.kota);
+      document.getElementById('statKec').textContent = formatNum(NATIONAL_TOTALS.kec);
+      document.getElementById('statDesa').textContent = formatNum(NATIONAL_TOTALS.desa);
+    }
+
+    // =========================================================================
+    // 5. VIEW SWITCHING
+    // =========================================================================
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.view === viewName;
+        btn.className = active
+          ? 'nav-tab px-btn px-btn-gold px-3 py-1.5 text-[11px] font-ui flex items-center gap-1.5 whitespace-nowrap'
+          : 'nav-tab px-btn px-btn-dark px-3 py-1.5 text-[11px] font-ui flex items-center gap-1.5 whitespace-nowrap';
+      });
+
+      document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+        const active = btn.dataset.view === viewName;
+        btn.className = active
+          ? 'nav-tab-mobile px-btn px-btn-gold py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center'
+          : 'nav-tab-mobile px-btn px-btn-cream py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center';
+      });
+
+      document.getElementById('mobileNav').classList.add('hidden');
+
+      if (viewName === 'index') renderIndex();
+      if (viewName === 'explore') renderExplore();
+      syncUrl(viewName, state.selectedCode);
+      if (viewName === 'saved') renderSaved();
+      if (viewName === 'stats') renderCharts();
+      if (viewName === 'map' && state.geoFeatures) {
+        setTimeout(() => resizeAndRefitMap(), 60);
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. D3 + TOPOJSON INTERACTIVE RETRO MAP
+    // =========================================================================
+    const TOPO_URLS = [
+      'https://cdn.jsdelivr.net/gh/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces@main/TopoJSON/indonesia-38-provinces.topo.json',
+      'https://raw.githubusercontent.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces/main/TopoJSON/indonesia-38-provinces.topo.json'
+    ];
+
+    let mapSvg, mapG, mapZoom, mapProjection, mapPath, mapWidth, mapHeight;
+    let mapPathsSel;
+
+    function normalizeName(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/daerah khusus ibukota|d\.k\.i\./g, 'dki')
+        .replace(/daerah istimewa|d\.i\./g, 'di')
+        .replace(/kep\./g, 'kepulauan')
+        .replace(/sumatera/g, 'sumatra')
+        .replace(/nanggroe aceh darussalam/g, 'aceh')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function resolveProvince(feature) {
+      const props = feature.properties || {};
+      const rawCode = String(props.KODE_PROV ?? props.kode_prov ?? props.id ?? '').trim().padStart(2, '0');
+      if (provinceByCode.has(rawCode)) return provinceByCode.get(rawCode);
+      const rawName = normalizeName(props.PROVINSI || props.provinsi || props.NAME_1 || props.name || '');
+      return PROVINCES.find(p => normalizeName(p.name) === rawName) || null;
+    }
+
+    function getChoroplethColor(prov) {
+      if (!prov) return '#94a3b8';
+      if (state.mapMode === 'region') {
+        return REGION_COLORS[prov.region] || '#2ecc71';
+      }
+      if (state.mapMode === 'timezone') {
+        return TZ_COLORS[prov.tz] || '#38bdf8';
+      }
+      if (state.mapMode === 'kabkota') {
+        const total = prov.kab + prov.kota;
+        const scale = d3.scaleSequential(d3.interpolateYlGnBu).domain([3, 40]);
+        return scale(total);
+      }
+      if (state.mapMode === 'desa') {
+        const scale = d3.scaleSequential(d3.interpolateYlOrRd).domain([250, 8800]);
+        return scale(prov.desa);
+      }
+      return '#2ecc71';
+    }
+
+    function renderLegend() {
+      const el = document.getElementById('mapLegend');
+      if (state.mapMode === 'region') {
+        el.innerHTML = Object.entries(REGION_COLORS).map(([r, c]) =>
+          `<span class="inline-flex items-center gap-1.5 text-ink">
+            <span class="w-3 h-3 border-2 border-ink shrink-0" style="background:${c}"></span>${r === 'Bali & Nusa Tenggara' ? 'BALI/NT' : r.toUpperCase()}
+          </span>`
+        ).join('');
+      } else if (state.mapMode === 'timezone') {
+        el.innerHTML = [
+          ['WIB (+7)', TZ_COLORS.WIB],
+          ['WITA (+8)', TZ_COLORS.WITA],
+          ['WIT (+9)', TZ_COLORS.WIT]
+        ].map(([label, c]) =>
+          `<span class="inline-flex items-center gap-1.5 text-ink">
+            <span class="w-3 h-3 border-2 border-ink shrink-0" style="background:${c}"></span>${label}
+          </span>`
+        ).join('');
+      } else if (state.mapMode === 'kabkota') {
+        el.innerHTML = `
+          <span class="text-ink">KAB/KOTA:</span>
+          <span>4</span>
+          <span class="w-24 h-3 border-2 border-ink inline-block" style="background: linear-gradient(90deg, #ffffcc, #7fcdbb, #2c7fb8, #253494)"></span>
+          <span>38</span>
+        `;
+      } else {
+        el.innerHTML = `
+          <span class="text-ink">DESA:</span>
+          <span>267</span>
+          <span class="w-24 h-3 border-2 border-ink inline-block" style="background: linear-gradient(90deg, #ffffcc, #feb24c, #f03b20, #bd0026)"></span>
+          <span>8.563</span>
+        `;
+      }
+    }
+
+    function updateRegionChips() {
+      document.querySelectorAll('.region-chip').forEach(btn => {
+        const active = btn.dataset.region === state.regionFilter;
+        btn.className = active
+          ? 'region-chip px-btn px-btn-gold shrink-0 px-2.5 py-1 text-[10px] font-ui'
+          : 'region-chip px-btn px-btn-cream shrink-0 px-2.5 py-1 text-[10px] font-ui';
+      });
+    }
+
+    function updateMapStyles() {
+      if (!mapPathsSel) return;
+      mapPathsSel
+        .attr('fill', d => getChoroplethColor(d._prov))
+        .classed('is-selected', d => d._prov && d._prov.code === state.selectedCode)
+        .classed('is-discovered', d => d._prov && state.discovered.includes(d._prov.code))
+        .classed('is-dimmed', d => state.regionFilter !== 'ALL' && d._prov && d._prov.region !== state.regionFilter);
+      renderLegend();
+      updateRegionChips();
+    }
+
+    function buildMap(features) {
+      const container = document.getElementById('mapContainer');
+      mapWidth = container.clientWidth || 960;
+      mapHeight = container.clientHeight || 560;
+
+      mapSvg = d3.select('#indonesiaMap')
+        .attr('viewBox', `0 0 ${mapWidth} ${mapHeight}`);
+      mapSvg.selectAll('*').remove();
+
+      const fc = { type: 'FeatureCollection', features };
+      const padX = Math.max(24, mapWidth * 0.04);
+      const padY = Math.max(64, mapHeight * 0.14);
+      mapProjection = d3.geoMercator().fitExtent(
+        [[padX, padY], [mapWidth - padX, mapHeight - padY]],
+        fc
+      );
+      mapPath = d3.geoPath().projection(mapProjection);
+
+      mapG = mapSvg.append('g');
+
+      // Graticule grid
+      const graticule = d3.geoGraticule().step([10, 5]).extent([[90, -15], [145, 10]]);
+      mapG.append('path')
+        .datum(graticule)
+        .attr('class', 'graticule-line')
+        .attr('d', mapPath);
+
+      // Provinces
+      mapPathsSel = mapG.append('g')
+        .selectAll('path')
+        .data(features)
+        .join('path')
+        .attr('class', 'province-path')
+        .attr('d', mapPath)
+        .attr('fill', d => getChoroplethColor(d._prov))
+        .attr('stroke', '#1d1916')
+        .attr('stroke-width', 1.1)
+        .on('mouseenter', (event, d) => {
+          SFX.hover();
+          showTooltip(event, d._prov);
+        })
+        .on('mousemove', (event) => moveTooltip(event))
+        .on('mouseleave', hideTooltip)
+        .on('click', (event, d) => {
+          event.stopPropagation();
+          if (d._prov) {
+            selectProvince(d._prov.code, { openDrawer: true, zoomTo: true });
+          }
+        });
+
+      mapSvg.on('click', () => {
+        if (state.selectedCode) closeDrawer();
+      });
+
+      mapZoom = d3.zoom()
+        .scaleExtent([1, 10])
+        .on('zoom', (event) => {
+          mapG.attr('transform', event.transform);
+        });
+
+      mapSvg.call(mapZoom);
+      updateMapStyles();
+    }
+
+    function resizeAndRefitMap() {
+      if (!state.geoFeatures || state.view !== 'map') return;
+      buildMap(state.geoFeatures);
+    }
+
+    function zoomToFeature(code) {
+      if (!state.geoFeatures || !mapPath || !mapSvg || !mapZoom) return;
+      const feat = state.geoFeatures.find(f => f._prov && f._prov.code === code);
+      if (!feat) return;
+      const [[x0, y0], [x1, y1]] = mapPath.bounds(feat);
+      const dx = Math.max(20, x1 - x0);
+      const dy = Math.max(20, y1 - y0);
+      const x = (x0 + x1) / 2;
+      const y = (y0 + y1) / 2;
+      const scale = Math.max(1.5, Math.min(6, 0.52 / Math.max(dx / mapWidth, dy / mapHeight)));
+      const offsetX = window.innerWidth >= 1024 ? -140 : 0;
+      const translate = [mapWidth / 2 - scale * x + offsetX, mapHeight / 2 - scale * y];
+      mapSvg.transition().duration(600).call(
+        mapZoom.transform,
+        d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale)
+      );
+    }
+
+    function zoomToRegion(regionName) {
+      SFX.click();
+      state.regionFilter = regionName;
+      updateMapStyles();
+      if (!state.geoFeatures || !mapPath || !mapSvg || !mapZoom) return;
+      if (regionName === 'ALL') {
+        resetMapZoom();
+        return;
+      }
+      const feats = state.geoFeatures.filter(f => f._prov && f._prov.region === regionName);
+      if (!feats.length) return;
+      const fc = { type: 'FeatureCollection', features: feats };
+      const [[x0, y0], [x1, y1]] = mapPath.bounds(fc);
+      const dx = Math.max(30, x1 - x0);
+      const dy = Math.max(30, y1 - y0);
+      const x = (x0 + x1) / 2;
+      const y = (y0 + y1) / 2;
+      const scale = Math.max(1.2, Math.min(5, 0.68 / Math.max(dx / mapWidth, dy / mapHeight)));
+      const translate = [mapWidth / 2 - scale * x, mapHeight / 2 - scale * y];
+      mapSvg.transition().duration(600).call(
+        mapZoom.transform,
+        d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale)
+      );
+    }
+
+    function resetMapZoom() {
+      if (!mapSvg || !mapZoom) return;
+      mapSvg.transition().duration(450).call(mapZoom.transform, d3.zoomIdentity);
+    }
+
+    async function loadIndonesiaTopoJSON() {
+      document.getElementById('mapLoading').classList.remove('hidden');
+      document.getElementById('mapError').classList.add('hidden');
+      let lastErr = null;
+      for (const url of TOPO_URLS) {
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const topo = await resp.json();
+          const objKey = topo.objects['indonesia-38-prov-topo']
+            ? 'indonesia-38-prov-topo'
+            : Object.keys(topo.objects)[0];
+          const geo = topojson.feature(topo, topo.objects[objKey]);
+          geo.features.forEach(f => {
+            f._prov = resolveProvince(f);
+          });
+          state.geoFeatures = geo.features;
+          buildMap(state.geoFeatures);
+          document.getElementById('mapLoading').classList.add('hidden');
+          return;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      console.error('Gagal memuat TopoJSON:', lastErr);
+      document.getElementById('mapLoading').classList.add('hidden');
+      document.getElementById('mapError').classList.remove('hidden');
+    }
+
+    // Tooltip handlers
+    const tooltipEl = document.getElementById('mapTooltip');
+    function showTooltip(event, prov) {
+      if (!prov) return;
+      const isDisc = state.discovered.includes(prov.code);
+      document.getElementById('ttName').textContent = `${isDisc ? '★ ' : ''}${prov.name}`;
+      document.getElementById('ttCode').textContent = prov.code;
+      document.getElementById('ttCapital').textContent = `Ibu kota: ${prov.capital}`;
+      document.getElementById('ttRegion').textContent = prov.region.toUpperCase();
+      document.getElementById('ttTz').textContent = prov.tz;
+      document.getElementById('ttMetric').textContent =
+        `${prov.kab} Kab • ${prov.kota} Kota • ${formatNum(prov.desa)} Desa`;
+      tooltipEl.classList.remove('hidden');
+      moveTooltip(event);
+    }
+
+    function moveTooltip(event) {
+      const pad = 14;
+      const w = tooltipEl.offsetWidth || 220;
+      const h = tooltipEl.offsetHeight || 95;
+      let left = event.clientX + pad;
+      let top = event.clientY + pad;
+      if (left + w > window.innerWidth - 10) left = event.clientX - w - pad;
+      if (top + h > window.innerHeight - 10) top = event.clientY - h - pad;
+      tooltipEl.style.left = `${left}px`;
+      tooltipEl.style.top = `${top}px`;
+    }
+
+    function hideTooltip() {
+      tooltipEl.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. ENCYCLOPEDIA DETAIL DRAWER (RPG CODEX)
+    // =========================================================================
+    function selectProvince(code, opts = { openDrawer: true, zoomTo: false }) {
+      const prov = provinceByCode.get(code);
+      if (!prov) return;
+      state.selectedCode = code;
+      const hint = document.getElementById('mapHint');
+      if (hint) hint.classList.add('hidden');
+
+      discoverProvince(code);
+      addRecent(code);
+      syncUrl(state.view, code);
+      updateMapStyles();
+
+      if (opts.openDrawer) {
+        openDrawer(prov);
+      }
+      if (opts.zoomTo) {
+        if (state.view !== 'map') {
+          switchView('map');
+          setTimeout(() => zoomToFeature(code), 120);
+        } else {
+          zoomToFeature(code);
+        }
+      }
+    }
+
+    function openDrawer(prov) {
+      const drawer = document.getElementById('provinceDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const hero = document.getElementById('drawerHero');
+
+      hero.className = `relative p-5 text-white shrink-0 border-b-4 border-ink overflow-hidden ${REGION_BANNER_BG[prov.region] || 'bg-teal-700'}`;
+      document.getElementById('drCode').textContent = `NO.${prov.code}`;
+      document.getElementById('drRegion').textContent = prov.region.toUpperCase();
+      document.getElementById('drTz').textContent = prov.tz;
+      document.getElementById('drName').textContent = prov.name.toUpperCase();
+      document.getElementById('drCapital').textContent = prov.capital;
+      document.getElementById('drDiscBadge').classList.toggle('hidden', !state.discovered.includes(prov.code));
+
+      updateBookmarkIcon(prov.code);
+      renderDrawerTabs();
+      renderDrawerBody(prov);
+
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => backdrop.classList.remove('opacity-0'));
+      drawer.classList.remove('translate-x-full');
+      drawer.setAttribute('aria-hidden', 'false');
+      lucide.createIcons();
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById('provinceDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      drawer.classList.add('translate-x-full');
+      drawer.setAttribute('aria-hidden', 'true');
+      backdrop.classList.add('opacity-0');
+      setTimeout(() => backdrop.classList.add('hidden'), 200);
+      state.selectedCode = null;
+      syncUrl(state.view, null);
+      updateMapStyles();
+    }
+
+    function updateBookmarkIcon(code) {
+      const btn = document.getElementById('drBookmarkBtn');
+      const isSaved = state.saved.includes(code);
+      btn.className = isSaved ? 'px-btn px-btn-gold p-2' : 'px-btn px-btn-cream p-2';
+      btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-ink text-ink' : ''}"></i>`;
+      btn.title = isSaved ? 'Hapus dari tas' : 'Simpan ke tas';
+    }
+
+    function renderDrawerTabs() {
+      document.querySelectorAll('.drawer-tab').forEach(btn => {
+        const active = btn.dataset.dtab === state.drawerTab;
+        btn.className = active
+          ? 'drawer-tab flex-1 py-2 px-2 text-[10px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px] border-ink bg-parchment text-ink -mb-[4px] pb-[10px] font-bold'
+          : 'drawer-tab flex-1 py-2 px-2 text-[10px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px] border-ink bg-[#dfd0a8] text-[#594d39] hover:bg-[#ebdfb8]';
+      });
+    }
+
+    function renderDrawerBody(prov) {
+      const body = document.getElementById('drBody');
+      if (state.drawerTab === 'ringkasan') {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="px-inset p-3.5">
+              <div class="font-pixel text-[9px] text-[#7a4b00] mb-1.5">CATATAN EKSPEDISI</div>
+              <p class="text-[20px] leading-snug text-ink">${prov.summary}</p>
+            </div>
+
+            <div>
+              <div class="font-ui text-[11px] text-[#5c5340] mb-2">STATUS WILAYAH</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="px-box-sm p-3 bg-white">
+                  <div class="font-ui text-[10px] text-[#6d604a]">KABUPATEN</div>
+                  <div class="font-pixel text-lg text-ink mt-1 tabular-nums">${formatNum(prov.kab)}</div>
+                </div>
+                <div class="px-box-sm p-3 bg-white">
+                  <div class="font-ui text-[10px] text-[#6d604a]">KOTA</div>
+                  <div class="font-pixel text-lg text-ink mt-1 tabular-nums">${formatNum(prov.kota)}</div>
+                </div>
+                <div class="px-box-sm p-3 bg-white">
+                  <div class="font-ui text-[10px] text-[#6d604a]">KECAMATAN</div>
+                  <div class="font-pixel text-lg text-ink mt-1 tabular-nums">${formatNum(prov.kec)}</div>
+                </div>
+                <div class="px-box-sm p-3 bg-[#fff1c2]">
+                  <div class="font-ui text-[10px] text-[#7a4b00]">DESA / KEL.</div>
+                  <div class="font-pixel text-lg text-ink mt-1 tabular-nums">${formatNum(prov.desa)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-box-dark p-3.5 flex items-center gap-3">
+              <div class="w-9 h-9 bg-gold border-2 border-black flex items-center justify-center text-ink shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div class="leading-tight">
+                <div class="font-ui text-[11px] text-gold">ZONA WAKTU: ${prov.tz}</div>
+                <div class="text-[17px] text-[#cfeaf2]">${prov.tz === 'WIB' ? 'UTC+07:00 — Waktu Indonesia Barat' : prov.tz === 'WITA' ? 'UTC+08:00 — Waktu Indonesia Tengah' : 'UTC+09:00 — Waktu Indonesia Timur'}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.drawerTab === 'budaya') {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-[18px] text-[#5c5340]">Artefak budaya dan ikon penjelajahan di <strong>${prov.name}</strong>:</p>
+            <div class="px-box-sm p-3.5 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 bg-amber-300 border-2 border-ink flex items-center justify-center shrink-0">
+                <i data-lucide="home" class="w-5 h-5 text-ink"></i>
+              </div>
+              <div>
+                <div class="font-ui text-[10px] text-[#7a4b00]">RUMAH ADAT</div>
+                <div class="text-[21px] font-bold text-ink leading-tight">${prov.house}</div>
+              </div>
+            </div>
+            <div class="px-box-sm p-3.5 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 bg-purple-300 border-2 border-ink flex items-center justify-center shrink-0">
+                <i data-lucide="music" class="w-5 h-5 text-ink"></i>
+              </div>
+              <div>
+                <div class="font-ui text-[10px] text-[#5a2e85]">TARI TRADISIONAL</div>
+                <div class="text-[21px] font-bold text-ink leading-tight">${prov.dance}</div>
+              </div>
+            </div>
+            <div class="px-box-sm p-3.5 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 bg-rose-300 border-2 border-ink flex items-center justify-center shrink-0">
+                <i data-lucide="utensils" class="w-5 h-5 text-ink"></i>
+              </div>
+              <div>
+                <div class="font-ui text-[10px] text-[#8a2632]">KULINER KHAS</div>
+                <div class="text-[21px] font-bold text-ink leading-tight">${prov.food}</div>
+              </div>
+            </div>
+            <div class="px-box-sm p-3.5 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 bg-cyan-300 border-2 border-ink flex items-center justify-center shrink-0">
+                <i data-lucide="landmark" class="w-5 h-5 text-ink"></i>
+              </div>
+              <div>
+                <div class="font-ui text-[10px] text-[#116475]">IKON &amp; DESTINASI</div>
+                <div class="text-[21px] font-bold text-ink leading-tight">${prov.landmark}</div>
+              </div>
+            </div>
+            <div class="px-box-sm p-3.5 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 bg-teal-300 border-2 border-ink flex items-center justify-center shrink-0">
+                <i data-lucide="languages" class="w-5 h-5 text-ink"></i>
+              </div>
+              <div>
+                <div class="font-ui text-[10px] text-[#0f766e]">BAHASA DAERAH YANG DIKENAL</div>
+                <div class="text-[21px] font-bold text-ink leading-tight">${prov.language}</div>
+              </div>
+            </div>
+            <div class="px-box-sm p-3.5 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 bg-green-300 border-2 border-ink flex items-center justify-center shrink-0">
+                <i data-lucide="leaf" class="w-5 h-5 text-ink"></i>
+              </div>
+              <div>
+                <div class="font-ui text-[10px] text-[#166534]">ALAM KHAS</div>
+                <div class="text-[21px] font-bold text-ink leading-tight">${prov.nature}</div>
+              </div>
+            </div>
+            <div class="px-box-sm p-3.5 bg-white flex items-start gap-3">
+              <div class="w-10 h-10 bg-yellow-300 border-2 border-ink flex items-center justify-center shrink-0">
+                <i data-lucide="medal" class="w-5 h-5 text-ink"></i>
+              </div>
+              <div>
+                <div class="font-ui text-[10px] text-[#854d0e]">PAHLAWAN / TOKOH</div>
+                <div class="text-[21px] font-bold text-ink leading-tight">${prov.hero}</div>
+              </div>
+            </div>
+            <div class="px-box-sm p-3.5 bg-[#fff7e0] flex items-start gap-3">
+              <div class="w-10 h-10 bg-orange-300 border-2 border-ink flex items-center justify-center shrink-0">
+                <i data-lucide="scroll-text" class="w-5 h-5 text-ink"></i>
+              </div>
+              <div>
+                <div class="font-ui text-[10px] text-[#9a3412]">SEJARAH SINGKAT</div>
+                <div class="text-[19px] text-ink leading-tight">${prov.history}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const kk = prov.kab + prov.kota;
+        const pctKK = Math.min(100, (kk / 38) * 100);
+        const avgKK = Math.min(100, (NATIONAL_AVG.kabkota / 38) * 100);
+        const pctKec = Math.min(100, (prov.kec / 666) * 100);
+        const avgKec = Math.min(100, (NATIONAL_AVG.kec / 666) * 100);
+        const pctDesa = Math.min(100, (prov.desa / 8563) * 100);
+        const avgDesa = Math.min(100, (NATIONAL_AVG.desa / 8563) * 100);
+
+        const rankDesa = [...PROVINCES].sort((a, b) => b.desa - a.desa).findIndex(p => p.code === prov.code) + 1;
+        const rankKK = [...PROVINCES].sort((a, b) => (b.kab + b.kota) - (a.kab + a.kota)).findIndex(p => p.code === prov.code) + 1;
+
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="px-box-sm p-3 bg-white text-center">
+                <div class="font-ui text-[10px] text-[#6d604a]">RANK KAB/KOTA</div>
+                <div class="font-pixel text-base text-[#0f766e] mt-1">#${rankKK}<span class="text-[10px] text-[#6d604a]">/38</span></div>
+              </div>
+              <div class="px-box-sm p-3 bg-white text-center">
+                <div class="font-ui text-[10px] text-[#6d604a]">RANK DESA/KEL.</div>
+                <div class="font-pixel text-base text-[#2555a8] mt-1">#${rankDesa}<span class="text-[10px] text-[#6d604a]">/38</span></div>
+              </div>
+            </div>
+
+            <div class="px-inset p-4 space-y-4">
+              <div>
+                <div class="flex justify-between text-[17px] mb-1">
+                  <span class="font-ui text-[11px] font-bold">KAB &amp; KOTA</span>
+                  <span class="tabular-nums"><strong>${kk}</strong> / avg ${NATIONAL_AVG.kabkota.toFixed(1)}</span>
+                </div>
+                <div class="h-5 px-bar-track">
+                  <div class="px-bar-fill bg-emerald-400" style="width:${pctKK}%"></div>
+                  <div class="absolute top-0 bottom-0 w-1 bg-gold border-x border-ink" style="left:${avgKK}%" title="Rata-rata Nasional"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[17px] mb-1">
+                  <span class="font-ui text-[11px] font-bold">KECAMATAN</span>
+                  <span class="tabular-nums"><strong>${formatNum(prov.kec)}</strong> / avg ${formatNum(Math.round(NATIONAL_AVG.kec))}</span>
+                </div>
+                <div class="h-5 px-bar-track">
+                  <div class="px-bar-fill bg-sky-400" style="width:${pctKec}%"></div>
+                  <div class="absolute top-0 bottom-0 w-1 bg-gold border-x border-ink" style="left:${avgKec}%" title="Rata-rata Nasional"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[17px] mb-1">
+                  <span class="font-ui text-[11px] font-bold">DESA / KEL.</span>
+                  <span class="tabular-nums"><strong>${formatNum(prov.desa)}</strong> / avg ${formatNum(Math.round(NATIONAL_AVG.desa))}</span>
+                </div>
+                <div class="h-5 px-bar-track">
+                  <div class="px-bar-fill bg-rose-400" style="width:${pctDesa}%"></div>
+                  <div class="absolute top-0 bottom-0 w-1 bg-gold border-x border-ink" style="left:${avgDesa}%" title="Rata-rata Nasional"></div>
+                </div>
+              </div>
+              <p class="text-[15px] text-[#5c5340]">Penanda garis emas menunjukkan rata-rata nasional dari 38 provinsi.</p>
+            </div>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. SEARCH AUTOCOMPLETE (MAP)
+    // =========================================================================
+    const mapSearchInput = document.getElementById('mapSearchInput');
+    const mapSearchResults = document.getElementById('mapSearchResults');
+    const clearMapSearch = document.getElementById('clearMapSearch');
+
+    function handleMapSearch() {
+      const q = mapSearchInput.value.trim().toLowerCase();
+      clearMapSearch.classList.toggle('hidden', !q);
+      if (!q) {
+        mapSearchResults.classList.add('hidden');
+        return;
+      }
+      const matches = PROVINCES.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.capital.toLowerCase().includes(q) ||
+        p.region.toLowerCase().includes(q) ||
+        p.landmark.toLowerCase().includes(q) ||
+        p.food.toLowerCase().includes(q) ||
+        p.house.toLowerCase().includes(q) ||
+        p.dance.toLowerCase().includes(q) ||
+        p.summary.toLowerCase().includes(q) ||
+        p.language.toLowerCase().includes(q) ||
+        p.nature.toLowerCase().includes(q) ||
+        p.hero.toLowerCase().includes(q) ||
+        p.history.toLowerCase().includes(q) ||
+        p.tz.toLowerCase() === q ||
+        p.code.includes(q)
+      ).slice(0, 8);
+
+      if (!matches.length) {
+        mapSearchResults.innerHTML = `<div class="px-3.5 py-2.5 text-[18px] text-[#6d604a]">Tidak ditemukan untuk "${q}".</div>`;
+      } else {
+        mapSearchResults.innerHTML = matches.map(p => `
+          <button data-pick="${p.code}" class="w-full text-left px-3 py-2 hover:bg-[#fff0c2] flex items-center justify-between gap-2 border-b-2 border-[#e0d2ad] last:border-0 transition">
+            <div>
+              <div class="font-ui text-[12px] font-bold text-ink">${p.name}</div>
+              <div class="text-[16px] text-[#5c5340] leading-tight">${p.capital} • ${p.landmark}</div>
+            </div>
+            <span class="px-1.5 py-0.5 bg-gold border border-ink font-ui text-[9px] text-ink shrink-0">${p.tz}</span>
+          </button>
+        `).join('');
+        mapSearchResults.querySelectorAll('[data-pick]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.pick;
+            mapSearchResults.classList.add('hidden');
+            mapSearchInput.value = provinceByCode.get(code).name;
+            clearMapSearch.classList.remove('hidden');
+            selectProvince(code, { openDrawer: true, zoomTo: true });
+          });
+        });
+      }
+      mapSearchResults.classList.remove('hidden');
+    }
+
+    mapSearchInput.addEventListener('input', handleMapSearch);
+    mapSearchInput.addEventListener('focus', () => {
+      if (mapSearchInput.value.trim()) handleMapSearch();
+    });
+    clearMapSearch.addEventListener('click', () => {
+      SFX.click();
+      mapSearchInput.value = '';
+      clearMapSearch.classList.add('hidden');
+      mapSearchResults.classList.add('hidden');
+      mapSearchInput.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#mapSearchInput') && !e.target.closest('#mapSearchResults')) {
+        mapSearchResults.classList.add('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 9. INDEX & SAVED CARDS (TRADING CARD STYLE)
+    // =========================================================================
+    function renderProvinceCard(p) {
+      const isSaved = state.saved.includes(p.code);
+      const isDisc = state.discovered.includes(p.code);
+      const color = REGION_COLORS[p.region] || '#2ecc71';
+      return `
+        <article class="px-box flex flex-col overflow-hidden bg-parchment hover:-translate-y-0.5 transition-transform">
+          <div class="h-3 w-full border-b-2 border-ink" style="background:${color}"></div>
+          <div class="p-3.5 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 bg-ink text-gold font-ui text-[9px]">${p.code}</span>
+                <span class="px-1.5 py-0.5 border-2 border-ink font-ui text-[9px] text-ink bg-white">${p.region === 'Bali & Nusa Tenggara' ? 'BALI/NT' : p.region.toUpperCase()}</span>
+                ${isDisc ? '<span class="px-1.5 py-0.5 bg-emerald-300 border-2 border-ink font-ui text-[9px] text-ink">★</span>' : ''}
+              </div>
+              <button data-toggle-save="${p.code}" class="px-btn ${isSaved ? 'px-btn-gold' : 'px-btn-cream'} p-1" title="${isSaved ? 'Hapus dari tas' : 'Simpan ke tas'}">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-ink' : ''}"></i>
+              </button>
+            </div>
+            <h3 class="font-ui text-[13px] font-bold text-ink leading-snug">${p.name.toUpperCase()}</h3>
+            <p class="text-[17px] text-[#5c5340] flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i> ${p.capital} • ${p.tz}
+            </p>
+            <p class="text-[17px] leading-tight text-[#332c24] mt-2 line-clamp-2 flex-1">${p.summary}</p>
+            <div class="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t-2 border-dashed border-[#c4b48a] text-center">
+              <div>
+                <div class="font-ui text-[8px] text-[#6d604a]">KAB/KOTA</div>
+                <div class="font-pixel text-[11px] text-ink mt-0.5">${p.kab + p.kota}</div>
+              </div>
+              <div>
+                <div class="font-ui text-[8px] text-[#6d604a]">KEC.</div>
+                <div class="font-pixel text-[11px] text-ink mt-0.5">${formatNum(p.kec)}</div>
+              </div>
+              <div>
+                <div class="font-ui text-[8px] text-[#6d604a]">DESA</div>
+                <div class="font-pixel text-[11px] text-ink mt-0.5">${formatNum(p.desa)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 mt-3.5">
+              <button data-open-detail="${p.code}" class="px-btn px-btn-teal flex-1 py-1.5 px-2 text-[10px]">
+                BUKA KODEKS
+              </button>
+              <button data-jump-map="${p.code}" class="px-btn px-btn-gold py-1.5 px-2.5" title="Lihat di Peta">
+                <i data-lucide="map" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardActions(container) {
+      container.querySelectorAll('[data-open-detail]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectProvince(btn.dataset.openDetail, { openDrawer: true, zoomTo: false });
+        });
+      });
+      container.querySelectorAll('[data-jump-map]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectProvince(btn.dataset.jumpMap, { openDrawer: true, zoomTo: true });
+        });
+      });
+      container.querySelectorAll('[data-toggle-save]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleBookmark(btn.dataset.toggleSave);
+        });
+      });
+    }
+
+    function renderIndex() {
+      const q = document.getElementById('indexSearchInput').value.trim().toLowerCase();
+      const region = document.getElementById('indexRegionFilter').value;
+      const tz = document.getElementById('indexTzFilter').value;
+      const sort = document.getElementById('indexSortSelect').value;
+
+      let list = PROVINCES.filter(p => {
+        if (region !== 'ALL' && p.region !== region) return false;
+        if (tz !== 'ALL' && p.tz !== tz) return false;
+        if (q) {
+          const hay = `${p.name} ${p.capital} ${p.region} ${p.tz} ${p.house} ${p.dance} ${p.food} ${p.landmark} ${p.language} ${p.nature} ${p.hero} ${p.history} ${p.summary} ${p.code}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+      else if (sort === 'desa-desc') list.sort((a, b) => b.desa - a.desa);
+      else if (sort === 'kabkota-desc') list.sort((a, b) => (b.kab + b.kota) - (a.kab + a.kota));
+      else if (sort === 'kec-desc') list.sort((a, b) => b.kec - a.kec);
+      else list.sort((a, b) => Number(a.code) - Number(b.code));
+
+      document.getElementById('indexResultCount').textContent = `${list.length} / 38 PROVINSI`;
+      const grid = document.getElementById('indexGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full px-box p-10 text-center text-[20px]">Tidak ada provinsi yang cocok dengan pencarianmu!</div>`;
+      } else {
+        grid.innerHTML = list.map(renderProvinceCard).join('');
+        bindCardActions(grid);
+      }
+      lucide.createIcons();
+    }
+
+    function toggleBookmark(code) {
+      const prov = provinceByCode.get(code);
+      if (!prov) return;
+      SFX.coin();
+      const idx = state.saved.indexOf(code);
+      if (idx >= 0) {
+        state.saved.splice(idx, 1);
+        showToast(`${prov.name} dikeluarkan dari tas`);
+      } else {
+        state.saved.push(code);
+        showToast(`${prov.name} disimpan ke tas!`);
+      }
+      persistSaved();
+      if (state.selectedCode === code) updateBookmarkIcon(code);
+      if (state.view === 'index') renderIndex();
+      if (state.view === 'saved') renderSaved();
+      lucide.createIcons();
+    }
+
+    function renderSaved() {
+      const container = document.getElementById('savedContainer');
+      const clearBtn = document.getElementById('clearSavedBtn');
+      const items = state.saved.map(c => provinceByCode.get(c)).filter(Boolean);
+      const recentItems = state.recent.map(c => provinceByCode.get(c)).filter(Boolean);
+      clearBtn.classList.toggle('hidden', !items.length);
+
+      let html = '';
+      if (recentItems.length) {
+        html += `
+          <div class="px-box p-4 mb-5">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="history" class="w-4 h-4 text-[#9a5f00]"></i>
+              <h2 class="font-ui text-[12px] font-bold text-ink">TERAKHIR DILIHAT</h2>
+              <button id="clearRecentBtn" class="ml-auto font-ui text-[10px] text-[#8a2632] underline underline-offset-2">HAPUS RIWAYAT</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${recentItems.map(p => `
+                <button data-open-detail="${p.code}" class="px-btn px-btn-cream px-3 py-1.5 text-[11px] inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 border border-ink shrink-0" style="background:${REGION_COLORS[p.region] || '#2ecc71'}"></span>
+                  ${p.name} <span class="text-[#6d604a]">• ${p.capital}</span>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (!items.length) {
+        html += `
+          <div class="px-box p-10 text-center max-w-lg mx-auto">
+            <div class="w-12 h-12 bg-cream border-[3px] border-ink flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="bookmark" class="w-6 h-6 text-ink"></i>
+            </div>
+            <h2 class="font-pixel text-xs text-ink leading-relaxed">TAS MASIH KOSONG!</h2>
+            <p class="text-[19px] text-[#5c5340] mt-2">Klik tombol marka buku di panel provinsi untuk menyimpan favoritmu.</p>
+            <button data-goto="map" class="px-btn px-btn-gold mt-5 px-4 py-2 text-[11px]">
+              JELAJAHI PETA
+            </button>
+          </div>`;
+      } else {
+        html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">${items.map(renderProvinceCard).join('')}</div>`;
+      }
+      container.innerHTML = html;
+      bindCardActions(container);
+      const gotoBtn = container.querySelector('[data-goto="map"]');
+      if (gotoBtn) gotoBtn.addEventListener('click', () => { SFX.click(); switchView('map'); });
+      const clearRecentBtn = document.getElementById('clearRecentBtn');
+      if (clearRecentBtn) clearRecentBtn.addEventListener('click', () => {
+        SFX.click();
+        state.recent = [];
+        safeSet('nusantara_quest_recent', state.recent);
+        renderSaved();
+        showToast('Riwayat terakhir dilihat dihapus');
+      });
+      lucide.createIcons();
+    }
+
+
+    // =========================================================================
+    // 9B. JELAJAH ENSIKLOPEDIA (v1.1 website)
+    // =========================================================================
+    const FACTS = [
+      { text: 'Jawa Tengah memiliki desa/kelurahan terbanyak di Indonesia: 8.563 unit, sekaligus rumah bagi Candi Borobudur.', code: '33' },
+      { text: 'Jawa Timur adalah provinsi dengan kabupaten/kota terbanyak (38) dan kecamatan terbanyak (666).', code: '35' },
+      { text: 'Papua Pegunungan adalah satu-satunya provinsi di Indonesia yang tidak memiliki garis pantai.', code: '95' },
+      { text: 'Dari 38 provinsi, 18 berada di zona WIB, 12 di WITA, dan 8 di WIT — Indonesia membentang tiga zona waktu.', code: null },
+      { text: 'Kawasan Sumatra menampung provinsi terbanyak: 10 provinsi, dari Aceh sampai Kepulauan Riau.', code: '11' },
+      { text: 'Total wilayah Indonesia dalam dataset ini: 416 kabupaten, 98 kota, 7.285 kecamatan, dan 83.762 desa/kelurahan.', code: null },
+      { text: 'Kalimantan Barat dilintasi tepat oleh garis khatulistiwa di Kota Pontianak, dan dijuluki Negeri Seribu Sungai.', code: '61' },
+      { text: 'Kepulauan Riau sebagian besar wilayahnya berupa perairan dan menjadi persimpangan jalur pelayaran dunia.', code: '21' },
+      { text: 'Lima provinsi dalam dataset ini tercatat tanpa kota otonom: Sulawesi Barat, Papua Barat, Papua Selatan, Papua Tengah, dan Papua Pegunungan.', code: '76' },
+      { text: 'DKI Jakarta unik: hanya 1 kabupaten (Kepulauan Seribu) berbanding 5 kota administrasi.', code: '31' },
+      { text: 'Maluku pernah menjadi magnet perdagangan dunia sejak abad ke-16 sebagai Kepulauan Rempah penghasil cengkih dan pala.', code: '81' },
+      { text: 'Papua Barat Daya adalah provinsi ke-38 Indonesia dan gerbang menuju Kepulauan Raja Ampat.', code: '96' },
+      { text: 'Nusa Tenggara Timur adalah satu-satunya habitat alami komodo, kadal terbesar di dunia.', code: '53' },
+      { text: 'Sumatera Barat adalah pusat kebudayaan Minangkabau dengan sistem kekerabatan matrilineal dan kuliner rendang.', code: '13' },
+    ];
+
+    function provinceOfDay() {
+      const now = new Date();
+      const key = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate();
+      return PROVINCES[key % PROVINCES.length];
+    }
+
+    function renderDaily() {
+      const p = provinceOfDay();
+      const dateEl = document.getElementById('dailyDate');
+      if (dateEl) dateEl.textContent = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+      const color = REGION_COLORS[p.region] || '#2ecc71';
+      document.getElementById('dailyCard').innerHTML = `
+        <div class="border-[3px] border-ink overflow-hidden">
+          <div class="h-3 w-full border-b-2 border-ink" style="background:${color}"></div>
+          <div class="p-3.5 bg-white/60">
+            <div class="flex items-center gap-1.5 flex-wrap mb-1.5">
+              <span class="px-1.5 py-0.5 bg-ink text-gold font-ui text-[9px]">${p.code}</span>
+              <span class="px-1.5 py-0.5 border-2 border-ink font-ui text-[9px] bg-white">${p.region.toUpperCase()}</span>
+              <span class="px-1.5 py-0.5 bg-gold border-2 border-ink font-ui text-[9px]">${p.tz}</span>
+            </div>
+            <h3 class="font-pixel text-[13px] text-ink leading-relaxed">${p.name.toUpperCase()}</h3>
+            <p class="text-[17px] text-[#5c5340]">Ibu kota: <strong class="text-ink">${p.capital}</strong> • Ikon: ${p.landmark}</p>
+            <p class="text-[18px] leading-tight text-[#332c24] mt-2">${p.summary}</p>
+            <p class="text-[16px] text-[#5c5340] mt-2">Bahasa: ${p.language} • Tokoh: ${p.hero}</p>
+            <div class="flex flex-wrap gap-2 mt-3.5">
+              <button data-open-detail="${p.code}" class="px-btn px-btn-teal px-3.5 py-1.5 text-[10px]">BUKA KODEKS</button>
+              <button data-jump-map="${p.code}" class="px-btn px-btn-gold px-3.5 py-1.5 text-[10px] inline-flex items-center gap-1.5">
+                <i data-lucide="map" class="w-3.5 h-3.5"></i> LIHAT DI PETA
+              </button>
+            </div>
+          </div>
+        </div>`;
+      bindCardActions(document.getElementById('dailyCard'));
+    }
+
+    function renderFact() {
+      if (state.factIdx < 0) state.factIdx = Math.floor(Math.random() * FACTS.length);
+      const fact = FACTS[state.factIdx];
+      document.getElementById('factText').textContent = fact.text;
+      const openBtn = document.getElementById('factOpenBtn');
+      openBtn.classList.toggle('hidden', !fact.code);
+      openBtn.dataset.code = fact.code || '';
+    }
+
+    function populateCompareSelects() {
+      ['compareA', 'compareB'].forEach((id, i) => {
+        const sel = document.getElementById(id);
+        if (!sel || sel.options.length) return;
+        sel.innerHTML = PROVINCES.map(p => `<option value="${p.code}">${p.name}</option>`).join('');
+        sel.value = i === 0 ? '33' : '35';
+      });
+    }
+
+    function renderCompare() {
+      populateCompareSelects();
+      const a = provinceByCode.get(document.getElementById('compareA').value) || PROVINCES[0];
+      const b = provinceByCode.get(document.getElementById('compareB').value) || PROVINCES[1];
+      const numRow = (label, va, vb) => `
+        <tr class="border-b-2 border-dashed border-[#c4b48a]">
+          <th class="text-left font-ui text-[11px] text-[#6d604a] py-2 pr-2">${label}</th>
+          <td class="py-2 px-2 text-center ${va > vb ? 'bg-[#fff1c2] font-bold' : ''}">${formatNum(va)}${va > vb ? ' ★' : ''}</td>
+          <td class="py-2 px-2 text-center ${vb > va ? 'bg-[#fff1c2] font-bold' : ''}">${formatNum(vb)}${vb > va ? ' ★' : ''}</td>
+        </tr>`;
+      const txtRow = (label, va, vb) => `
+        <tr class="border-b-2 border-dashed border-[#c4b48a]">
+          <th class="text-left font-ui text-[11px] text-[#6d604a] py-2 pr-2">${label}</th>
+          <td class="py-2 px-2 text-center">${va}</td>
+          <td class="py-2 px-2 text-center">${vb}</td>
+        </tr>`;
+      document.getElementById('compareResult').innerHTML = `
+        <table class="w-full min-w-[520px] text-[18px] text-ink">
+          <thead>
+            <tr class="border-b-[3px] border-ink">
+              <th class="text-left font-ui text-[11px] text-[#6d604a] py-2 pr-2">ASPEK</th>
+              <th class="py-2 px-2"><button data-open-detail="${a.code}" class="font-pixel text-[11px] underline decoration-gold decoration-2 underline-offset-4">${a.name.toUpperCase()}</button></th>
+              <th class="py-2 px-2"><button data-open-detail="${b.code}" class="font-pixel text-[11px] underline decoration-gold decoration-2 underline-offset-4">${b.name.toUpperCase()}</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${txtRow('IBU KOTA', a.capital, b.capital)}
+            ${txtRow('KEPULAUAN', a.region, b.region)}
+            ${txtRow('ZONA WAKTU', a.tz, b.tz)}
+            ${numRow('KABUPATEN', a.kab, b.kab)}
+            ${numRow('KOTA', a.kota, b.kota)}
+            ${numRow('KAB + KOTA', a.kab + a.kota, b.kab + b.kota)}
+            ${numRow('KECAMATAN', a.kec, b.kec)}
+            ${numRow('DESA / KEL.', a.desa, b.desa)}
+            ${txtRow('RUMAH ADAT', a.house, b.house)}
+            ${txtRow('TARI', a.dance, b.dance)}
+            ${txtRow('KULINER', a.food, b.food)}
+            ${txtRow('IKON', a.landmark, b.landmark)}
+            ${txtRow('BAHASA', a.language, b.language)}
+            ${txtRow('ALAM KHAS', a.nature, b.nature)}
+            ${txtRow('PAHLAWAN/TOKOH', a.hero, b.hero)}
+            ${txtRow('SEJARAH', a.history, b.history)}
+          </tbody>
+        </table>`;
+      bindCardActions(document.getElementById('compareResult'));
+    }
+
+    const CULTURE_LABELS = { house: 'Rumah adat', dance: 'Tari tradisional', food: 'Kuliner khas', landmark: 'Ikon & destinasi', language: 'Bahasa daerah yang dikenal', nature: 'Alam khas', hero: 'Pahlawan / tokoh', history: 'Sejarah singkat' };
+
+    function renderCulture() {
+      document.querySelectorAll('.culture-cat-btn').forEach(btn => {
+        const active = btn.dataset.cultureCat === state.cultureCat;
+        btn.className = `culture-cat-btn px-btn ${active ? 'px-btn-gold' : 'px-btn-cream'} px-3 py-1.5 text-[11px]`;
+      });
+      const grid = document.getElementById('cultureGrid');
+      grid.innerHTML = PROVINCES.map(p => `
+        <button data-open-detail="${p.code}" class="text-left border-[3px] border-ink bg-white/70 hover:bg-[#fff0c2] transition p-3">
+          <span class="flex items-center gap-1.5 font-ui text-[10px] text-[#6d604a]">
+            <span class="w-2.5 h-2.5 border border-ink shrink-0" style="background:${REGION_COLORS[p.region] || '#2ecc71'}"></span>
+            ${p.name.toUpperCase()}
+          </span>
+          <span class="block text-[19px] font-bold text-ink leading-tight mt-1">${p[state.cultureCat]}</span>
+          <span class="block text-[15px] text-[#6d604a]">${CULTURE_LABELS[state.cultureCat]} • ${p.capital}</span>
+        </button>`).join('');
+      bindCardActions(grid);
+    }
+
+    function renderExplore() {
+      renderDaily();
+      renderFact();
+      renderCompare();
+      renderCulture();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 10. RETRO CHART.JS STATS
+    // =========================================================================
+    function renderCharts() {
+      if (state.chartsInitialized) return;
+      state.chartsInitialized = true;
+
+      Chart.defaults.font.family = '"Silkscreen", monospace';
+      Chart.defaults.font.size = 10;
+      const activeT = THEMES.find(x => x.id === state.theme) || THEMES[0];
+      Chart.defaults.color = activeT.chartText;
+
+      const top10 = [...PROVINCES].sort((a, b) => b.desa - a.desa).slice(0, 10);
+      state.charts.topDesa = new Chart(document.getElementById('chartTopDesa'), {
+        type: 'bar',
+        data: {
+          labels: top10.map(p => p.name.length > 14 ? p.name.slice(0, 13) + '…' : p.name),
+          datasets: [{
+            label: 'Desa/Kelurahan',
+            data: top10.map(p => p.desa),
+            backgroundColor: top10.map(p => REGION_COLORS[p.region] || '#2ecc71'),
+            borderColor: activeT.chartBorder,
+            borderWidth: 2
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => ` ${formatNum(ctx.raw)} desa/kel.` } }
+          },
+          scales: {
+            x: { ticks: { callback: v => formatNum(v) }, grid: { color: activeT.chartGrid } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+
+      const tzCount = { WIB: 0, WITA: 0, WIT: 0 };
+      PROVINCES.forEach(p => { tzCount[p.tz] = (tzCount[p.tz] || 0) + 1; });
+      state.charts.tz = new Chart(document.getElementById('chartTimezone'), {
+        type: 'doughnut',
+        data: {
+          labels: ['WIB (+7)', 'WITA (+8)', 'WIT (+9)'],
+          datasets: [{
+            data: [tzCount.WIB, tzCount.WITA, tzCount.WIT],
+            backgroundColor: [TZ_COLORS.WIB, TZ_COLORS.WITA, TZ_COLORS.WIT],
+            borderWidth: 3,
+            borderColor: activeT.chartBorder
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '55%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: 10 } } },
+            tooltip: { callbacks: { label: (ctx) => ` ${ctx.label}: ${ctx.raw} provinsi` } }
+          }
+        }
+      });
+
+      const regions = Object.keys(REGION_COLORS);
+      const kabByR = regions.map(r => PROVINCES.filter(p => p.region === r).reduce((s, p) => s + p.kab, 0));
+      const kotaByR = regions.map(r => PROVINCES.filter(p => p.region === r).reduce((s, p) => s + p.kota, 0));
+      state.charts.region = new Chart(document.getElementById('chartRegionStack'), {
+        type: 'bar',
+        data: {
+          labels: regions.map(r => r === 'Bali & Nusa Tenggara' ? 'BALI/NT' : r.toUpperCase()),
+          datasets: [
+            { label: 'KABUPATEN', data: kabByR, backgroundColor: '#22a699', borderColor: '#1d1916', borderWidth: 2 },
+            { label: 'KOTA', data: kotaByR, backgroundColor: '#f5b82e', borderColor: '#1d1916', borderWidth: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, grid: { color: activeT.chartGrid } }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 14 } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 11. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.getElementById('brandBtn').addEventListener('click', () => {
+      SFX.click();
+      switchView('map');
+      state.regionFilter = 'ALL';
+      resetMapZoom();
+      updateMapStyles();
+    });
+
+    document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => {
+      btn.addEventListener('click', () => { SFX.click(); switchView(btn.dataset.view); });
+    });
+
+    document.querySelectorAll('[data-goto="index"]').forEach(btn => {
+      btn.addEventListener('click', () => { SFX.click(); switchView('index'); });
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      SFX.click();
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    // Theme Picker Listeners
+    document.getElementById('themePickerBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      SFX.click();
+      renderThemeOptions();
+      document.getElementById('themeDropdown').classList.toggle('hidden');
+    });
+    document.getElementById('closeThemeDropdown').addEventListener('click', () => {
+      SFX.click();
+      document.getElementById('themeDropdown').classList.add('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#themeDropdown') && !e.target.closest('#themePickerBtn')) {
+        document.getElementById('themeDropdown').classList.add('hidden');
+      }
+    });
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      ['sfxLabel', 'sfxLabelMobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = sfxEnabled ? 'SFX' : 'MUTE';
+      });
+      const desk = document.getElementById('sfxToggleBtn');
+      desk.className = (sfxEnabled ? 'px-btn px-btn-dark' : 'px-btn px-btn-ruby') + ' px-2 py-1.5 text-[10px] hidden sm:inline-flex items-center gap-1';
+      const mob = document.getElementById('sfxToggleBtnMobile');
+      if (mob) mob.className = (sfxEnabled ? 'px-btn px-btn-dark' : 'px-btn px-btn-ruby') + ' py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center';
+      if (sfxEnabled) SFX.click();
+      showToast(sfxEnabled ? 'Efek suara 8-bit aktif' : 'Efek suara dimatikan');
+    }
+    document.getElementById('sfxToggleBtn').addEventListener('click', toggleSfx);
+    document.getElementById('sfxToggleBtnMobile').addEventListener('click', toggleSfx);
+
+    function toggleCrt() {
+      SFX.click();
+      state.crt = !state.crt;
+      document.body.classList.toggle('crt-on', state.crt);
+      const desk = document.getElementById('crtToggleBtn');
+      desk.className = (state.crt ? 'px-btn px-btn-gold' : 'px-btn px-btn-dark') + ' px-2 py-1.5 text-[10px] hidden sm:inline-flex items-center gap-1';
+      const mob = document.getElementById('crtToggleBtnMobile');
+      if (mob) mob.className = (state.crt ? 'px-btn px-btn-gold' : 'px-btn px-btn-dark') + ' py-2 px-2.5 text-[11px] flex items-center gap-2 justify-center';
+      showToast(state.crt ? 'Mode layar CRT retro aktif' : 'Mode layar CRT dimatikan');
+    }
+    document.getElementById('crtToggleBtn').addEventListener('click', toggleCrt);
+    document.getElementById('crtToggleBtnMobile').addEventListener('click', toggleCrt);
+
+    document.getElementById('questHintBtn').addEventListener('click', () => {
+      SFX.click();
+      if (state.questIdx < QUESTS.length) {
+        showToast(`PETUNJUK: ${QUESTS[state.questIdx].hint}`);
+      }
+    });
+
+    document.getElementById('randomProvinceBtn').addEventListener('click', () => {
+      const pick = PROVINCES[Math.floor(Math.random() * PROVINCES.length)];
+      selectProvince(pick.code, { openDrawer: true, zoomTo: true });
+    });
+
+    document.getElementById('mapModeSelect').addEventListener('change', (e) => {
+      SFX.click();
+      state.mapMode = e.target.value;
+      updateMapStyles();
+    });
+
+    document.querySelectorAll('.region-chip').forEach(btn => {
+      btn.addEventListener('click', () => zoomToRegion(btn.dataset.region));
+    });
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      SFX.click();
+      if (mapSvg && mapZoom) mapSvg.transition().duration(300).call(mapZoom.scaleBy, 1.45);
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      SFX.click();
+      if (mapSvg && mapZoom) mapSvg.transition().duration(300).call(mapZoom.scaleBy, 0.7);
+    });
+    document.getElementById('zoomResetBtn').addEventListener('click', () => {
+      SFX.click();
+      state.regionFilter = 'ALL';
+      updateMapStyles();
+      resetMapZoom();
+    });
+
+    document.getElementById('retryMapBtn').addEventListener('click', () => { SFX.click(); loadIndonesiaTopoJSON(); });
+
+    // Drawer listeners
+    document.getElementById('drCloseBtn').addEventListener('click', () => { SFX.click(); closeDrawer(); });
+    document.getElementById('drawerBackdrop').addEventListener('click', () => { SFX.click(); closeDrawer(); });
+    document.getElementById('drBookmarkBtn').addEventListener('click', () => {
+      if (state.selectedCode) toggleBookmark(state.selectedCode);
+    });
+    document.getElementById('drShareBtn').addEventListener('click', () => {
+      SFX.click();
+      if (state.selectedCode) copyProvinceLink(state.selectedCode);
+    });
+    document.querySelectorAll('.drawer-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SFX.click();
+        state.drawerTab = btn.dataset.dtab;
+        renderDrawerTabs();
+        if (state.selectedCode) renderDrawerBody(provinceByCode.get(state.selectedCode));
+      });
+    });
+    document.getElementById('drPrevBtn').addEventListener('click', () => {
+      if (!state.selectedCode) return;
+      const idx = PROVINCES.findIndex(p => p.code === state.selectedCode);
+      const prev = PROVINCES[(idx - 1 + PROVINCES.length) % PROVINCES.length];
+      selectProvince(prev.code, { openDrawer: true, zoomTo: state.view === 'map' });
+    });
+    document.getElementById('drNextBtn').addEventListener('click', () => {
+      if (!state.selectedCode) return;
+      const idx = PROVINCES.findIndex(p => p.code === state.selectedCode);
+      const next = PROVINCES[(idx + 1) % PROVINCES.length];
+      selectProvince(next.code, { openDrawer: true, zoomTo: state.view === 'map' });
+    });
+    document.getElementById('drFocusMapBtn').addEventListener('click', () => {
+      SFX.click();
+      if (!state.selectedCode) return;
+      switchView('map');
+      setTimeout(() => zoomToFeature(state.selectedCode), 100);
+    });
+
+    // Jelajah listeners
+    document.getElementById('factShuffleBtn').addEventListener('click', () => {
+      SFX.click();
+      let next = state.factIdx;
+      while (FACTS.length > 1 && next === state.factIdx) next = Math.floor(Math.random() * FACTS.length);
+      state.factIdx = next;
+      renderFact();
+    });
+    document.getElementById('factOpenBtn').addEventListener('click', (e) => {
+      const code = e.currentTarget.dataset.code;
+      if (code) selectProvince(code, { openDrawer: true, zoomTo: false });
+    });
+    ['compareA', 'compareB'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => { SFX.click(); renderCompare(); lucide.createIcons(); });
+    });
+    document.querySelectorAll('.culture-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SFX.click();
+        state.cultureCat = btn.dataset.cultureCat;
+        renderCulture();
+      });
+    });
+    document.getElementById('resetProgressBtn').addEventListener('click', resetProgress);
+
+    // Index filter listeners
+    ['indexSearchInput', 'indexRegionFilter', 'indexTzFilter', 'indexSortSelect'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderIndex);
+      document.getElementById(id).addEventListener('change', renderIndex);
+    });
+
+    // Clear all saved
+    document.getElementById('clearSavedBtn').addEventListener('click', () => {
+      SFX.click();
+      state.saved = [];
+      persistSaved();
+      renderSaved();
+      if (state.selectedCode) updateBookmarkIcon(state.selectedCode);
+      showToast('Semua marka buku telah dihapus');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+      const tag = (e.target && e.target.tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
+        e.preventDefault();
+        if (state.view === 'index') document.getElementById('indexSearchInput').focus();
+        else { switchView('map'); document.getElementById('mapSearchInput').focus(); }
+      }
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resizeAndRefitMap, 180);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme, false);
+      populateTotals();
+      updateSavedBadges();
+      updatePlayerHUD();
+      updateQuestUI();
+      const params = new URLSearchParams(location.search);
+      const startView = ['map', 'index', 'explore', 'stats', 'saved'].includes(params.get('view')) ? params.get('view') : 'map';
+      switchView(startView);
+      renderLegend();
+      updateRegionChips();
+      loadIndonesiaTopoJSON();
+      const startProv = params.get('prov');
+      if (startProv && provinceByCode.has(startProv)) {
+        selectProvince(startProv, { openDrawer: true, zoomTo: startView === 'map' });
+        if (startView === 'map') setTimeout(() => zoomToFeature(startProv), 1500);
+      }
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

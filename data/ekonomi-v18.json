@@ -1,0 +1,345 @@
+{
+  "metadata": {
+    "title": "Data ekonomi provinsi Nusantara Quest v1.8",
+    "accessed": "2026-12-25",
+    "fields": {
+      "grdp_per_capita_idr": {
+        "year": 2025,
+        "unit": "rupiah per kapita per tahun, ADHB",
+        "source": "BPS, Produk Domestik Regional Bruto Provinsi-Provinsi di Indonesia Menurut Lapangan Usaha 2021-2025 (No. publikasi 07100.26001, rilis 13 April 2026), Tabel 3 PDRB per kapita ADHB; angka 2025 sangat sementara (**), 2024 sementara (*). Nilai sumber ribu rupiah; di sini dikonversi ke rupiah (kelipatan Rp1.000).",
+        "note": "Output ekonomi daerah per warga, BUKAN pendapatan rumah tangga/warga. PDB per kapita nasional 2025 Rp83,7 juta."
+      },
+      "economic_growth_percent": {
+        "year": 2025,
+        "unit": "persen, laju PDRB ADHK 2010 c-to-c",
+        "source": "BPS publikasi PDRB provinsi 2021-2025 yang sama (angka sangat sementara); nilai dibaca dari tabel SIMREG Bappenas dan dicocokkan dengan tabel provinsi BPS yang sama. Pertumbuhan nasional 2025 sebesar 5,11 persen.",
+        "note": "Maluku Utara 34,17% (nikel/smeltir) dan Papua Tengah -21,80% (pertambangan) adalah outlier sektor tambang, bukan gerak ekonomi warga umum."
+      },
+      "minimum_wage_idr": {
+        "year": 2026,
+        "unit": "rupiah per bulan, UMP berlaku 1 Januari-31 Desember 2026",
+        "source": "Keputusan gubernur tiap provinsi berdasar PP 49/2025, dihimpun dataset Kemnaker 2026 (data.go.id) dan daftar Kemnaker. UMP 2027 sudah diumumkan untuk sebagian besar provinsi per Desember 2026 tetapi Papua Pegunungan belum terkonfirmasi SK-nya, jadi seri lengkap terverifikasi yang dipakai adalah 2026.",
+        "note": "UMP adalah lantai upah provinsi untuk pekerja masa kerja <1 tahun; UMK kabupaten/kota dan upah sektoral bisa lebih tinggi. Papua Tengah tidak naik (tetap Rp4.285.848). Aceh sempat tertunda karena bencana akhir 2025 lalu ditetapkan Rp3.932.552 (Kepgub Aceh 500.15.14.1/1488/2025)."
+      },
+      "average_wage_idr": {
+        "year": "2026-02",
+        "unit": "rupiah per bulan, rata-rata upah/gaji bersih buruh/karyawan/pegawai",
+        "source": "BPS Sakernas Februari 2026, Keadaan Pekerja di Indonesia Februari 2026, lampiran rata-rata upah menurut provinsi. Rata-rata nasional Rp3.287.675. Edisi Agustus 2026 (nasional Rp3.415.988) belum terbaca utuh per provinsi dari dokumen BPS saat riset, jadi dipakai edisi Februari 2026 yang lengkap 38 provinsi.",
+        "note": "Hanya buruh/karyawan/pegawai penerima upah; petani, berusaha sendiri, dan pekerja bebas tidak masuk. Rata-rata provinsi mencerminkan komposisi sektor (mis. Papua Tengah tinggi karena tambang), bukan harga tenaga kerja untuk pekerjaan yang sama."
+      }
+    },
+    "caveats": [
+      "PDRB per kapita tinggi di daerah tambang/migas (Kalimantan Timur/Utara, Riau, Papua Barat, Sulawesi Tengah, Papua Tengah, Maluku Utara) tidak berarti warganya kaya; nilai produksi bisa mengalir ke pemilik modal di luar daerah dan pekerja komuter.",
+      "Provinsi pemekaran Papua 2022 (Papua Selatan, Papua Tengah, Papua Pegunungan, Papua Barat Daya) tercakup penuh; seri PDRB BPS untuk keempatnya mulai 2023, dan deret Papua/Papua Barat lama terputus karena pemekaran.",
+      "Angka PDRB 2025 berstatus sangat sementara dan dapat direvisi BPS; jangan dicampur dengan angka Dukcapil atau proyeksi lain.",
+      "UMP Papua Selatan beredar dua versi di pemberitaan awal (Rp4.508.850) vs dataset Kemnaker/Pajakku (Rp4.508.100, naik 5,19%); dataset ini memakai Rp4.508.100 mengikuti dataset Kemnaker.",
+      "Kode provinsi mengikuti kode Kemendagri proyek (91 Papua Barat, 92 Papua); kode BPS untuk Papua berbeda, jadi pencocokan dilakukan berdasarkan nama provinsi."
+    ]
+  },
+  "provinces": [
+    {
+      "code": "11",
+      "name": "Aceh",
+      "grdp_per_capita_idr": 45770000,
+      "economic_growth_percent": 2.97,
+      "minimum_wage_idr": 3932552,
+      "average_wage_idr": 2708851
+    },
+    {
+      "code": "12",
+      "name": "Sumatera Utara",
+      "grdp_per_capita_idr": 78310000,
+      "economic_growth_percent": 4.53,
+      "minimum_wage_idr": 3228949,
+      "average_wage_idr": 2834664
+    },
+    {
+      "code": "13",
+      "name": "Sumatera Barat",
+      "grdp_per_capita_idr": 59549000,
+      "economic_growth_percent": 3.37,
+      "minimum_wage_idr": 3182955,
+      "average_wage_idr": 2925552
+    },
+    {
+      "code": "14",
+      "name": "Riau",
+      "grdp_per_capita_idr": 176385000,
+      "economic_growth_percent": 4.79,
+      "minimum_wage_idr": 3780495,
+      "average_wage_idr": 3204627
+    },
+    {
+      "code": "15",
+      "name": "Jambi",
+      "grdp_per_capita_idr": 92786000,
+      "economic_growth_percent": 4.93,
+      "minimum_wage_idr": 3471497,
+      "average_wage_idr": 3154942
+    },
+    {
+      "code": "16",
+      "name": "Sumatera Selatan",
+      "grdp_per_capita_idr": 80663000,
+      "economic_growth_percent": 5.35,
+      "minimum_wage_idr": 3942963,
+      "average_wage_idr": 2974233
+    },
+    {
+      "code": "17",
+      "name": "Bengkulu",
+      "grdp_per_capita_idr": 52305000,
+      "economic_growth_percent": 4.8,
+      "minimum_wage_idr": 2827250,
+      "average_wage_idr": 2773023
+    },
+    {
+      "code": "18",
+      "name": "Lampung",
+      "grdp_per_capita_idr": 55009000,
+      "economic_growth_percent": 5.28,
+      "minimum_wage_idr": 3047734,
+      "average_wage_idr": 2571448
+    },
+    {
+      "code": "19",
+      "name": "Kepulauan Bangka Belitung",
+      "grdp_per_capita_idr": 75323000,
+      "economic_growth_percent": 4.09,
+      "minimum_wage_idr": 4035000,
+      "average_wage_idr": 3257460
+    },
+    {
+      "code": "21",
+      "name": "Kepulauan Riau",
+      "grdp_per_capita_idr": 172459000,
+      "economic_growth_percent": 6.94,
+      "minimum_wage_idr": 3879520,
+      "average_wage_idr": 4740135
+    },
+    {
+      "code": "31",
+      "name": "DKI Jakarta",
+      "grdp_per_capita_idr": 367687000,
+      "economic_growth_percent": 5.21,
+      "minimum_wage_idr": 5729876,
+      "average_wage_idr": 5229472
+    },
+    {
+      "code": "32",
+      "name": "Jawa Barat",
+      "grdp_per_capita_idr": 59865000,
+      "economic_growth_percent": 5.32,
+      "minimum_wage_idr": 2317601,
+      "average_wage_idr": 3712133
+    },
+    {
+      "code": "33",
+      "name": "Jawa Tengah",
+      "grdp_per_capita_idr": 50824000,
+      "economic_growth_percent": 5.37,
+      "minimum_wage_idr": 2327386,
+      "average_wage_idr": 2462759
+    },
+    {
+      "code": "34",
+      "name": "DI Yogyakarta",
+      "grdp_per_capita_idr": 55039000,
+      "economic_growth_percent": 5.49,
+      "minimum_wage_idr": 2417495,
+      "average_wage_idr": 2940990
+    },
+    {
+      "code": "35",
+      "name": "Jawa Timur",
+      "grdp_per_capita_idr": 80856000,
+      "economic_growth_percent": 5.33,
+      "minimum_wage_idr": 2446880,
+      "average_wage_idr": 2715212
+    },
+    {
+      "code": "36",
+      "name": "Banten",
+      "grdp_per_capita_idr": 74673000,
+      "economic_growth_percent": 5.37,
+      "minimum_wage_idr": 3100881,
+      "average_wage_idr": 4197367
+    },
+    {
+      "code": "51",
+      "name": "Bali",
+      "grdp_per_capita_idr": 72658000,
+      "economic_growth_percent": 5.82,
+      "minimum_wage_idr": 3207459,
+      "average_wage_idr": 4064938
+    },
+    {
+      "code": "52",
+      "name": "Nusa Tenggara Barat",
+      "grdp_per_capita_idr": 33667000,
+      "economic_growth_percent": 3.22,
+      "minimum_wage_idr": 2673861,
+      "average_wage_idr": 2678084
+    },
+    {
+      "code": "53",
+      "name": "Nusa Tenggara Timur",
+      "grdp_per_capita_idr": 25837000,
+      "economic_growth_percent": 5.14,
+      "minimum_wage_idr": 2455898,
+      "average_wage_idr": 2563541
+    },
+    {
+      "code": "61",
+      "name": "Kalimantan Barat",
+      "grdp_per_capita_idr": 56984000,
+      "economic_growth_percent": 5.39,
+      "minimum_wage_idr": 3054552,
+      "average_wage_idr": 2962374
+    },
+    {
+      "code": "62",
+      "name": "Kalimantan Tengah",
+      "grdp_per_capita_idr": 84730000,
+      "economic_growth_percent": 4.8,
+      "minimum_wage_idr": 3686138,
+      "average_wage_idr": 3542959
+    },
+    {
+      "code": "63",
+      "name": "Kalimantan Selatan",
+      "grdp_per_capita_idr": 70577000,
+      "economic_growth_percent": 5.22,
+      "minimum_wage_idr": 3725000,
+      "average_wage_idr": 3393313
+    },
+    {
+      "code": "64",
+      "name": "Kalimantan Timur",
+      "grdp_per_capita_idr": 208331000,
+      "economic_growth_percent": 4.53,
+      "minimum_wage_idr": 3762431,
+      "average_wage_idr": 4561415
+    },
+    {
+      "code": "65",
+      "name": "Kalimantan Utara",
+      "grdp_per_capita_idr": 208210000,
+      "economic_growth_percent": 4.56,
+      "minimum_wage_idr": 3775243,
+      "average_wage_idr": 3963394
+    },
+    {
+      "code": "71",
+      "name": "Sulawesi Utara",
+      "grdp_per_capita_idr": 75235000,
+      "economic_growth_percent": 5.66,
+      "minimum_wage_idr": 4002630,
+      "average_wage_idr": 3486792
+    },
+    {
+      "code": "72",
+      "name": "Sulawesi Tengah",
+      "grdp_per_capita_idr": 131643000,
+      "economic_growth_percent": 8.47,
+      "minimum_wage_idr": 3179565,
+      "average_wage_idr": 3436857
+    },
+    {
+      "code": "73",
+      "name": "Sulawesi Selatan",
+      "grdp_per_capita_idr": 78748000,
+      "economic_growth_percent": 5.43,
+      "minimum_wage_idr": 3921088,
+      "average_wage_idr": 3095285
+    },
+    {
+      "code": "74",
+      "name": "Sulawesi Tenggara",
+      "grdp_per_capita_idr": 72031000,
+      "economic_growth_percent": 5.79,
+      "minimum_wage_idr": 3306496,
+      "average_wage_idr": 3201344
+    },
+    {
+      "code": "75",
+      "name": "Gorontalo",
+      "grdp_per_capita_idr": 47477000,
+      "economic_growth_percent": 5.71,
+      "minimum_wage_idr": 3405144,
+      "average_wage_idr": 2843777
+    },
+    {
+      "code": "76",
+      "name": "Sulawesi Barat",
+      "grdp_per_capita_idr": 46654000,
+      "economic_growth_percent": 5.36,
+      "minimum_wage_idr": 3315934,
+      "average_wage_idr": 2749811
+    },
+    {
+      "code": "81",
+      "name": "Maluku",
+      "grdp_per_capita_idr": 33652000,
+      "economic_growth_percent": 4.56,
+      "minimum_wage_idr": 3334490,
+      "average_wage_idr": 2885206
+    },
+    {
+      "code": "82",
+      "name": "Maluku Utara",
+      "grdp_per_capita_idr": 97262000,
+      "economic_growth_percent": 34.17,
+      "minimum_wage_idr": 3510240,
+      "average_wage_idr": 3566838
+    },
+    {
+      "code": "91",
+      "name": "Papua Barat",
+      "grdp_per_capita_idr": 139213000,
+      "economic_growth_percent": 6.46,
+      "minimum_wage_idr": 3841000,
+      "average_wage_idr": 3629374
+    },
+    {
+      "code": "92",
+      "name": "Papua",
+      "grdp_per_capita_idr": 84305000,
+      "economic_growth_percent": 3.97,
+      "minimum_wage_idr": 4436283,
+      "average_wage_idr": 4333585
+    },
+    {
+      "code": "93",
+      "name": "Papua Selatan",
+      "grdp_per_capita_idr": 64928000,
+      "economic_growth_percent": 3.39,
+      "minimum_wage_idr": 4508100,
+      "average_wage_idr": 3707110
+    },
+    {
+      "code": "94",
+      "name": "Papua Tengah",
+      "grdp_per_capita_idr": 107566000,
+      "economic_growth_percent": -21.8,
+      "minimum_wage_idr": 4285848,
+      "average_wage_idr": 5091978
+    },
+    {
+      "code": "95",
+      "name": "Papua Pegunungan",
+      "grdp_per_capita_idr": 19111000,
+      "economic_growth_percent": 3.75,
+      "minimum_wage_idr": 4508714,
+      "average_wage_idr": 4310201
+    },
+    {
+      "code": "96",
+      "name": "Papua Barat Daya",
+      "grdp_per_capita_idr": 61624000,
+      "economic_growth_percent": 4.03,
+      "minimum_wage_idr": 3766000,
+      "average_wage_idr": 3682560
+    }
+  ]
+}

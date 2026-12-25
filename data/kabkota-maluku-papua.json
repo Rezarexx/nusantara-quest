@@ -1,0 +1,672 @@
+{
+  "metadata": {
+    "title": "Kabupaten/kota kawasan Maluku dan Papua — Nusantara Quest",
+    "region": "Maluku + Papua (8 provinsi)",
+    "accessed": "2026-12-25",
+    "total_regencies": 63,
+    "counts_by_province_code": {
+      "81": 11,
+      "82": 10,
+      "91": 7,
+      "92": 9,
+      "93": 4,
+      "94": 8,
+      "95": 8,
+      "96": 6
+    },
+    "provinces_project_code": {
+      "81": "Maluku",
+      "82": "Maluku Utara",
+      "91": "Papua Barat",
+      "92": "Papua",
+      "93": "Papua Selatan",
+      "94": "Papua Tengah",
+      "95": "Papua Pegunungan",
+      "96": "Papua Barat Daya"
+    },
+    "code_mapping_warning": "PENTING: province_code mengikuti kode proyek (91=Papua Barat, 92=Papua), sedangkan code adalah kode Kemendagri resmi (91=Papua, 92=Papua Barat, 93=Papua Selatan, 94=Papua Tengah, 95=Papua Pegunungan, 96=Papua Barat Daya). Karena itu awalan code untuk Papua Barat (92.xx) dan Papua (91.xx) TIDAK sama dengan province_code proyeknya. Pencocokan provinsi harus memakai province_name, bukan awalan code saja. Untuk 81,82,93,94,95,96 awalan code sama dengan province_code.",
+    "population_basis": "BPS, proyeksi/estimasi pertengahan 2025 (jiwa), dari tabel provinsi 'Provinsi ... Dalam Angka 2026' (BPS, 27 Februari 2026) untuk masing-masing provinsi. Lengkap untuk seluruh 63 kabupaten/kota. Beberapa provinsi (Maluku Utara, Papua, Papua Selatan, Papua Tengah, Papua Pegunungan) menerbitkan nilai kabupaten/kota terbulatkan ke puluhan jiwa; nilai dipertahankan apa adanya agar jumlahnya sama dengan total provinsi BPS.",
+    "area_basis": "BPS, luas daratan km2 dari tabel yang sama (Provinsi ... Dalam Angka 2026). Bukan luas Kepmendagri 300.2.2-2138/2025 berbasis BIG; kedua basis berbeda untuk sejumlah daerah (lihat dokumen sumber).",
+    "capital_basis": "Ibu kota/pusat pemerintahan kabupaten/kota; untuk kota, nama kota itu sendiri kecuali Tidore Kepulauan (Soasio). Varian resmi vs de facto dicatat pada field note bila relevan.",
+    "completeness": "63/63 kabupaten/kota terisi penuh (code, name, type, capital, population, area_km2); tidak ada null.",
+    "sources_file": "kabkota-maluku-papua-sumber.md"
+  },
+  "regencies": [
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.01",
+      "name": "Maluku Tengah",
+      "type": "kabupaten",
+      "capital": "Masohi",
+      "population": 445618,
+      "area_km2": 8253.92
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.02",
+      "name": "Maluku Tenggara",
+      "type": "kabupaten",
+      "capital": "Langgur",
+      "population": 127502,
+      "area_km2": 1016.92
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.03",
+      "name": "Kepulauan Tanimbar",
+      "type": "kabupaten",
+      "capital": "Saumlaki",
+      "population": 132317,
+      "area_km2": 4431.08
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.04",
+      "name": "Buru",
+      "type": "kabupaten",
+      "capital": "Namlea",
+      "population": 144124,
+      "area_km2": 4915.56
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.05",
+      "name": "Seram Bagian Timur",
+      "type": "kabupaten",
+      "capital": "Bula",
+      "population": 149475,
+      "area_km2": 5725.44
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.06",
+      "name": "Seram Bagian Barat",
+      "type": "kabupaten",
+      "capital": "Piru",
+      "population": 229622,
+      "area_km2": 5017.14
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.07",
+      "name": "Kepulauan Aru",
+      "type": "kabupaten",
+      "capital": "Dobo",
+      "population": 110930,
+      "area_km2": 8096.72
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.08",
+      "name": "Maluku Barat Daya",
+      "type": "kabupaten",
+      "capital": "Tiakur",
+      "population": 88571,
+      "area_km2": 4551.67
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.09",
+      "name": "Buru Selatan",
+      "type": "kabupaten",
+      "capital": "Namrole",
+      "population": 82219,
+      "area_km2": 3678.69
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.71",
+      "name": "Ambon",
+      "type": "kota",
+      "capital": "Ambon",
+      "population": 366301,
+      "area_km2": 236.66
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
+      "code": "81.72",
+      "name": "Tual",
+      "type": "kota",
+      "capital": "Tual",
+      "population": 93884,
+      "area_km2": 234.41
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.01",
+      "name": "Halmahera Barat",
+      "type": "kabupaten",
+      "capital": "Jailolo",
+      "population": 139130,
+      "area_km2": 2237.39
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.02",
+      "name": "Halmahera Tengah",
+      "type": "kabupaten",
+      "capital": "Weda",
+      "population": 63100,
+      "area_km2": 2272.26,
+      "note": "Angka provinsi BPS 63.100; publikasi BPS kabupaten untuk pertengahan 2025 menyebut 115.083 — selisih sangat besar, lihat dokumen sumber."
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.03",
+      "name": "Halmahera Utara",
+      "type": "kabupaten",
+      "capital": "Tobelo",
+      "population": 210260,
+      "area_km2": 3402.94
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.04",
+      "name": "Halmahera Selatan",
+      "type": "kabupaten",
+      "capital": "Labuha",
+      "population": 269010,
+      "area_km2": 8102.0
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.05",
+      "name": "Kepulauan Sula",
+      "type": "kabupaten",
+      "capital": "Sanana",
+      "population": 110540,
+      "area_km2": 1777.02
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.06",
+      "name": "Halmahera Timur",
+      "type": "kabupaten",
+      "capital": "Maba",
+      "population": 99870,
+      "area_km2": 6487.63
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.07",
+      "name": "Pulau Morotai",
+      "type": "kabupaten",
+      "capital": "Daruba",
+      "population": 80970,
+      "area_km2": 2337.26
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.08",
+      "name": "Pulau Taliabu",
+      "type": "kabupaten",
+      "capital": "Bobong",
+      "population": 62230,
+      "area_km2": 2984.01
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.71",
+      "name": "Ternate",
+      "type": "kota",
+      "capital": "Ternate",
+      "population": 216770,
+      "area_km2": 162.04
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "code": "82.72",
+      "name": "Tidore Kepulauan",
+      "type": "kota",
+      "capital": "Soasio",
+      "population": 121950,
+      "area_km2": 1703.43,
+      "note": "Pusat pemerintahan de facto di Kelurahan Soasiu/Soasio, Pulau Tidore; Sofifi (ibu kota provinsi) berada di wilayah kota ini."
+    },
+    {
+      "province_code": "91",
+      "province_name": "Papua Barat",
+      "code": "92.02",
+      "name": "Manokwari",
+      "type": "kabupaten",
+      "capital": "Manokwari",
+      "population": 208021,
+      "area_km2": 2763.02
+    },
+    {
+      "province_code": "91",
+      "province_name": "Papua Barat",
+      "code": "92.03",
+      "name": "Fakfak",
+      "type": "kabupaten",
+      "capital": "Fakfak",
+      "population": 91441,
+      "area_km2": 9736.55
+    },
+    {
+      "province_code": "91",
+      "province_name": "Papua Barat",
+      "code": "92.06",
+      "name": "Teluk Bintuni",
+      "type": "kabupaten",
+      "capital": "Bintuni",
+      "population": 92009,
+      "area_km2": 19943.29
+    },
+    {
+      "province_code": "91",
+      "province_name": "Papua Barat",
+      "code": "92.07",
+      "name": "Teluk Wondama",
+      "type": "kabupaten",
+      "capital": "Rasiei",
+      "population": 46595,
+      "area_km2": 4847.34
+    },
+    {
+      "province_code": "91",
+      "province_name": "Papua Barat",
+      "code": "92.08",
+      "name": "Kaimana",
+      "type": "kabupaten",
+      "capital": "Kaimana",
+      "population": 67795,
+      "area_km2": 17849.22
+    },
+    {
+      "province_code": "91",
+      "province_name": "Papua Barat",
+      "code": "92.11",
+      "name": "Manokwari Selatan",
+      "type": "kabupaten",
+      "capital": "Ransiki",
+      "population": 39571,
+      "area_km2": 1837.1
+    },
+    {
+      "province_code": "91",
+      "province_name": "Papua Barat",
+      "code": "92.12",
+      "name": "Pegunungan Arfak",
+      "type": "kabupaten",
+      "capital": "Anggi",
+      "population": 42213,
+      "area_km2": 3298.81
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua",
+      "code": "91.03",
+      "name": "Jayapura",
+      "type": "kabupaten",
+      "capital": "Sentani",
+      "population": 174850,
+      "area_km2": 14081.94
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua",
+      "code": "91.05",
+      "name": "Kepulauan Yapen",
+      "type": "kabupaten",
+      "capital": "Serui",
+      "population": 120120,
+      "area_km2": 2425.37
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua",
+      "code": "91.06",
+      "name": "Biak Numfor",
+      "type": "kabupaten",
+      "capital": "Biak",
+      "population": 142790,
+      "area_km2": 2258.96
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua",
+      "code": "91.10",
+      "name": "Sarmi",
+      "type": "kabupaten",
+      "capital": "Sarmi",
+      "population": 43480,
+      "area_km2": 14068.31
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua",
+      "code": "91.11",
+      "name": "Keerom",
+      "type": "kabupaten",
+      "capital": "Waris",
+      "population": 64830,
+      "area_km2": 9526.32
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua",
+      "code": "91.15",
+      "name": "Waropen",
+      "type": "kabupaten",
+      "capital": "Botawa",
+      "population": 36300,
+      "area_km2": 10781.04
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua",
+      "code": "91.19",
+      "name": "Supiori",
+      "type": "kabupaten",
+      "capital": "Sorendiweri",
+      "population": 25030,
+      "area_km2": 660.68
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua",
+      "code": "91.20",
+      "name": "Mamberamo Raya",
+      "type": "kabupaten",
+      "capital": "Burmeso",
+      "population": 40140,
+      "area_km2": 26745.34
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua",
+      "code": "91.71",
+      "name": "Jayapura",
+      "type": "kota",
+      "capital": "Jayapura",
+      "population": 426110,
+      "area_km2": 835.44
+    },
+    {
+      "province_code": "93",
+      "province_name": "Papua Selatan",
+      "code": "93.01",
+      "name": "Merauke",
+      "type": "kabupaten",
+      "capital": "Merauke",
+      "population": 241540,
+      "area_km2": 45013.35
+    },
+    {
+      "province_code": "93",
+      "province_name": "Papua Selatan",
+      "code": "93.02",
+      "name": "Boven Digoel",
+      "type": "kabupaten",
+      "capital": "Tanah Merah",
+      "population": 70280,
+      "area_km2": 23558.27
+    },
+    {
+      "province_code": "93",
+      "province_name": "Papua Selatan",
+      "code": "93.03",
+      "name": "Mappi",
+      "type": "kabupaten",
+      "capital": "Kepi",
+      "population": 116950,
+      "area_km2": 24262.23
+    },
+    {
+      "province_code": "93",
+      "province_name": "Papua Selatan",
+      "code": "93.04",
+      "name": "Asmat",
+      "type": "kabupaten",
+      "capital": "Agats",
+      "population": 120880,
+      "area_km2": 25015.31
+    },
+    {
+      "province_code": "94",
+      "province_name": "Papua Tengah",
+      "code": "94.01",
+      "name": "Nabire",
+      "type": "kabupaten",
+      "capital": "Nabire",
+      "population": 176930,
+      "area_km2": 11801.99
+    },
+    {
+      "province_code": "94",
+      "province_name": "Papua Tengah",
+      "code": "94.02",
+      "name": "Puncak Jaya",
+      "type": "kabupaten",
+      "capital": "Mulia",
+      "population": 237440,
+      "area_km2": 5986.19
+    },
+    {
+      "province_code": "94",
+      "province_name": "Papua Tengah",
+      "code": "94.03",
+      "name": "Paniai",
+      "type": "kabupaten",
+      "capital": "Enarotali",
+      "population": 240340,
+      "area_km2": 5306.87
+    },
+    {
+      "province_code": "94",
+      "province_name": "Papua Tengah",
+      "code": "94.04",
+      "name": "Mimika",
+      "type": "kabupaten",
+      "capital": "Timika",
+      "population": 331630,
+      "area_km2": 18309.72
+    },
+    {
+      "province_code": "94",
+      "province_name": "Papua Tengah",
+      "code": "94.05",
+      "name": "Puncak",
+      "type": "kabupaten",
+      "capital": "Ilaga",
+      "population": 124410,
+      "area_km2": 7701.03
+    },
+    {
+      "province_code": "94",
+      "province_name": "Papua Tengah",
+      "code": "94.06",
+      "name": "Dogiyai",
+      "type": "kabupaten",
+      "capital": "Kigamani",
+      "population": 127270,
+      "area_km2": 3792.93
+    },
+    {
+      "province_code": "94",
+      "province_name": "Papua Tengah",
+      "code": "94.07",
+      "name": "Intan Jaya",
+      "type": "kabupaten",
+      "capital": "Sugapa",
+      "population": 145900,
+      "area_km2": 5334.45
+    },
+    {
+      "province_code": "94",
+      "province_name": "Papua Tengah",
+      "code": "94.08",
+      "name": "Deiyai",
+      "type": "kabupaten",
+      "capital": "Tigi",
+      "population": 108360,
+      "area_km2": 2846.41,
+      "note": "Ibu kota resmi Distrik Tigi; kantor bupati/pusat pemerintahan di Waghete."
+    },
+    {
+      "province_code": "95",
+      "province_name": "Papua Pegunungan",
+      "code": "95.01",
+      "name": "Jayawijaya",
+      "type": "kabupaten",
+      "capital": "Wamena",
+      "population": 283890,
+      "area_km2": 2629.01
+    },
+    {
+      "province_code": "95",
+      "province_name": "Papua Pegunungan",
+      "code": "95.02",
+      "name": "Pegunungan Bintang",
+      "type": "kabupaten",
+      "capital": "Oksibil",
+      "population": 84710,
+      "area_km2": 13751.92,
+      "note": "Angka provinsi BPS 84.710; estimasi kabupaten sendiri pertengahan 2024 disebut 114.581 — selisih besar, lihat dokumen sumber."
+    },
+    {
+      "province_code": "95",
+      "province_name": "Papua Pegunungan",
+      "code": "95.03",
+      "name": "Yahukimo",
+      "type": "kabupaten",
+      "capital": "Sumohai",
+      "population": 377490,
+      "area_km2": 16365.94,
+      "note": "Ibu kota resmi Sumohai; pusat pemerintahan de facto di Dekai."
+    },
+    {
+      "province_code": "95",
+      "province_name": "Papua Pegunungan",
+      "code": "95.04",
+      "name": "Tolikara",
+      "type": "kabupaten",
+      "capital": "Karubaga",
+      "population": 248310,
+      "area_km2": 4285.33
+    },
+    {
+      "province_code": "95",
+      "province_name": "Papua Pegunungan",
+      "code": "95.05",
+      "name": "Mamberamo Tengah",
+      "type": "kabupaten",
+      "capital": "Kobakma",
+      "population": 54370,
+      "area_km2": 4101.49
+    },
+    {
+      "province_code": "95",
+      "province_name": "Papua Pegunungan",
+      "code": "95.06",
+      "name": "Yalimo",
+      "type": "kabupaten",
+      "capital": "Elelim",
+      "population": 109880,
+      "area_km2": 3148.31
+    },
+    {
+      "province_code": "95",
+      "province_name": "Papua Pegunungan",
+      "code": "95.07",
+      "name": "Lanny Jaya",
+      "type": "kabupaten",
+      "capital": "Tiom",
+      "population": 211330,
+      "area_km2": 2339.78
+    },
+    {
+      "province_code": "95",
+      "province_name": "Papua Pegunungan",
+      "code": "95.08",
+      "name": "Nduga",
+      "type": "kabupaten",
+      "capital": "Kenyam",
+      "population": 114890,
+      "area_km2": 5886.89
+    },
+    {
+      "province_code": "96",
+      "province_name": "Papua Barat Daya",
+      "code": "96.01",
+      "name": "Sorong",
+      "type": "kabupaten",
+      "capital": "Aimas",
+      "population": 124207,
+      "area_km2": 7564.65
+    },
+    {
+      "province_code": "96",
+      "province_name": "Papua Barat Daya",
+      "code": "96.02",
+      "name": "Sorong Selatan",
+      "type": "kabupaten",
+      "capital": "Teminabuan",
+      "population": 57297,
+      "area_km2": 6570.23
+    },
+    {
+      "province_code": "96",
+      "province_name": "Papua Barat Daya",
+      "code": "96.03",
+      "name": "Raja Ampat",
+      "type": "kabupaten",
+      "capital": "Waisai",
+      "population": 71605,
+      "area_km2": 7442.31
+    },
+    {
+      "province_code": "96",
+      "province_name": "Papua Barat Daya",
+      "code": "96.04",
+      "name": "Tambrauw",
+      "type": "kabupaten",
+      "capital": "Fef",
+      "population": 32070,
+      "area_km2": 11954.82
+    },
+    {
+      "province_code": "96",
+      "province_name": "Papua Barat Daya",
+      "code": "96.05",
+      "name": "Maybrat",
+      "type": "kabupaten",
+      "capital": "Kumurkek",
+      "population": 48803,
+      "area_km2": 5385.68,
+      "note": "Ibu kota Kumurkek (Distrik Aifat) per PP 41/2019; sebagian tabel lama menulis Aifat/Ayamaru."
+    },
+    {
+      "province_code": "96",
+      "province_name": "Papua Barat Daya",
+      "code": "96.71",
+      "name": "Sorong",
+      "type": "kota",
+      "capital": "Sorong",
+      "population": 302452,
+      "area_km2": 205.26
+    }
+  ]
+}

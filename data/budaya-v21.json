@@ -1,0 +1,358 @@
+{
+ "metadata": {
+  "title": "Budaya mendalam Nusantara Quest v2.1",
+  "accessed": "2026-12-25",
+  "method": "Riset web per kawasan (Sumatra, Jawa-Bali-Nusa Tenggara, Kalimantan-Sulawesi, Maluku-Papua); sumber Kemendikbudristek/Warisan Budaya, pemprov, museum, ensiklopedia, Wikipedia sebagai penopang bertanda. Pilihan adalah yang paling dikenal/resmi, bukan satu-satunya budaya provinsi dan bukan klaim kepemilikan eksklusif.",
+  "caveats": [
+   "Satu provinsi umumnya multietnis; pakaian/sapaan adalah contoh suku/bahasa yang terdokumentasi, bukan seragam seluruh provinsi, terutama Papua.",
+   "Budaya Melayu, Minangkabau, Batak, Dayak, Banjar, Bugis-Makassar, Mandar, parang-salawaku, koteka/noken/rok rumbai melintasi batas provinsi.",
+   "Festival yang dipilih perayaan publik; unsur sakral di dalamnya (Seba Baduy, Sekaten, Pasola, Seren Taun, Tabot/Tabuik, Erau) harus disajikan dengan hormat, ritual tertutup tidak digambarkan sebagai atraksi.",
+   "Flora/fauna identitas umumnya tidak endemik provinsi kecuali dinyatakan; daftar identitas lama dan ikon publik bisa berbeda (Bengkulu, Lampung, Kalimantan Utara, Papua hasil pemekaran).",
+   "Sapaan paling ragu: Hatam (Papua Barat), Moi (Papua Barat Daya), Asmat dormomo, Madura, Mandar; Kalimantan Utara dan Sulawesi Tenggara yang tercatat semboyan/falsafah, bukan sapaan harian. Ejaan nama dan sapaan bervariasi antar sumber/dialek."
+  ]
+ },
+ "provinces": [
+  {
+   "code": "11",
+   "name": "Aceh",
+   "traditional_clothing": "Ulee Balang: Linto Baro (pria) dan Dara Baro (wanita) bersulam benang emas; ragam Gayo, Alas, Aneuk Jamee juga ada",
+   "traditional_weapon": "Rencong",
+   "festival": "Meugang — memasak dan berbagi daging bersama keluarga/kerabat, 1–2 hari sebelum Ramadan, Idulfitri, dan Iduladha",
+   "flora_fauna": "Flora identitas bungong jeumpa/cempaka kuning; fauna identitas ceumpala kuneng (daftar lama) — cempaka tersebar luas, bukan endemik",
+   "greeting": "“Peu haba?” (Aceh) = apa kabar?"
+  },
+  {
+   "code": "12",
+   "name": "Sumatera Utara",
+   "traditional_clothing": "Busana Batak dengan kain ulos (berbeda menurut puak); juga Melayu Deli, Karo, Nias, dll.",
+   "traditional_weapon": "Piso Gaja Dompak (Batak Toba, pusaka kerajaan)",
+   "festival": "Festival Danau Toba — festival budaya tahunan kawasan Danau Toba",
+   "flora_fauna": "Flora identitas kenanga, fauna identitas beo Nias (daftar lama); andaliman dikenal dari kawasan Danau Toba — bukan endemik satu provinsi",
+   "greeting": "“Horas!” (Batak) = selamat, sehat, sejahtera; Karo: “Mejuah-juah”, Nias: “Ya'ahowu”"
+  },
+  {
+   "code": "13",
+   "name": "Sumatera Barat",
+   "traditional_clothing": "Bundo Kanduang/Limpapeh Rumah Nan Gadang (perempuan Minangkabau, tingkuluak menyerupai atap rumah gadang)",
+   "traditional_weapon": "Kurambiak (kerambit)",
+   "festival": "Tabuik Pariaman — 1–10 Muharram, puncak 10 Muharram; tradisi serumpun juga dikenal sebagai Tabot di Bengkulu",
+   "flora_fauna": "Flora resmi andalas, fauna resmi kuau raja — keduanya tersebar lebih luas, bukan endemik provinsi",
+   "greeting": "“Apo kaba?” (Minangkabau) = apa kabar?"
+  },
+  {
+   "code": "14",
+   "name": "Riau",
+   "traditional_clothing": "Busana Melayu Riau: cekak musang/teluk belanga, tanjak, kain samping; baju kurung/kebaya labuh — juga dikenal di Kepulauan Riau",
+   "traditional_weapon": "Badik tumbuk lada (juga dikenal di Siak, Deli, Kepulauan Riau)",
+   "festival": "Festival Pacu Jalur, Kuantan Singingi — lomba perahu tahunan, umumnya sekitar Agustus",
+   "flora_fauna": "Flora identitas nibung, fauna identitas serindit (daftar lama) — tersebar luas, bukan endemik",
+   "greeting": "“Apa khabar?” (Melayu Riau) = apa kabar?"
+  },
+  {
+   "code": "15",
+   "name": "Jambi",
+   "traditional_clothing": "Baju kurung tanggung Melayu Jambi bersulam benang emas, songket dan tengkuluk",
+   "traditional_weapon": "Keris Siginjai (pusaka Kesultanan Jambi)",
+   "festival": "Festival Batanghari — festival budaya publik tahunan di Kota Jambi, umumnya Agustus",
+   "flora_fauna": "Flora identitas pinang merah, fauna identitas harimau sumatra — bukan endemik Jambi",
+   "greeting": "“Apo kabar?” (Melayu Jambi) = apa kabar?"
+  },
+  {
+   "code": "16",
+   "name": "Sumatera Selatan",
+   "traditional_clothing": "Aesan Gede dan Aesan Paksangko (pengantin Melayu Palembang bersongket)",
+   "traditional_weapon": "Keris Palembang",
+   "festival": "Festival Sriwijaya — festival budaya tahunan di Palembang",
+   "flora_fauna": "Flora identitas duku, fauna identitas ikan belida — tersebar lebih luas, belida kini langka di Musi",
+   "greeting": "“Apo kabar?” / “Cak mano kabarnyo?” (Melayu Palembang) = apa/bagaimana kabarnya?"
+  },
+  {
+   "code": "17",
+   "name": "Bengkulu",
+   "traditional_clothing": "Baju betabur (pengantin Melayu Bengkulu bertabur hiasan keemasan)",
+   "traditional_weapon": "Rudus",
+   "festival": "Festival Tabot — 1–10 Muharram di Kota Bengkulu; tradisi serumpun juga dikenal sebagai Tabuik di Pariaman",
+   "flora_fauna": "Rafflesia arnoldii dan ayam burgo paling dikenal publik (daftar resmi lama: bunga bangkai raksasa dan beruang madu) — rafflesia juga tumbuh di provinsi Sumatra lain",
+   "greeting": "“Apo kabar?” (Melayu Bengkulu) = apa kabar?"
+  },
+  {
+   "code": "18",
+   "name": "Lampung",
+   "traditional_clothing": "Busana Pepadun (dominan putih) dan Saibatin (dominan merah), kain tapis dan siger",
+   "traditional_weapon": "Keris Lampung/terapang",
+   "festival": "Festival Krakatau — festival budaya publik tahunan di Bandar Lampung",
+   "flora_fauna": "Fauna identitas gajah sumatra (Way Kambas kawasan konservasinya); flora daftar lama bunga asar — gajah tersebar di Sumatra, bukan endemik",
+   "greeting": "“Tabik Pun!” (Lampung) = salam hormat/permisi, dijawab “Iya Pun!”"
+  },
+  {
+   "code": "19",
+   "name": "Kepulauan Bangka Belitung",
+   "traditional_clothing": "Paksian (pengantin Bangka, tenun cual); busana Melayu berkopiah resam",
+   "traditional_weapon": "Siwar; parang dan keris panjang Belitung juga terdokumentasi",
+   "festival": "Festival Perang Ketupat Tempilang — bulan Ruah/Syaban menjelang Ramadan, Warisan Budaya Takbenda sejak 2024",
+   "flora_fauna": "Flora resmi nagasari, fauna resmi mentilin/tarsius Bangka — mentilin juga hidup di Sumatra selatan dan Kalimantan barat daya",
+   "greeting": "“Ape kabar?” (Melayu Bangka) = apa kabar?"
+  },
+  {
+   "code": "21",
+   "name": "Kepulauan Riau",
+   "traditional_clothing": "Busana Melayu Kepri: teluk belanga/cekak musang, tanjak, kain samping; baju kurung/kebaya labuh — juga dikenal di Riau",
+   "traditional_weapon": "Tumbuk lada/badek tumbuk (juga dikenal di Deli dan Siak)",
+   "festival": "Penyengat Heritage — festival budaya Melayu di Pulau Penyengat, Tanjungpinang",
+   "flora_fauna": "Flora identitas sirih, fauna identitas kakap merah (daftar lama); gonggong dikenal publik — sirih dan kakap tersebar sangat luas",
+   "greeting": "“Apa khabar?” (Melayu Kepulauan Riau) = apa kabar?"
+  },
+  {
+   "code": "31",
+   "name": "DKI Jakarta",
+   "traditional_clothing": "Kebaya Encim (perempuan); Baju Sadariah/Ujung Serong (laki-laki Betawi)",
+   "traditional_weapon": "Golok Betawi (juga dikenal di Banten dan Jawa Barat)",
+   "festival": "Lebaran Betawi — perayaan budaya publik tahunan pasca-Idulfitri",
+   "flora_fauna": "Flora salak condet, fauna elang bondol — bukan endemik Jakarta",
+   "greeting": "“Ape kabar?” (Betawi) = apa kabar?"
+  },
+  {
+   "code": "32",
+   "name": "Jawa Barat",
+   "traditional_clothing": "Kebaya Sunda (perempuan); pangsi/beskap (laki-laki)",
+   "traditional_weapon": "Kujang",
+   "festival": "Seren Taun — syukur panen padi masyarakat Sunda, juga dikenal di komunitas Sunda Banten",
+   "flora_fauna": "Flora gandaria, fauna macan tutul Jawa — endemik Pulau Jawa, bukan hanya Jawa Barat",
+   "greeting": "“Sampurasun” (Sunda) = salam pembuka/doa keselamatan, dijawab “Rampés”"
+  },
+  {
+   "code": "33",
+   "name": "Jawa Tengah",
+   "traditional_clothing": "Jawi Jangkep/beskap dan blangkon (laki-laki); kebaya (perempuan)",
+   "traditional_weapon": "Keris (juga dikenal luas di Yogyakarta, Jawa Timur, Bali, NTB)",
+   "festival": "Dieng Culture Festival — festival budaya publik tahunan, umumnya Agustus",
+   "flora_fauna": "Flora kantil/cempaka putih, fauna kepodang emas — bukan endemik Jawa Tengah",
+   "greeting": "“Sugeng rawuh” (Jawa krama) = selamat datang"
+  },
+  {
+   "code": "34",
+   "name": "DI Yogyakarta",
+   "traditional_clothing": "Surjan lurik (laki-laki); kebaya kutubaru (perempuan)",
+   "traditional_weapon": "Keris gaya Yogyakarta",
+   "festival": "Sekaten dan Grebeg Maulud — bulan Mulud, sebagian prosesi terbuka untuk publik; juga dikenal di Surakarta",
+   "flora_fauna": "Flora kepel, fauna perkutut — bukan endemik DI Yogyakarta",
+   "greeting": "“Sugeng enjang” (Jawa krama) = selamat pagi"
+  },
+  {
+   "code": "35",
+   "name": "Jawa Timur",
+   "traditional_clothing": "Pesa'an Madura (laki-laki); kebaya rancongan (perempuan Madura)",
+   "traditional_weapon": "Celurit Madura",
+   "festival": "Festival Nasional Reog Ponorogo dalam Grebeg Suro — sekitar 1 Suro/1 Muharam",
+   "flora_fauna": "Flora sedap malam, fauna ayam bekisar — bekisar hasil persilangan, bukan endemik alami",
+   "greeting": "“Bârâmma kabhârrâ?” (Madura) = apa kabarnya? (ejaan bervariasi)"
+  },
+  {
+   "code": "36",
+   "name": "Banten",
+   "traditional_clothing": "Pangsi/koko (laki-laki); kebaya (perempuan)",
+   "traditional_weapon": "Golok Ciomas (juga dikenal di Jakarta dan Jawa Barat)",
+   "festival": "Seba Baduy — arak-arakan tahunan Urang Kanekes umumnya April–Mei; ritual intinya sakral",
+   "flora_fauna": "Flora kokoleceran endemik Ujung Kulon; fauna badak Jawa, populasi liar kini hanya di Ujung Kulon",
+   "greeting": "“Sampurasun” (Sunda Banten) = salam pembuka, dijawab “Rampés”; juga dikenal di Jawa Barat"
+  },
+  {
+   "code": "51",
+   "name": "Bali",
+   "traditional_clothing": "Payas Agung seremonial; kebaya dan kamen (perempuan), kamen/saput dan udeng (laki-laki)",
+   "traditional_weapon": "Keris Bali; juga blakas",
+   "festival": "Pesta Kesenian Bali — festival seni publik tahunan di Denpasar, umumnya Juni–Juli",
+   "flora_fauna": "Flora majegau; fauna jalak Bali, endemik Bali",
+   "greeting": "“Om Swastiastu” = semoga selamat/sejahtera atas karunia Tuhan (salam Hindu Bali, gunakan dengan hormat)"
+  },
+  {
+   "code": "52",
+   "name": "Nusa Tenggara Barat",
+   "traditional_clothing": "Pegon dan capuk Sasak (laki-laki), baju lambung Sasak (perempuan); rimpu dikenal di Bima/Dompu",
+   "traditional_weapon": "Keris",
+   "festival": "Bau Nyale — perayaan tahunan masyarakat Sasak di pantai selatan Lombok, umumnya Februari–Maret",
+   "flora_fauna": "Flora ajan kelicung; fauna rusa timor — bukan endemik NTB",
+   "greeting": "“Berembe kabar?” (Sasak) = apa/bagaimana kabar?"
+  },
+  {
+   "code": "53",
+   "name": "Nusa Tenggara Timur",
+   "traditional_clothing": "Tenun ikat Rote dengan Ti'i Langga (laki-laki); kain tenun (perempuan)",
+   "traditional_weapon": "Sundu",
+   "festival": "Pasola — adu ketangkasan berkuda masyarakat Sumba, umumnya Februari–Maret, berkaitan kepercayaan Marapu",
+   "flora_fauna": "Flora cendana; fauna komodo, endemik kepulauan NTT",
+   "greeting": "“Lu pung kabar dong karmana?” (Melayu Kupang) = bagaimana kabar kalian semua?"
+  },
+  {
+   "code": "61",
+   "name": "Kalimantan Barat",
+   "traditional_clothing": "King Baba dan King Bibinge Dayak; juga Telok Belanga Melayu",
+   "traditional_weapon": "Mandau",
+   "festival": "Pekan Gawai Dayak/Naik Dango sekitar April–Mei; Cap Go Meh Singkawang hari ke-15 Imlek",
+   "flora_fauna": "Flora resmi tengkawang tungkul, fauna resmi enggang gading — khas Borneo, tidak eksklusif Kalbar",
+   "greeting": "“Adil ka' talino, bacuramin ka' saruga, basengat ka' jubata” (Dayak Kanayatn) = adil kepada manusia, bercermin kepada surga, bergantung kepada Tuhan"
+  },
+  {
+   "code": "62",
+   "name": "Kalimantan Tengah",
+   "traditional_clothing": "Busana Dayak Ngaju: rompi sangkarut, ewah, ikat kepala berbulu enggang dan manik",
+   "traditional_weapon": "Mandau",
+   "festival": "Festival Budaya Isen Mulang, Palangka Raya, sekitar Mei",
+   "flora_fauna": "Flora resmi tenggaring (sejenis rambutan, bukan endemik); fauna resmi kuau-kerdil Kalimantan, endemik Borneo",
+   "greeting": "“Tabe salamat lingu nalatai, salam sujud karendem malempang” (salam Kaharingan/Dayak Kalteng) = selamat bertemu, semoga bahagia"
+  },
+  {
+   "code": "63",
+   "name": "Kalimantan Selatan",
+   "traditional_clothing": "Busana Banjar dan kain sasirangan; pengantin Bagajah Gamuling Baular Lulut dll.",
+   "traditional_weapon": "Keris dan mandau",
+   "festival": "Festival Budaya Pasar Terapung, Banjarmasin, sekitar Agustus–September",
+   "flora_fauna": "Flora resmi kasturi, mangga khas Kalimantan Selatan; fauna resmi bekantan, endemik Borneo",
+   "greeting": "“Kaya apa habar?” (Banjar) = apa kabar?"
+  },
+  {
+   "code": "64",
+   "name": "Kalimantan Timur",
+   "traditional_clothing": "Ta'a dan Sapei Sapaq Dayak Kenyah; busana Kutai baju takwo/kustim",
+   "traditional_weapon": "Mandau",
+   "festival": "Erau Adat Kutai, Tenggarong, biasanya September; sebagian prosesi kesultanan sakral",
+   "flora_fauna": "Flora resmi anggrek hitam khas Borneo; fauna resmi pesut Mahakam",
+   "greeting": "“Adil ka' talino, bacuramin ka' saruga, basengat ka' jubata” (salam Dayak) = adil kepada manusia, bercermin kepada surga, bergantung kepada Tuhan"
+  },
+  {
+   "code": "65",
+   "name": "Kalimantan Utara",
+   "traditional_clothing": "Ta'a dan Sapei Sapaq Dayak Kenyah; selampoy Tidung; Baju Bulungan",
+   "traditional_weapon": "Mandau",
+   "festival": "Festival Budaya Irau Malinau, sekitar Oktober",
+   "flora_fauna": "Anggrek hitam dan rangkong badak sering dicantumkan — khas Borneo, status resmi perlu cek Pemprov",
+   "greeting": "“Benuanta” (Bulungan) = tanah kita yang dibangun bersama (semboyan, bukan sapaan harian; sapaan baku belum terverifikasi)"
+  },
+  {
+   "code": "71",
+   "name": "Sulawesi Utara",
+   "traditional_clothing": "Karai–Wuyang Minahasa; Laku Tepu Sangihe–Talaud; Salu–Baniang Bolaang Mongondow",
+   "traditional_weapon": "Sabel/peda Minahasa",
+   "festival": "Tomohon International Flower Festival, sekitar Agustus",
+   "flora_fauna": "Flora resmi longusei; fauna resmi tangkasi/tarsius, endemik Sulawesi dan sekitarnya",
+   "greeting": "“Torang samua basudara” (Melayu Manado) = kita semua bersaudara"
+  },
+  {
+   "code": "72",
+   "name": "Sulawesi Tengah",
+   "traditional_clothing": "Baju Nggembe dan Baju Koje Kaili dengan sarung tenun Donggala",
+   "traditional_weapon": "Pasatimpo/keris dan guma/parang Kaili",
+   "festival": "Festival Danau Poso, Tentena, sekitar Oktober",
+   "flora_fauna": "Flora resmi eboni dan fauna resmi maleo, keduanya endemik Sulawesi",
+   "greeting": "“Tabe” (Kaili) = salam hormat/permisi"
+  },
+  {
+   "code": "73",
+   "name": "Sulawesi Selatan",
+   "traditional_clothing": "Baju bodo Bugis–Makassar dengan lipa' sabbe; jas tutup dan songkok (pria); busana Toraja berbeda",
+   "traditional_weapon": "Badik/kawali Bugis–Makassar",
+   "festival": "Festival Pinisi, Bulukumba — karnaval budaya maritim",
+   "flora_fauna": "Flora resmi lontar (tersebar luas); fauna resmi julang Sulawesi, endemik Sulawesi",
+   "greeting": "“Salama'ki tapada salama'” (Bugis–Makassar) = semoga Anda dan kita semua selamat/sejahtera"
+  },
+  {
+   "code": "74",
+   "name": "Sulawesi Tenggara",
+   "traditional_clothing": "Babu Nggawi Tolaki; dolomani Buton; busana Muna",
+   "traditional_weapon": "Parang taawu Tolaki",
+   "festival": "Wakatobi WAVE, sekitar awal Oktober",
+   "flora_fauna": "Flora resmi anggrek serat; fauna resmi anoa, endemik Sulawesi",
+   "greeting": "“Inae konasara iye pinesara” (Tolaki) = siapa menghargai adat akan dimuliakan (falsafah adat, bukan sapaan harian)"
+  },
+  {
+   "code": "75",
+   "name": "Gorontalo",
+   "traditional_clothing": "Bili'u (pengantin wanita) dan Paluwala/Makuta (pengantin pria)",
+   "traditional_weapon": "Wamilo",
+   "festival": "Festival Tumbilotohe — tiga malam terakhir Ramadan, lampu tradisional",
+   "flora_fauna": "Flora resmi gofasa; fauna resmi ikan bulalao — tersebar luas, bukan endemik",
+   "greeting": "“Paladu u dumodupo” (Gorontalo) = selamat pagi"
+  },
+  {
+   "code": "76",
+   "name": "Sulawesi Barat",
+   "traditional_clothing": "Pattuqduq Towaine Mandar dan lipa' saqbe; jas tutup dan songkok (pria)",
+   "traditional_weapon": "Badik Mandar (juga dikenal di Sulawesi Selatan)",
+   "festival": "Sayyang Pattudu — syukuran khatam Al-Qur'an, anak diarak berkuda berhias, umumnya sekitar Maulid",
+   "flora_fauna": "Flora resmi cempaka hutan kasar; fauna resmi mandar dengkur, endemik Sulawesi",
+   "greeting": "“Salama'” (Mandar) = selamat (bentuk paling aman; ejaan frasa panjang belum terverifikasi)"
+  },
+  {
+   "code": "81",
+   "name": "Maluku",
+   "traditional_clothing": "Baju cele dan kain salele; kebaya dansa perempuan Ambon/Lease",
+   "traditional_weapon": "Parang dan salawaku (juga dikenal di Maluku Utara)",
+   "festival": "Festival Teluk Ambon — festival budaya modern, biasanya sekitar September–Oktober",
+   "flora_fauna": "Flora identitas anggrek larat; fauna identitas nuri raja Ambon, sebaran kepulauan Maluku",
+   "greeting": "“Amato” (Melayu Ambon) = selamat tinggal/selamat jalan"
+  },
+  {
+   "code": "82",
+   "name": "Maluku Utara",
+   "traditional_clothing": "Manteren lamo (kebesaran Sultan Ternate) dan kimun gia (perempuan bangsawan Ternate/Tidore)",
+   "traditional_weapon": "Parang/peda dan salawaku (juga dikenal di Maluku)",
+   "festival": "Festival Legu Gam Moloku Kie Raha, Ternate, rangkaian sekitar April",
+   "flora_fauna": "Flora identitas cengkih, asli Maluku Utara kini dibudidayakan luas; fauna identitas bidadari Halmahera, endemik Halmahera–Bacan–Kasiruta",
+   "greeting": "“Suba Jou” (Ternate) = salam penghormatan kepada yang dituakan/tamu terhormat"
+  },
+  {
+   "code": "91",
+   "name": "Papua Barat",
+   "traditional_clothing": "Ewer rok rumbai daun sagu (nama populer bahan ajar); masyarakat Arfak cawat kulit kayu dan ikat pinggang mogra",
+   "traditional_weapon": "Busur dan anak panah, parang",
+   "festival": "Festival Teluk Doreh/Doreri, Manokwari — festival budaya modern sejak 2024",
+   "flora_fauna": "Flora identitas matoa (tersebar di Papua, bukan endemik provinsi); fauna identitas kasuari gelambir tunggal",
+   "greeting": "“Acem njabiyotio” (Hatam) = selamat pagi (ejaan perlu konfirmasi penutur)"
+  },
+  {
+   "code": "92",
+   "name": "Papua",
+   "traditional_clothing": "Contoh Sentani: yonggoli rok rumbai, malo/ambela, mori-mori manik, holbhoi noken",
+   "traditional_weapon": "Busur dan panah, tombak",
+   "festival": "Festival Danau Sentani, Kab. Jayapura, biasanya Juni",
+   "flora_fauna": "Flora identitas lama buah merah (lebih khas pegunungan tengah); fauna identitas cenderawasih dua belas kawat",
+   "greeting": "“Syowi” (Biak) = hormat/salam; “kasumasa” = terima kasih"
+  },
+  {
+   "code": "93",
+   "name": "Papua Selatan",
+   "traditional_clothing": "Rok rumbai daun sagu dan cawat kulit kayu Asmat/Marind, hiasan bulu kasuari",
+   "traditional_weapon": "Busur dan panah; pisuwe belati tulang",
+   "festival": "Festival Asmat Pokman, Agats, biasanya Oktober",
+   "flora_fauna": "Sagu pangan pokok (bukan endemik); fauna identitas walabi di TN Wasur, juga hidup di Australia utara",
+   "greeting": "“Dormomo” (Asmat) = sapaan terima kasih/salam syukur (arti persis perlu cek kamus)"
+  },
+  {
+   "code": "94",
+   "name": "Papua Tengah",
+   "traditional_clothing": "Contoh Mee: koteka (pria), moge rok rumbai kulit kayu (perempuan); pesisir Kamoro tauri daun sagu",
+   "traditional_weapon": "Uka busur dan mapega panah (Mee)",
+   "festival": "Festival Danau Paniai MeeMoWoAu — festival budaya modern sejak 2024",
+   "flora_fauna": "Flora resmi pisang tongka langit; fauna resmi hiu paus Teluk Cenderawasih — bukan endemik",
+   "greeting": "“Koyao” (Mee) = halo/selamat (varian dialek koya/koha)"
+  },
+  {
+   "code": "95",
+   "name": "Papua Pegunungan",
+   "traditional_clothing": "Contoh Dani/Hubula: holim/koteka (pria), sali dan yokal (perempuan), noken",
+   "traditional_weapon": "Sege tombak kayu panjang, busur dan panah, kapak batu",
+   "festival": "Festival Budaya Lembah Baliem, Wamena, biasanya Agustus",
+   "flora_fauna": "Buah merah dan anggrek pegunungan; cenderawasih pegunungan, kuskus pohon, kanguru pohon",
+   "greeting": "“Wa wa wa” (Dani/Hubula) = salam dan terima kasih (ejaan bervariasi)"
+  },
+  {
+   "code": "96",
+   "name": "Papua Barat Daya",
+   "traditional_clothing": "Contoh Moi: angsling busana kulit kayu agmai, mahkota perahu woser, noken",
+   "traditional_weapon": "Busur, panah, dan tombak",
+   "festival": "Festival Egek, Malaumkarta Sorong — festival budaya modern suku Moi sejak 2023",
+   "flora_fauna": "Cenderawasih merah endemik Waigeo–Batanta, Raja Ampat; fauna identitas kakatua raja tersebar luas di Papua",
+   "greeting": "“Lau Wobok” (Moi) = selamat pagi (ejaan perlu konfirmasi penutur)"
+  }
+ ]
+}

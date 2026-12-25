@@ -1,0 +1,1423 @@
+{
+ "metadata": {
+  "title": "Kabupaten/kota kawasan Kalimantan dan Sulawesi — Nusantara Quest",
+  "region": "Kalimantan + Sulawesi (11 provinsi)",
+  "accessed": "2026-12-25",
+  "total_regencies": 137,
+  "counts_by_province_code": {
+   "61": 14,
+   "62": 14,
+   "63": 13,
+   "64": 10,
+   "65": 5,
+   "71": 15,
+   "72": 13,
+   "73": 24,
+   "74": 17,
+   "75": 6,
+   "76": 6
+  },
+  "provinces_project_code": {
+   "61": "Kalimantan Barat",
+   "62": "Kalimantan Tengah",
+   "63": "Kalimantan Selatan",
+   "64": "Kalimantan Timur",
+   "65": "Kalimantan Utara",
+   "71": "Sulawesi Utara",
+   "72": "Sulawesi Tengah",
+   "73": "Sulawesi Selatan",
+   "74": "Sulawesi Tenggara",
+   "75": "Gorontalo",
+   "76": "Sulawesi Barat"
+  },
+  "code_basis": "code = kode Kemendagri kabupaten/kota menurut Kepmendagri 300.2.2-2138/2025 jo. 300.2.2-2430/2025 (perubahan 2430 hanya lampiran pulau Aceh/Sumatera Utara), diverifikasi lewat transkripsi cahyadsn/wilayah (apiindonesia.id, sinkron 18 September 2026); awalan = province_code proyek. Kabupaten .01 dst., kota .71 dst.; celah nomor (mis. 64.04-64.06, 73.19-73.21) adalah sisa pemekaran/pindah provinsi, tidak diisi. Kode BPS dapat berbeda dari kode Kemendagri (mis. Kalimantan Utara, Sulawesi Barat, Mahakam Ulu 64.11) — dataset ini memakai Kemendagri. Nama tanpa awalan Kabupaten/Kota.",
+  "population_basis": "BPS, proyeksi penduduk pertengahan tahun (Juni) 2025 hasil Sensus Penduduk 2020, Tabel 3.1.1 publikasi 'Provinsi ... Dalam Angka 2026' untuk seluruh 11 provinsi. Lengkap 137/137. Presisi terbitan berbeda: Kalimantan Barat dan Sulawesi Barat jiwa eksak; 9 provinsi lain ribu jiwa 2 desimal (kelipatan 10 jiwa) dikali 1.000 apa adanya. Karena pembulatan, jumlah komponen berselisih kecil dari total provinsi terbitan (Kalteng +20, Kalsel +10, Kaltara -10, Sultra +20, Gorontalo +10 jiwa). Bukan data Dukcapil/Kemendagri dan bukan SUPAS 2025. Kalimantan Selatan: PDF BPS tidak terindeks saat riset; angka dari transkripsi sekunder yang mengutip BPS Dalam Angka 2026 (lihat file sumber). Penajam Paser Utara dan Kutai Kartanegara melonjak karena asumsi perpindahan IKN.",
+  "area_basis": "Luas daratan km2 Tabel 1.1.1 publikasi yang sama ('Luas Daerah dan Jumlah Pulau Menurut Kabupaten/Kota, 2025'), basis Kepmendagri 300.2.2-2138/2025 (25 April 2025) jo. 300.2.2-2430/2025, penghitungan terkait BIG. Presisi: Kalbar, Kalteng, Kalsel, Kaltim, Sulteng 3 desimal; Sulut, Sulsel, Sultra, Gorontalo, Sulbar 2 desimal; Kaltara km2 bulat apa adanya (luas laut tidak termasuk). Jumlah komponen vs total provinsi terbitan sama persis kecuali selisih pembulatan <=0,01 km2. Dataset provinsi proyek (statistik-v17) memakai basis luas 2022, jadi total luas provinsi dapat sedikit berbeda.",
+  "capital_basis": "Ibu kota/pusat pemerintahan menurut kolom ibu kota Tabel 1.1.1 BPS masing-masing provinsi; untuk kota nama kota itu sendiri. Pengecualian/varian dicatat pada field note (Sanggau-Kapuas, Ketapang-Delta Pawan, Paser-Tana Paser, Mahakam Ulu-Long Bagun, Kab. Gorontalo-Limboto).",
+  "completeness": "137/137 kabupaten/kota terisi penuh (code, name, type, capital, population, area_km2); tidak ada null.",
+  "sources_file": "kabkota-kalimantan-sulawesi-sumber.md"
+ },
+ "regencies": [
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.01",
+   "name": "Sambas",
+   "type": "kabupaten",
+   "capital": "Sambas",
+   "population": 661452,
+   "area_km2": 5928.221
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.02",
+   "name": "Mempawah",
+   "type": "kabupaten",
+   "capital": "Mempawah",
+   "population": 320630,
+   "area_km2": 1934.827
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.03",
+   "name": "Sanggau",
+   "type": "kabupaten",
+   "capital": "Kapuas",
+   "population": 516710,
+   "area_km2": 12452.224,
+   "note": "Ibu kota Kapuas; Tabel 1.1.1 BPS Kalbar menulis 'Sanggau'."
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.04",
+   "name": "Ketapang",
+   "type": "kabupaten",
+   "capital": "Delta Pawan",
+   "population": 607049,
+   "area_km2": 30012.023,
+   "note": "Ibu kota Delta Pawan; Tabel 1.1.1 BPS Kalbar menulis 'Ketapang'."
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.05",
+   "name": "Sintang",
+   "type": "kabupaten",
+   "capital": "Sintang",
+   "population": 449211,
+   "area_km2": 22025.788
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.06",
+   "name": "Kapuas Hulu",
+   "type": "kabupaten",
+   "capital": "Putussibau",
+   "population": 269049,
+   "area_km2": 31318.246
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.07",
+   "name": "Bengkayang",
+   "type": "kabupaten",
+   "capital": "Bengkayang",
+   "population": 307823,
+   "area_km2": 5488.322
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.08",
+   "name": "Landak",
+   "type": "kabupaten",
+   "capital": "Ngabang",
+   "population": 424472,
+   "area_km2": 8430.711
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.09",
+   "name": "Sekadau",
+   "type": "kabupaten",
+   "capital": "Sekadau",
+   "population": 225219,
+   "area_km2": 5979.044
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.10",
+   "name": "Melawi",
+   "type": "kabupaten",
+   "capital": "Nanga Pinoh",
+   "population": 246920,
+   "area_km2": 10122.513
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.11",
+   "name": "Kayong Utara",
+   "type": "kabupaten",
+   "capital": "Sukadana",
+   "population": 137290,
+   "area_km2": 4108.533
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.12",
+   "name": "Kubu Raya",
+   "type": "kabupaten",
+   "capital": "Sungai Raya",
+   "population": 660374,
+   "area_km2": 8549.057
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.71",
+   "name": "Pontianak",
+   "type": "kota",
+   "capital": "Pontianak",
+   "population": 686019,
+   "area_km2": 118.209
+  },
+  {
+   "province_code": "61",
+   "province_name": "Kalimantan Barat",
+   "code": "61.72",
+   "name": "Singkawang",
+   "type": "kota",
+   "capital": "Singkawang",
+   "population": 253812,
+   "area_km2": 550.345
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.01",
+   "name": "Kotawaringin Barat",
+   "type": "kabupaten",
+   "capital": "Pangkalan Bun",
+   "population": 285740,
+   "area_km2": 9475.854
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.02",
+   "name": "Kotawaringin Timur",
+   "type": "kabupaten",
+   "capital": "Sampit",
+   "population": 452870,
+   "area_km2": 15541.88
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.03",
+   "name": "Kapuas",
+   "type": "kabupaten",
+   "capital": "Kuala Kapuas",
+   "population": 435070,
+   "area_km2": 17033.54
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.04",
+   "name": "Barito Selatan",
+   "type": "kabupaten",
+   "capital": "Buntok",
+   "population": 137060,
+   "area_km2": 6267.084
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.05",
+   "name": "Barito Utara",
+   "type": "kabupaten",
+   "capital": "Muara Teweh",
+   "population": 164620,
+   "area_km2": 9984.808
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.06",
+   "name": "Katingan",
+   "type": "kabupaten",
+   "capital": "Kasongan",
+   "population": 174340,
+   "area_km2": 20380.503
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.07",
+   "name": "Seruyan",
+   "type": "kabupaten",
+   "capital": "Kuala Pembuang",
+   "population": 177320,
+   "area_km2": 15211.714
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.08",
+   "name": "Sukamara",
+   "type": "kabupaten",
+   "capital": "Sukamara",
+   "population": 68980,
+   "area_km2": 3310.13
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.09",
+   "name": "Lamandau",
+   "type": "kabupaten",
+   "capital": "Nanga Bulik",
+   "population": 105210,
+   "area_km2": 7632.394
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.10",
+   "name": "Gunung Mas",
+   "type": "kabupaten",
+   "capital": "Kuala Kurun",
+   "population": 148230,
+   "area_km2": 9305.756
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.11",
+   "name": "Pulang Pisau",
+   "type": "kabupaten",
+   "capital": "Pulang Pisau",
+   "population": 140780,
+   "area_km2": 9650.158
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.12",
+   "name": "Murung Raya",
+   "type": "kabupaten",
+   "capital": "Puruk Cahu",
+   "population": 120220,
+   "area_km2": 23575.328
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.13",
+   "name": "Barito Timur",
+   "type": "kabupaten",
+   "capital": "Tamiang Layang",
+   "population": 120200,
+   "area_km2": 3212.515
+  },
+  {
+   "province_code": "62",
+   "province_name": "Kalimantan Tengah",
+   "code": "62.71",
+   "name": "Palangka Raya",
+   "type": "kota",
+   "capital": "Palangka Raya",
+   "population": 314370,
+   "area_km2": 2848.699,
+   "note": "Batang tubuh Kepmendagri menulis 'Palangkaraya'; ejaan BPS 'Palangka Raya' dipakai."
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.01",
+   "name": "Tanah Laut",
+   "type": "kabupaten",
+   "capital": "Pelaihari",
+   "population": 368910,
+   "area_km2": 3841.157
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.02",
+   "name": "Kotabaru",
+   "type": "kabupaten",
+   "capital": "Kotabaru",
+   "population": 348250,
+   "area_km2": 9345.91
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.03",
+   "name": "Banjar",
+   "type": "kabupaten",
+   "capital": "Martapura",
+   "population": 609640,
+   "area_km2": 4588.37
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.04",
+   "name": "Barito Kuala",
+   "type": "kabupaten",
+   "capital": "Marabahan",
+   "population": 335650,
+   "area_km2": 2425.829
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.05",
+   "name": "Tapin",
+   "type": "kabupaten",
+   "capital": "Rantau",
+   "population": 201200,
+   "area_km2": 2155.939
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.06",
+   "name": "Hulu Sungai Selatan",
+   "type": "kabupaten",
+   "capital": "Kandangan",
+   "population": 241530,
+   "area_km2": 1697.224
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.07",
+   "name": "Hulu Sungai Tengah",
+   "type": "kabupaten",
+   "capital": "Barabai",
+   "population": 271230,
+   "area_km2": 1573.538
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.08",
+   "name": "Hulu Sungai Utara",
+   "type": "kabupaten",
+   "capital": "Amuntai",
+   "population": 239640,
+   "area_km2": 907.491
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.09",
+   "name": "Tabalong",
+   "type": "kabupaten",
+   "capital": "Tanjung",
+   "population": 270300,
+   "area_km2": 3473.069
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.10",
+   "name": "Tanah Bumbu",
+   "type": "kabupaten",
+   "capital": "Batulicin",
+   "population": 347260,
+   "area_km2": 4884.861
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.11",
+   "name": "Balangan",
+   "type": "kabupaten",
+   "capital": "Paringin",
+   "population": 140090,
+   "area_km2": 1828.513
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.71",
+   "name": "Banjarmasin",
+   "type": "kota",
+   "capital": "Banjarmasin",
+   "population": 670840,
+   "area_km2": 98.372
+  },
+  {
+   "province_code": "63",
+   "province_name": "Kalimantan Selatan",
+   "code": "63.72",
+   "name": "Banjarbaru",
+   "type": "kota",
+   "capital": "Banjarbaru",
+   "population": 278800,
+   "area_km2": 305.153
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.01",
+   "name": "Paser",
+   "type": "kabupaten",
+   "capital": "Tana Paser",
+   "population": 289750,
+   "area_km2": 10780.677,
+   "note": "Ibu kota Tana Paser menurut BPS Kaltim 2026; nama lama/umum: Tanah Grogot."
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.02",
+   "name": "Kutai Kartanegara",
+   "type": "kabupaten",
+   "capital": "Tenggarong",
+   "population": 845620,
+   "area_km2": 26912.065,
+   "note": "Proyeksi BPS ikut melonjak terkait IKN; lihat catatan Penajam Paser Utara."
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.03",
+   "name": "Berau",
+   "type": "kabupaten",
+   "capital": "Tanjung Redeb",
+   "population": 265300,
+   "area_km2": 20999.287
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.07",
+   "name": "Kutai Barat",
+   "type": "kabupaten",
+   "capital": "Sendawar",
+   "population": 180300,
+   "area_km2": 13611.168
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.08",
+   "name": "Kutai Timur",
+   "type": "kabupaten",
+   "capital": "Sangatta",
+   "population": 470400,
+   "area_km2": 31572.691
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.09",
+   "name": "Penajam Paser Utara",
+   "type": "kabupaten",
+   "capital": "Penajam",
+   "population": 400030,
+   "area_km2": 3197.199,
+   "note": "Proyeksi BPS melonjak terkait IKN (laju 2020-2025 18,49%/tahun); bukan pencacahan/registrasi, sensitif asumsi perpindahan IKN. IKN bukan kab/kota tersendiri."
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.11",
+   "name": "Mahakam Ulu",
+   "type": "kabupaten",
+   "capital": "Long Bagun",
+   "population": 34740,
+   "area_km2": 18492.238,
+   "note": "Ibu kota Long Bagun menurut BPS Kaltim 2026; nama lama/umum: Ujoh Bilang. Kode Kemendagri 64.11 (bukan 64.12)."
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.71",
+   "name": "Balikpapan",
+   "type": "kota",
+   "capital": "Balikpapan",
+   "population": 725440,
+   "area_km2": 509.45
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.72",
+   "name": "Samarinda",
+   "type": "kota",
+   "capital": "Samarinda",
+   "population": 865310,
+   "area_km2": 716.783
+  },
+  {
+   "province_code": "64",
+   "province_name": "Kalimantan Timur",
+   "code": "64.74",
+   "name": "Bontang",
+   "type": "kota",
+   "capital": "Bontang",
+   "population": 190710,
+   "area_km2": 160.2
+  },
+  {
+   "province_code": "65",
+   "province_name": "Kalimantan Utara",
+   "code": "65.01",
+   "name": "Bulungan",
+   "type": "kabupaten",
+   "capital": "Tanjung Selor",
+   "population": 162400,
+   "area_km2": 13720
+  },
+  {
+   "province_code": "65",
+   "province_name": "Kalimantan Utara",
+   "code": "65.02",
+   "name": "Malinau",
+   "type": "kabupaten",
+   "capital": "Malinau Kota",
+   "population": 87490,
+   "area_km2": 38902
+  },
+  {
+   "province_code": "65",
+   "province_name": "Kalimantan Utara",
+   "code": "65.03",
+   "name": "Nunukan",
+   "type": "kabupaten",
+   "capital": "Nunukan",
+   "population": 213980,
+   "area_km2": 13550
+  },
+  {
+   "province_code": "65",
+   "province_name": "Kalimantan Utara",
+   "code": "65.04",
+   "name": "Tana Tidung",
+   "type": "kabupaten",
+   "capital": "Tideng Pale",
+   "population": 28820,
+   "area_km2": 3481
+  },
+  {
+   "province_code": "65",
+   "province_name": "Kalimantan Utara",
+   "code": "65.71",
+   "name": "Tarakan",
+   "type": "kota",
+   "capital": "Tarakan",
+   "population": 256670,
+   "area_km2": 248
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.01",
+   "name": "Bolaang Mongondow",
+   "type": "kabupaten",
+   "capital": "Lolak",
+   "population": 259360,
+   "area_km2": 3291.24
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.02",
+   "name": "Minahasa",
+   "type": "kabupaten",
+   "capital": "Tondano",
+   "population": 355120,
+   "area_km2": 1128.25
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.03",
+   "name": "Kepulauan Sangihe",
+   "type": "kabupaten",
+   "capital": "Tahuna",
+   "population": 143650,
+   "area_km2": 596.46
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.04",
+   "name": "Kepulauan Talaud",
+   "type": "kabupaten",
+   "capital": "Melonguane",
+   "population": 99280,
+   "area_km2": 1009.74
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.05",
+   "name": "Minahasa Selatan",
+   "type": "kabupaten",
+   "capital": "Amurang",
+   "population": 242490,
+   "area_km2": 1455.91
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.06",
+   "name": "Minahasa Utara",
+   "type": "kabupaten",
+   "capital": "Airmadidi",
+   "population": 235630,
+   "area_km2": 992.98
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.07",
+   "name": "Minahasa Tenggara",
+   "type": "kabupaten",
+   "capital": "Ratahan",
+   "population": 121520,
+   "area_km2": 752.79
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.08",
+   "name": "Bolaang Mongondow Utara",
+   "type": "kabupaten",
+   "capital": "Boroko",
+   "population": 88270,
+   "area_km2": 1643.86
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.09",
+   "name": "Kepulauan Siau Tagulandang Biaro",
+   "type": "kabupaten",
+   "capital": "Ondong Siau",
+   "population": 74450,
+   "area_km2": 215.61,
+   "note": "Kepmendagri menyingkat nama 'Kep. Siau Tagulandang Biaro'; nama lengkap BPS dipakai."
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.10",
+   "name": "Bolaang Mongondow Timur",
+   "type": "kabupaten",
+   "capital": "Tutuyan",
+   "population": 93230,
+   "area_km2": 859.68
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.11",
+   "name": "Bolaang Mongondow Selatan",
+   "type": "kabupaten",
+   "capital": "Bolang Uki",
+   "population": 73700,
+   "area_km2": 1772.83
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.71",
+   "name": "Manado",
+   "type": "kota",
+   "capital": "Manado",
+   "population": 462080,
+   "area_km2": 161.76
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.72",
+   "name": "Bitung",
+   "type": "kota",
+   "capital": "Bitung",
+   "population": 237430,
+   "area_km2": 329.36
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.73",
+   "name": "Tomohon",
+   "type": "kota",
+   "capital": "Tomohon",
+   "population": 104820,
+   "area_km2": 169.06
+  },
+  {
+   "province_code": "71",
+   "province_name": "Sulawesi Utara",
+   "code": "71.74",
+   "name": "Kotamobagu",
+   "type": "kota",
+   "capital": "Kotamobagu",
+   "population": 130410,
+   "area_km2": 108.89
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.01",
+   "name": "Banggai",
+   "type": "kabupaten",
+   "capital": "Luwuk",
+   "population": 381410,
+   "area_km2": 8241.143
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.02",
+   "name": "Poso",
+   "type": "kabupaten",
+   "capital": "Poso Kota",
+   "population": 256430,
+   "area_km2": 7544.965
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.03",
+   "name": "Donggala",
+   "type": "kabupaten",
+   "capital": "Banawa",
+   "population": 313620,
+   "area_km2": 5122.736
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.04",
+   "name": "Tolitoli",
+   "type": "kabupaten",
+   "capital": "Baolan",
+   "population": 236020,
+   "area_km2": 3695.945,
+   "note": "Batang tubuh Kepmendagri menulis 'Toli-Toli'; ejaan BPS 'Tolitoli' dipakai."
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.05",
+   "name": "Buol",
+   "type": "kabupaten",
+   "capital": "Biau",
+   "population": 154160,
+   "area_km2": 3719.205
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.06",
+   "name": "Morowali",
+   "type": "kabupaten",
+   "capital": "Bungku",
+   "population": 176080,
+   "area_km2": 4433.535
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.07",
+   "name": "Banggai Kepulauan",
+   "type": "kabupaten",
+   "capital": "Salakan",
+   "population": 125720,
+   "area_km2": 2378.048
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.08",
+   "name": "Parigi Moutong",
+   "type": "kabupaten",
+   "capital": "Parigi",
+   "population": 464770,
+   "area_km2": 5800.059
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.09",
+   "name": "Tojo Una-Una",
+   "type": "kabupaten",
+   "capital": "Ampana",
+   "population": 172600,
+   "area_km2": 5565.953
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.10",
+   "name": "Sigi",
+   "type": "kabupaten",
+   "capital": "Bora",
+   "population": 273240,
+   "area_km2": 5225.435
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.11",
+   "name": "Banggai Laut",
+   "type": "kabupaten",
+   "capital": "Banggai",
+   "population": 74940,
+   "area_km2": 680.306
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.12",
+   "name": "Morowali Utara",
+   "type": "kabupaten",
+   "capital": "Kolonodale",
+   "population": 129640,
+   "area_km2": 8733.733
+  },
+  {
+   "province_code": "72",
+   "province_name": "Sulawesi Tengah",
+   "code": "72.71",
+   "name": "Palu",
+   "type": "kota",
+   "capital": "Palu",
+   "population": 397470,
+   "area_km2": 355.92
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.01",
+   "name": "Kepulauan Selayar",
+   "type": "kabupaten",
+   "capital": "Benteng",
+   "population": 144230,
+   "area_km2": 1163.38
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.02",
+   "name": "Bulukumba",
+   "type": "kabupaten",
+   "capital": "Bulukumba",
+   "population": 459000,
+   "area_km2": 1175.56
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.03",
+   "name": "Bantaeng",
+   "type": "kabupaten",
+   "capital": "Bantaeng",
+   "population": 207650,
+   "area_km2": 390.95
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.04",
+   "name": "Jeneponto",
+   "type": "kabupaten",
+   "capital": "Bontosunggu",
+   "population": 423370,
+   "area_km2": 795.13
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.05",
+   "name": "Takalar",
+   "type": "kabupaten",
+   "capital": "Pattallassang",
+   "population": 321140,
+   "area_km2": 553.21
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.06",
+   "name": "Gowa",
+   "type": "kabupaten",
+   "capital": "Sungguminasa",
+   "population": 826960,
+   "area_km2": 1812.99
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.07",
+   "name": "Sinjai",
+   "type": "kabupaten",
+   "capital": "Sinjai",
+   "population": 273310,
+   "area_km2": 865.7
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.08",
+   "name": "Bone",
+   "type": "kabupaten",
+   "capital": "Watampone",
+   "population": 837100,
+   "area_km2": 4568.03
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.09",
+   "name": "Maros",
+   "type": "kabupaten",
+   "capital": "Turikale",
+   "population": 419150,
+   "area_km2": 1443.79
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.10",
+   "name": "Pangkajene dan Kepulauan",
+   "type": "kabupaten",
+   "capital": "Pangkajene",
+   "population": 362690,
+   "area_km2": 883.55
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.11",
+   "name": "Barru",
+   "type": "kabupaten",
+   "capital": "Barru",
+   "population": 190470,
+   "area_km2": 1201.32
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.12",
+   "name": "Soppeng",
+   "type": "kabupaten",
+   "capital": "Watansoppeng",
+   "population": 240420,
+   "area_km2": 1385.55
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.13",
+   "name": "Wajo",
+   "type": "kabupaten",
+   "capital": "Sengkang",
+   "population": 391460,
+   "area_km2": 2505.49
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.14",
+   "name": "Sidenreng Rappang",
+   "type": "kabupaten",
+   "capital": "Pangkajene Sidenreng",
+   "population": 333520,
+   "area_km2": 1935.33
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.15",
+   "name": "Pinrang",
+   "type": "kabupaten",
+   "capital": "Pinrang",
+   "population": 429890,
+   "area_km2": 1895.01
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.16",
+   "name": "Enrekang",
+   "type": "kabupaten",
+   "capital": "Enrekang",
+   "population": 241670,
+   "area_km2": 1806.82
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.17",
+   "name": "Luwu",
+   "type": "kabupaten",
+   "capital": "Belopa",
+   "population": 389260,
+   "area_km2": 2901.7
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.18",
+   "name": "Tana Toraja",
+   "type": "kabupaten",
+   "capital": "Makale",
+   "population": 295350,
+   "area_km2": 2043.62
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.22",
+   "name": "Luwu Utara",
+   "type": "kabupaten",
+   "capital": "Masamba",
+   "population": 341520,
+   "area_km2": 7422.26
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.24",
+   "name": "Luwu Timur",
+   "type": "kabupaten",
+   "capital": "Malili",
+   "population": 316890,
+   "area_km2": 6745.77
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.26",
+   "name": "Toraja Utara",
+   "type": "kabupaten",
+   "capital": "Rantepao",
+   "population": 282240,
+   "area_km2": 1289.13
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.71",
+   "name": "Makassar",
+   "type": "kota",
+   "capital": "Makassar",
+   "population": 1473910,
+   "area_km2": 177.17
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.72",
+   "name": "Parepare",
+   "type": "kota",
+   "capital": "Parepare",
+   "population": 163400,
+   "area_km2": 89.63
+  },
+  {
+   "province_code": "73",
+   "province_name": "Sulawesi Selatan",
+   "code": "73.73",
+   "name": "Palopo",
+   "type": "kota",
+   "capital": "Palopo",
+   "population": 198530,
+   "area_km2": 272.89
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.01",
+   "name": "Kolaka",
+   "type": "kabupaten",
+   "capital": "Kolaka",
+   "population": 251540,
+   "area_km2": 2958.87
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.02",
+   "name": "Konawe",
+   "type": "kabupaten",
+   "capital": "Unaaha",
+   "population": 278550,
+   "area_km2": 5352.92
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.03",
+   "name": "Muna",
+   "type": "kabupaten",
+   "capital": "Raha",
+   "population": 231270,
+   "area_km2": 1856.91
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.04",
+   "name": "Buton",
+   "type": "kabupaten",
+   "capital": "Pasarwajo",
+   "population": 123850,
+   "area_km2": 1664.98
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.05",
+   "name": "Konawe Selatan",
+   "type": "kabupaten",
+   "capital": "Andoolo",
+   "population": 334620,
+   "area_km2": 4234.21
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.06",
+   "name": "Bombana",
+   "type": "kabupaten",
+   "capital": "Rumbia",
+   "population": 163160,
+   "area_km2": 3291.92
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.07",
+   "name": "Wakatobi",
+   "type": "kabupaten",
+   "capital": "Wangi-Wangi",
+   "population": 120040,
+   "area_km2": 450.8
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.08",
+   "name": "Kolaka Utara",
+   "type": "kabupaten",
+   "capital": "Lasusua",
+   "population": 151360,
+   "area_km2": 2931.68
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.09",
+   "name": "Konawe Utara",
+   "type": "kabupaten",
+   "capital": "Wanggudu",
+   "population": 75400,
+   "area_km2": 4219.21
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.10",
+   "name": "Buton Utara",
+   "type": "kabupaten",
+   "capital": "Buranga",
+   "population": 70620,
+   "area_km2": 1752.37
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.11",
+   "name": "Kolaka Timur",
+   "type": "kabupaten",
+   "capital": "Tirawuta",
+   "population": 129310,
+   "area_km2": 3992.53
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.12",
+   "name": "Konawe Kepulauan",
+   "type": "kabupaten",
+   "capital": "Wawonii Barat",
+   "population": 40350,
+   "area_km2": 704.18
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.13",
+   "name": "Muna Barat",
+   "type": "kabupaten",
+   "capital": "Sawerigadi",
+   "population": 92630,
+   "area_km2": 816.72
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.14",
+   "name": "Buton Tengah",
+   "type": "kabupaten",
+   "capital": "Lakudo",
+   "population": 123110,
+   "area_km2": 835.56
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.15",
+   "name": "Buton Selatan",
+   "type": "kabupaten",
+   "capital": "Batauga",
+   "population": 102790,
+   "area_km2": 516.48
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.71",
+   "name": "Kendari",
+   "type": "kota",
+   "capital": "Kendari",
+   "population": 377270,
+   "area_km2": 265.85
+  },
+  {
+   "province_code": "74",
+   "province_name": "Sulawesi Tenggara",
+   "code": "74.72",
+   "name": "Baubau",
+   "type": "kota",
+   "capital": "Baubau",
+   "population": 170890,
+   "area_km2": 294.1,
+   "note": "Transkripsi Kemendagri menulis 'Bau Bau'; ejaan BPS 'Baubau' dipakai."
+  },
+  {
+   "province_code": "75",
+   "province_name": "Gorontalo",
+   "code": "75.01",
+   "name": "Gorontalo",
+   "type": "kabupaten",
+   "capital": "Limboto",
+   "population": 413630,
+   "area_km2": 2160.18,
+   "note": "Ibu kota Limboto; Tabel 1.1.1 BPS Gorontalo menyederhanakan menjadi 'Gorontalo'."
+  },
+  {
+   "province_code": "75",
+   "province_name": "Gorontalo",
+   "code": "75.02",
+   "name": "Boalemo",
+   "type": "kabupaten",
+   "capital": "Tilamuta",
+   "population": 155180,
+   "area_km2": 1831.64
+  },
+  {
+   "province_code": "75",
+   "province_name": "Gorontalo",
+   "code": "75.03",
+   "name": "Bone Bolango",
+   "type": "kabupaten",
+   "capital": "Suwawa",
+   "population": 172730,
+   "area_km2": 1888.94
+  },
+  {
+   "province_code": "75",
+   "province_name": "Gorontalo",
+   "code": "75.04",
+   "name": "Pohuwato",
+   "type": "kabupaten",
+   "capital": "Marisa",
+   "population": 155670,
+   "area_km2": 4370.66
+  },
+  {
+   "province_code": "75",
+   "province_name": "Gorontalo",
+   "code": "75.05",
+   "name": "Gorontalo Utara",
+   "type": "kabupaten",
+   "capital": "Kwandang",
+   "population": 134850,
+   "area_km2": 1702.75
+  },
+  {
+   "province_code": "75",
+   "province_name": "Gorontalo",
+   "code": "75.71",
+   "name": "Gorontalo",
+   "type": "kota",
+   "capital": "Gorontalo",
+   "population": 210190,
+   "area_km2": 70.82
+  },
+  {
+   "province_code": "76",
+   "province_name": "Sulawesi Barat",
+   "code": "76.01",
+   "name": "Pasangkayu",
+   "type": "kabupaten",
+   "capital": "Pasangkayu",
+   "population": 206581,
+   "area_km2": 2901.7
+  },
+  {
+   "province_code": "76",
+   "province_name": "Sulawesi Barat",
+   "code": "76.02",
+   "name": "Mamuju",
+   "type": "kabupaten",
+   "capital": "Mamuju",
+   "population": 301879,
+   "area_km2": 4942.04
+  },
+  {
+   "province_code": "76",
+   "province_name": "Sulawesi Barat",
+   "code": "76.03",
+   "name": "Mamasa",
+   "type": "kabupaten",
+   "capital": "Mamasa",
+   "population": 175508,
+   "area_km2": 3016.13
+  },
+  {
+   "province_code": "76",
+   "province_name": "Sulawesi Barat",
+   "code": "76.04",
+   "name": "Polewali Mandar",
+   "type": "kabupaten",
+   "capital": "Polewali",
+   "population": 507212,
+   "area_km2": 2074.19
+  },
+  {
+   "province_code": "76",
+   "province_name": "Sulawesi Barat",
+   "code": "76.05",
+   "name": "Majene",
+   "type": "kabupaten",
+   "capital": "Banggae",
+   "population": 186367,
+   "area_km2": 900.53
+  },
+  {
+   "province_code": "76",
+   "province_name": "Sulawesi Barat",
+   "code": "76.06",
+   "name": "Mamuju Tengah",
+   "type": "kabupaten",
+   "capital": "Tobadak",
+   "population": 147788,
+   "area_km2": 2756.08
+  }
+ ]
+}
