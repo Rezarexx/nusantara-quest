@@ -2169,8 +2169,17 @@
       </div>
     </div>
 
+    <!-- Kepala panel khusus detail kab/kota (klik pin di peta): hanya
+         detail kabupaten/kota itu, tanpa data provinsi/kab-kota lain -->
+    <div id="drKabkotaHead" style="display:none" class="items-center justify-between gap-3 px-5 py-3.5 bg-cream border-b-4 border-ink shrink-0">
+      <span class="font-pixel text-[11px] sm:text-[12px] text-ink leading-relaxed">DETAIL KAB/KOTA</span>
+      <button id="drKabkotaCloseBtn" class="px-btn px-btn-ruby p-2 shrink-0" title="Tutup detail kab/kota" aria-label="Tutup detail kab/kota">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
     <!-- Inventory-style Tabs -->
-    <div class="drawer-tabbar flex px-3 pt-2 gap-1.5 shrink-0">
+    <div id="drTabbar" class="drawer-tabbar flex px-3 pt-2 gap-1.5 shrink-0">
       <button data-dtab="ringkasan" class="drawer-tab flex-1 min-w-0 py-2 px-1 text-[9px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px] leading-tight">RINGKASAN</button>
       <button data-dtab="budaya" class="drawer-tab flex-1 min-w-0 py-2 px-1 text-[9px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px] leading-tight">BUDAYA</button>
       <button data-dtab="banding" class="drawer-tab flex-1 min-w-0 py-2 px-1 text-[9px] sm:text-[11px] font-ui border-x-[3px] border-t-[3px] leading-tight">STATISTIK</button>
@@ -2181,7 +2190,7 @@
     <div id="drBody" class="flex-1 overflow-y-auto custom-scroll p-5 bg-parchment"></div>
 
     <!-- Drawer Footer Controls -->
-    <div class="p-3.5 border-t-4 border-ink bg-cream flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div id="drFooter" class="p-3.5 border-t-4 border-ink bg-cream flex flex-wrap items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-1.5">
         <button id="drPrevBtn" class="px-btn px-btn-cream px-2.5 py-1.5 text-[10px] inline-flex items-center gap-1">
           <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> PREV
@@ -3864,14 +3873,19 @@
       renderDrawerBody(prov);
       document.getElementById('drBody').scrollTop = 0;
     }
-    function openKabkotaDetail(code) {
+    function openKabkotaDetail(code, opts = {}) {
       const k = kabkotaByCode.get(code);
       if (!k) return;
       const prov = provinceByCode.get(k.provCode);
       if (!prov) return;
-      selectProvince(prov.code, { openDrawer: true, zoomTo: false });
+      selectProvince(prov.code, { openDrawer: true, zoomTo: false, quietDiscover: !!opts.standalone });
       state.drawerTab = 'kabkota';
       state.kabkotaDetail = k.code;
+      // Klik pin kab/kota di peta (standalone): panel hanya menampilkan
+      // detail kabupaten/kota itu — tanpa hero/tab/footer provinsi dan
+      // tanpa data pembanding provinsi/kab-kota lain.
+      state.kabkotaStandalone = !!opts.standalone;
+      applyDrawerChrome();
       renderDrawerTabs();
       renderDrawerBody(prov);
       document.getElementById('drBody').scrollTop = 0;
@@ -3911,6 +3925,7 @@
       kabkotaSort: 'name',
       kabkotaDir: 1,
       kabkotaDetail: null,
+      kabkotaStandalone: false,
       saved: safeGet('nusantara_atlas_saved', []),
       recent: safeGet('nusantara_quest_recent', []),
       cultureCat: 'house',
@@ -4111,7 +4126,7 @@
       renderMissions();
     }
 
-    function discoverProvince(code) {
+    function discoverProvince(code, quiet) {
       const prov = provinceByCode.get(code);
       if (!prov) return;
       const oldLvl = getLevel(state.xp);
@@ -4145,7 +4160,11 @@
         safeSet('nusantara_quest_xp', state.xp);
         updatePlayerHUD();
         const newLvl = getLevel(state.xp);
-        if (questDone && !questRestored) {
+        // Klik pin kab/kota: XP/progres tetap tercatat, tetapi tanpa toast
+        // provinsi — yang tampil hanya detail kabupaten/kota itu.
+        if (quiet) {
+          SFX.select();
+        } else if (questDone && !questRestored) {
           SFX.questClear();
           showToast(`MISI SELESAI! +250 XP (${prov.name})`);
         } else if (questRestored || restored) {
@@ -5714,14 +5733,14 @@
           if (mapDragMoved) return;
           SFX.click();
           hideCityPopup();
-          openKabkotaDetail(kk.code);
+          openKabkotaDetail(kk.code, { standalone: true });
         });
         g.addEventListener('keydown', event => {
           if (event.key !== 'Enter' && event.key !== ' ') return;
           event.preventDefault();
           SFX.click();
           hideCityPopup();
-          openKabkotaDetail(kk.code);
+          openKabkotaDetail(kk.code, { standalone: true });
         });
         kabkotaG.appendChild(g);
         return { g, k: kk, x, y, ring, dot, labelG, labelW, labelShow: false, labelDx: 8, labelDy: -7, _key: null };
@@ -5911,9 +5930,26 @@
     // =========================================================================
     // 7. ENCYCLOPEDIA DETAIL DRAWER (RPG CODEX)
     // =========================================================================
+    // Mode panel: biasa = ensiklopedia provinsi (hero + tab + footer);
+    // standalone kab/kota (klik pin) = kepala ringkas + detail kab/kota saja.
+    function applyDrawerChrome() {
+      const solo = !!state.kabkotaStandalone;
+      const hero = document.getElementById('drawerHero');
+      const head = document.getElementById('drKabkotaHead');
+      const tabbar = document.getElementById('drTabbar');
+      const footer = document.getElementById('drFooter');
+      if (hero) hero.style.display = solo ? 'none' : '';
+      if (head) head.style.display = solo ? 'flex' : 'none';
+      if (tabbar) tabbar.style.display = solo ? 'none' : '';
+      if (footer) footer.style.display = solo ? 'none' : '';
+      const drawer = document.getElementById('provinceDrawer');
+      if (drawer) drawer.setAttribute('aria-label', solo ? 'Detail kabupaten/kota' : 'Detail ensiklopedia provinsi');
+    }
+
     function selectProvince(code, opts = { openDrawer: true, zoomTo: false }) {
       const prov = provinceByCode.get(code);
       if (!prov) return;
+      state.kabkotaStandalone = false;
       if (state.selectedCode !== code) {
         state.kabkotaQuery = '';
         state.kabkotaDetail = null;
@@ -5923,7 +5959,7 @@
       const hint = document.getElementById('mapHint');
       if (hint) hint.classList.add('hidden');
 
-      discoverProvince(code);
+      discoverProvince(code, !!opts.quietDiscover);
       addRecent(code);
       syncUrl(state.view, code);
       updateMapStyles();
@@ -5942,6 +5978,7 @@
     }
 
     function openDrawer(prov) {
+      if (state.drawerTab !== 'kabkota' || !state.kabkotaDetail) state.kabkotaStandalone = false;
       const drawer = document.getElementById('provinceDrawer');
       const backdrop = document.getElementById('drawerBackdrop');
       const hero = document.getElementById('drawerHero');
@@ -5967,6 +6004,7 @@
       renderDrawerTabs();
       renderDrawerBody(prov);
 
+      applyDrawerChrome();
       backdrop.classList.remove('hidden');
       requestAnimationFrame(() => backdrop.classList.remove('opacity-0'));
       drawer.classList.remove('translate-x-full');
@@ -5982,6 +6020,8 @@
       backdrop.classList.add('opacity-0');
       setTimeout(() => backdrop.classList.add('hidden'), 200);
       state.selectedCode = null;
+      state.kabkotaStandalone = false;
+      applyDrawerChrome();
       syncUrl(state.view, null);
       updateMapStyles();
     }
@@ -6140,7 +6180,8 @@
             <div id="kabkotaList" class="space-y-2.5">${kabkotaListHtml(prov)}</div>
           </div>`;
     }
-    function kabkotaDetailHtml(k, prov) {
+    function kabkotaDetailHtml(k, prov, standalone) {
+      const solo = !!standalone;
       const inProv = kabkotaOfProvince(prov);
       const dens = kabkotaDensity(k);
       const share = statOf(prov).pop > 0 ? (k.population / statOf(prov).pop) * 100 : 0;
@@ -6148,32 +6189,32 @@
       const rankBadge = (key) => '#' + kabkotaRank(k, key, inProv) + ' di ' + prov.name + ' • #' + kabkotaRank(k, key) + '/514 nasional';
       return `
           <div class="space-y-3.5">
-            <div class="flex flex-wrap gap-1.5">
+            ${solo ? '' : `<div class="flex flex-wrap gap-1.5">
               <button data-kabkota-back-list class="px-btn px-btn-cream px-3 py-2 text-[10px] inline-flex items-center gap-1.5">
                 <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> DAFTAR KAB/KOTA
               </button>
               <button data-kabkota-back-prov class="px-btn px-btn-cream px-3 py-2 text-[10px] inline-flex items-center gap-1.5">
                 <i data-lucide="map" class="w-3.5 h-3.5"></i> PROVINSI ${prov.name.toUpperCase()}
               </button>
-            </div>
+            </div>`}
             <div class="px-box-sm overflow-hidden bg-[#fff7e0]">
-              <div class="relative h-32 border-b-[3px] border-ink" role="img" aria-label="Siluet Provinsi ${prov.name} dengan penanda lokasi ${kabkotaEsc(kabkotaLabel(k))}">
+              ${solo ? '' : `<div class="relative h-32 border-b-[3px] border-ink" role="img" aria-label="Siluet Provinsi ${prov.name} dengan penanda lokasi ${kabkotaEsc(kabkotaLabel(k))}">
                 ${provinceSilhouetteSvg(prov, 360, 180)}
                 <span class="kabkota-pin" aria-hidden="true"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
                 <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-ink text-gold border-2 border-ink font-ui text-[8px]">SILUET ${prov.name.toUpperCase()}</span>
-              </div>
+              </div>`}
               <div class="p-3.5">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="kabkota-badge" style="background:${badgeBg}">${kabkotaBadge(k)}</span>
                   <span class="px-1.5 py-0.5 bg-ink text-gold font-ui text-[9px]">KODE ${k.code}</span>
-                  <span class="font-ui text-[9px] text-[#6d604a]">${kabkotaEsc(k.admin ? k.admin.toUpperCase() : k.type.toUpperCase())} • ${prov.name.toUpperCase()}</span>
+                  <span class="font-ui text-[9px] text-[#6d604a]">${kabkotaEsc(k.admin ? k.admin.toUpperCase() : k.type.toUpperCase())}${solo ? '' : ' • ' + prov.name.toUpperCase()}</span>
                 </div>
                 <h3 class="font-pixel text-[14px] sm:text-[16px] text-ink leading-relaxed mt-2 break-words">${kabkotaEsc(kabkotaLabel(k).toUpperCase())}</h3>
                 <p class="text-[19px] text-[#4a4132] leading-tight mt-1 flex items-center gap-1.5 break-words">
                   <i data-lucide="map-pin" class="w-4 h-4 shrink-0 text-[#9a2a5b]"></i>
                   Ibu kota: <strong class="text-ink">${kabkotaEsc(k.capital)}</strong>
                 </p>
-                <p class="font-ui text-[9px] text-[#6d604a] mt-1.5">PIN DI SILUET = PENANDA SKEMATIS${k.lat != null ? ' • KOORDINAT IBU KOTA ± ' + formatCoords(k.lat, k.lng) : ''}</p>
+                ${k.lat != null ? `<p class="font-ui text-[9px] text-[#6d604a] mt-1.5">${solo ? '' : 'PIN DI SILUET = PENANDA SKEMATIS • '}KOORDINAT IBU KOTA ± ${formatCoords(k.lat, k.lng)}</p>` : (solo ? '' : '<p class="font-ui text-[9px] text-[#6d604a] mt-1.5">PIN DI SILUET = PENANDA SKEMATIS</p>')}
                 <button data-kabkota-map class="px-btn px-btn-teal w-full px-4 py-2.5 text-[11px] inline-flex items-center justify-center gap-2 mt-2.5">
                   <i data-lucide="map-pin" class="w-4 h-4"></i> LIHAT DI PETA
                 </button>
@@ -6186,22 +6227,22 @@
               <div class="min-w-0 flex-1">
                 <div class="font-ui text-[10px] text-[#7a4b00]">PENDUDUK</div>
                 <div class="font-pixel text-[16px] sm:text-lg text-ink leading-snug tabular-nums break-words">${formatNum(k.population)} <span class="text-[10px]">JIWA</span></div>
-                <div class="text-[16px] text-[#5c5340] leading-tight">≈ ${fmtJuta(k.population)} jiwa • peringkat ${rankBadge('population')}</div>
+                <div class="text-[16px] text-[#5c5340] leading-tight">≈ ${fmtJuta(k.population)} jiwa${solo ? '' : ' • peringkat ' + rankBadge('population')}</div>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="px-box-sm p-3.5 bg-white">
                 <div class="font-ui text-[10px] text-[#6d604a] flex items-center gap-1.5"><i data-lucide="expand" class="w-3.5 h-3.5"></i> LUAS WILAYAH</div>
                 <div class="font-pixel text-[14px] text-ink mt-1.5 tabular-nums break-words">${fmtDec(k.area, 2)} <span class="text-[9px]">KM²</span></div>
-                <div class="text-[15px] text-[#5c5340] leading-tight mt-1">Peringkat ${rankBadge('area')}</div>
+                ${solo ? '' : `<div class="text-[15px] text-[#5c5340] leading-tight mt-1">Peringkat ${rankBadge('area')}</div>`}
               </div>
               <div class="px-box-sm p-3.5 bg-white">
                 <div class="font-ui text-[10px] text-[#6d604a] flex items-center gap-1.5"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> KEPADATAN (HITUNGAN)</div>
                 <div class="font-pixel text-[14px] text-ink mt-1.5 tabular-nums break-words">${dens >= 100 ? formatNum(Math.round(dens)) : fmtDec(dens, 1)} <span class="text-[9px]">JIWA/KM²</span></div>
-                <div class="text-[15px] text-[#5c5340] leading-tight mt-1">Penduduk ÷ luas • peringkat ${rankBadge('density')}</div>
+                <div class="text-[15px] text-[#5c5340] leading-tight mt-1">Penduduk ÷ luas${solo ? '' : ' • peringkat ' + rankBadge('density')}</div>
               </div>
             </div>
-            <div class="px-inset p-3.5">
+            ${solo ? '' : `<div class="px-inset p-3.5">
               <div class="flex justify-between gap-2 text-[16px] mb-1">
                 <span class="font-ui text-[11px] font-bold">PORSI PENDUDUK ${prov.name.toUpperCase()}</span>
                 <span class="tabular-nums"><strong>${fmtDec(share, 2)}%</strong></span>
@@ -6210,7 +6251,7 @@
                 <div class="px-bar-fill" style="width:${Math.max(2, Math.min(100, share))}%;background:#f5b82e"></div>
               </div>
               <p class="text-[15px] text-[#5c5340] mt-1.5">${formatNum(k.population)} dari ${formatNum(statOf(prov).pop)} jiwa penduduk ${prov.name} (proyeksi BPS pertengahan 2025).</p>
-            </div>
+            </div>`}
             ${k.note ? `<div class="px-inset p-3.5"><p class="text-[15px] leading-snug text-[#4a4132]"><strong>Catatan data:</strong> ${kabkotaEsc(k.note)}</p></div>` : ''}
             <p class="font-ui text-[9px] text-[#6d604a] leading-relaxed">${KABKOTA_SOURCE_NOTE.toUpperCase()} KODE WILAYAH KEMENDAGRI.</p>
             <button data-kabkota-share class="px-btn px-btn-gold w-full px-4 py-3 text-[11px] inline-flex items-center justify-center gap-2" title="Buat infografik dan caption statistik ${kabkotaEsc(kabkotaLabel(k))} saja" aria-label="Bagikan infografik statistik ${kabkotaEsc(kabkotaLabel(k))}">
@@ -6277,6 +6318,8 @@
       if (backList) backList.addEventListener('click', () => {
         SFX.click();
         state.kabkotaDetail = null;
+        state.kabkotaStandalone = false;
+        applyDrawerChrome();
         renderDrawerBody(prov);
         document.getElementById('drBody').scrollTop = 0;
         updateKabkotaPins();
@@ -6285,6 +6328,8 @@
       if (backProv) backProv.addEventListener('click', () => {
         SFX.click();
         state.kabkotaDetail = null;
+        state.kabkotaStandalone = false;
+        applyDrawerChrome();
         state.drawerTab = 'ringkasan';
         renderDrawerTabs();
         renderDrawerBody(prov);
@@ -6433,7 +6478,7 @@
       } else if (state.drawerTab === 'kabkota') {
         const detail = state.kabkotaDetail ? kabkotaByCode.get(state.kabkotaDetail) : null;
         body.innerHTML = detail && detail.provCode === prov.code
-          ? kabkotaDetailHtml(detail, prov)
+          ? kabkotaDetailHtml(detail, prov, state.kabkotaStandalone)
           : kabkotaListSectionHtml(prov);
       } else {
         const st = statOf(prov);
@@ -11866,7 +11911,7 @@
       ctx.fillRect(pad, m.footerY, cw, m.footerH);
       ctx.textAlign = 'center';
       ctx.fillStyle = pal.parchment;
-      const foot = 'Nusantara Quest • © 2026 rezarexx';
+      const foot = 'Nusantara Quest';
       const footShown = fitCanvasText(ctx, foot, cw - 40, portrait ? 38 : 35, bodyFamily, 24);
       ctx.font = fontOf(bodyFont, portrait ? 38 : 35);
       ctx.fillText(footShown, W / 2, m.footerY + m.footerH / 2 + 2);
@@ -12122,7 +12167,7 @@
       ctx.fillRect(pad, m.footerY, cw, m.footerH);
       ctx.textAlign = 'center';
       ctx.fillStyle = pal.parchment;
-      drawFitted('Nusantara Quest • © 2026 rezarexx',
+      drawFitted('Nusantara Quest',
         W / 2, m.footerY + m.footerH / 2 + 2, cw - 40, bodyFont, portrait ? 38 : 35, 22);
       return canvas;
     }
@@ -14299,6 +14344,7 @@
 
     // Drawer listeners
     document.getElementById('drCloseBtn').addEventListener('click', () => { SFX.click(); closeDrawer(); });
+    document.getElementById('drKabkotaCloseBtn').addEventListener('click', () => { SFX.click(); closeDrawer(); });
     document.getElementById('drawerBackdrop').addEventListener('click', () => { SFX.click(); closeDrawer(); });
     document.getElementById('drBookmarkBtn').addEventListener('click', () => {
       if (state.selectedCode) toggleBookmark(state.selectedCode);
@@ -14310,6 +14356,8 @@
     document.querySelectorAll('.drawer-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         SFX.click();
+        state.kabkotaStandalone = false;
+        applyDrawerChrome();
         state.drawerTab = btn.dataset.dtab;
         if (state.drawerTab === 'kabkota') state.kabkotaDetail = null;
         renderDrawerTabs();
