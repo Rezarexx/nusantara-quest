@@ -11861,21 +11861,15 @@
         ctx.fillText(shown, valueX, y + rowH / 2 + 1);
       });
 
-      // Footer copyright + sumber, utuh di kedua ukuran
+      // Footer: hanya nama + copyright, satu baris di tengah
       ctx.fillStyle = pal.ink;
       ctx.fillRect(pad, m.footerY, cw, m.footerH);
       ctx.textAlign = 'center';
       ctx.fillStyle = pal.parchment;
-      const foot1 = 'Nusantara Quest • data BPS • © 2026 rezarexx';
-      const foot1Shown = fitCanvasText(ctx, foot1, cw - 40, portrait ? 36 : 33, bodyFamily, 24);
-      ctx.font = fontOf(bodyFont, portrait ? 36 : 33);
-      ctx.fillText(foot1Shown, W / 2, m.footerY + m.footerH / 2 - (portrait ? 17 : 15));
-      ctx.globalAlpha = 0.85;
-      const foot2 = 'Penduduk 2025 • Luas 2024 • PDRB per kapita 2025 • IPM & UMP 2026 • Kemiskinan Maret 2026';
-      const foot2Shown = fitCanvasText(ctx, foot2, cw - 40, portrait ? 27 : 25, bodyFamily, 20);
-      ctx.font = fontOf(bodyFont, portrait ? 27 : 25);
-      ctx.fillText(foot2Shown, W / 2, m.footerY + m.footerH / 2 + (portrait ? 19 : 17));
-      ctx.globalAlpha = 1;
+      const foot = 'Nusantara Quest • © 2026 rezarexx';
+      const footShown = fitCanvasText(ctx, foot, cw - 40, portrait ? 38 : 35, bodyFamily, 24);
+      ctx.font = fontOf(bodyFont, portrait ? 38 : 35);
+      ctx.fillText(footShown, W / 2, m.footerY + m.footerH / 2 + 2);
       return canvas;
     }
 
@@ -12123,17 +12117,13 @@
         drawFitted(value, pad + 292, y + rowH / 2 + 1, W - pad - 24 - (pad + 292), bodyFont, portrait ? 40 : 37, 24);
       });
 
-      // Footer copyright + sumber, utuh di kedua ukuran
+      // Footer: hanya nama + copyright, satu baris di tengah
       ctx.fillStyle = pal.ink;
       ctx.fillRect(pad, m.footerY, cw, m.footerH);
       ctx.textAlign = 'center';
       ctx.fillStyle = pal.parchment;
-      drawFitted('Nusantara Quest • data BPS • © 2026 rezarexx',
-        W / 2, m.footerY + m.footerH / 2 - (portrait ? 17 : 15), cw - 40, bodyFont, portrait ? 36 : 33, 22);
-      ctx.globalAlpha = 0.85;
-      drawFitted('Penduduk proyeksi BPS pertengahan 2025 • Luas & ibu kota BPS Provinsi Dalam Angka',
-        W / 2, m.footerY + m.footerH / 2 + (portrait ? 19 : 17), cw - 40, bodyFont, portrait ? 27 : 25, 18);
-      ctx.globalAlpha = 1;
+      drawFitted('Nusantara Quest • © 2026 rezarexx',
+        W / 2, m.footerY + m.footerH / 2 + 2, cw - 40, bodyFont, portrait ? 38 : 35, 22);
       return canvas;
     }
 
