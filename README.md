@@ -1,19 +1,31 @@
 # Nusantara Quest
 
-Ensiklopedia interaktif 2D retro Indonesia: peta 38 provinsi, 514 kabupaten/kota, statistik penduduk/ekonomi/sosial, budaya mendalam, misi, kuis, tantangan, dan maskot Yoona.
+**Ensiklopedia interaktif 38 provinsi Indonesia bergaya retro** — jelajahi peta Nusantara, pelajari budaya dan data tiap daerah, selesaikan misi dan kuis, dan hafalkan dengan kartu belajar bersama maskot **Yoona**.
 
-© 2026 Nusantara Quest — dibuat oleh [rezarexx](https://www.instagram.com/rezaisme10). Hak cipta dilindungi.
+**Main langsung:** https://nusantaraquest.runs-on.dev/
 
-## Isi repositori
+## Fitur
 
-- `index.html` — versi website v4.0, satu file mandiri (aset tertanam, termasuk maskot Yoona).
-- `data/` — dataset riset beserta catatan sumbernya (`*-sumber.md`): konten provinsi, statistik, ekonomi, sosial, budaya, kabupaten/kota, dan koordinat ibu kota.
-- `RENCANA-LANJUTAN.md` — catatan pengembangan.
-- `tools/` — skrip patch versi website.
+- **Peta interaktif 38 provinsi** — zoom, geser, pin 514 kabupaten/kota, ikon alam emoji (gunung, danau, taman nasional, pulau)
+- **Kodeks provinsi** — ibu kota, rumah adat, tari, kuliner, bahasa, pahlawan, sejarah, dan geografi alam tiap provinsi
+- **Budaya mendalam** — pakaian adat, senjata tradisional, festival, lagu daerah, alat musik, wisata ikon, upacara publik, sapaan bahasa daerah
+- **Data daerah** — penduduk, ekonomi (PDRB, UMP, upah), sosial (IPM, kemiskinan), wilayah, lengkap grafik interaktif
+- **514 kabupaten/kota** — penduduk, luas, kepadatan, emblem orisinal, dan infografik siap bagikan
+- **Quest** — misi petunjuk, kuis Tebak Provinsi, Tantangan Bandingkan, leaderboard, cap kawasan, badge, dan gelar penjelajah
+- **Mode Belajar** — 379 kartu hafalan dengan pengulangan terjadwal Leitner
+- **Pencarian global + glosarium** — cari semua isi website dari satu kotak
+- **Akun pemain** — profil, avatar karakter, pencapaian tersinkron, kartu bagikan pencapaian
+- **Tiga tema retro** — RPG Perkamen, Cyberpunk Arcade, Cozy Pastel, plus mode CRT dan SFX 8-bit
+- **Yoona** — maskot pemandu: tur website dan Tanya Yoona yang menjawab dari data ensiklopedia
 
-- `mascot-v2/` — 16 gambar maskot Yoona (juga tertanam di `index.html`).
-- `out/` — paket ZIP website v1.1, v1.2, dan v4.0.
+## Teknologi
 
-## Sumber data
+HTML, CSS, dan JavaScript dalam satu file statis, dengan GSAP untuk animasi, Canvas untuk grafik, dan Web Audio API untuk suara. Akun dan leaderboard tersimpan aman dengan verifikasi email.
 
-BPS, Kemendagri, Kemendikdasmen (Peta Bahasa/WBTb), Kemenparekraf, dan sumber lain yang dicatat per dataset di `data/*-sumber.md`. Angka statistik mengikuti label periode BPS masing-masing.
+## Sumber Data
+
+Data bersumber dari BPS, Kemendagri, dan Kemnaker (periode tertera di tiap angka), peta TopoJSON 38 provinsi (CC BY 4.0), serta koordinat kabupaten/kota dari dataset terbuka (MIT). Angka ditampilkan apa adanya dengan label tahun dan catatan kejujuran data.
+
+## Pembuat
+
+© 2026 Nusantara Quest — dibuat oleh rezarexx. Hak cipta dilindungi.
